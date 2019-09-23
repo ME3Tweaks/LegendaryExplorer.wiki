@@ -1,4 +1,3 @@
-# Building ME3Explorer from source code
 Building the toolset from source code is very easy using Visual Studio. You don't have to be a programmer to know how to build the project from source. You might want to build the project from source to learn how the inside of the toolset works, to see if you can trigger an issue and give us a more detailed report of an issue, or to get access to the absolute latest features.
 
 ## Get Visual Studio 2019
