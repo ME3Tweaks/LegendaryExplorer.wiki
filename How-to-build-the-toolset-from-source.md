@@ -19,18 +19,22 @@ You are now ready to import the code and build the project. Go to the repository
 ![How to open in VS](https://i.imgur.com/tFv5BIi.png)
 
 Once Visual studio opens up, the Team Explorer panel will open. This panel is how you will fetch the latest code from within Visual Studio. In this panel, you will see a Clone button appear under Local Git Repositories.
+
 ![Git repo](https://i.imgur.com/Rm6PPa3.png)
 
 Select where you want the project to be placed, and then click Clone. It will download the git repository to your system.
+
 ![Git Downloading](https://i.imgur.com/3vsDQOT.png)
 
 Once the repository has downloaded, Visual Studio will open the directory for the project. You need to load the .sln file, which is the Solution file. The solution file contains all of the information about a set of projects. Double click ME3Explorer.sln.
+
 ![How to open](https://i.imgur.com/UpIrach.png)
 
 The project will load. It may take some time.
 
 ## Set project to x64
 We have to keep AnyCPU configuration around for designing some of the older Winforms windows. Decompressing will not work in AnyCPU, so change it to x64 and leave it there.
+
 ![](https://i.imgur.com/AijK49W.png)
 
 ## Build and run project
@@ -44,6 +48,7 @@ To get the latest code once you've built the project (and we commit further code
 ![](https://i.imgur.com/0DJugIJ.png)
 
 You then click Pull, and our latest code changes will download into your local repository. When you run the app again, it will rebuild against the latest codebase.
+
 ![](https://i.imgur.com/ngbe20A.png)
 
 Ensure you are on the Beta branch, or whatever branch you want to build against, some features are built on different branches. You can find them under the Branches item in the dropdown, and then under remotes/origins.
