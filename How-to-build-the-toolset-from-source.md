@@ -4,7 +4,7 @@ Building the toolset from source code is very easy using Visual Studio. You don'
 You will need Visual Studio 2019 version 16.3 or newer to build the project. Older versions will not work. Community Edition is free and can be downloaded below:
 [Download Visual Studio (Community)](https://visualstudio.microsoft.com/downloads/)
 
-You will also need the .NET Framework 4.8 Developer Pack. This will allow you to build the software. [https://dotnet.microsoft.com/download/visual-studio-sdks](You can download that from the SDK download page). From this page you can also download and install .NET Framework 4.8 Runtime, if you don't already have that installed - Windows 10 1903 and up will have it already installed.
+You will also need the .NET Framework 4.8 Developer Pack. This will allow you to build the software. [You can download the developer pack from the SDK download page](https://dotnet.microsoft.com/download/visual-studio-sdks). From this page you can also download and install .NET Framework 4.8 Runtime, if you don't already have that installed - Windows 10 1903 and up will have it already installed.
 
 ## Install Visual Studio 2019
 Running the installer will allow you to choose several options. Ensure you select at least the C# .NET development and C++ development options.
