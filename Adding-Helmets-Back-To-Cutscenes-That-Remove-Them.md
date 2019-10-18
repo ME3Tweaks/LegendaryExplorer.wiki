@@ -9,4 +9,4 @@ Using the Class Selector in Package Editor, you want to search for a a class cal
 
 The one exception to this method is Priority: Mars. It uses a slightly different system that I will go more in depth on in another tutorial.
 
-![](https://i.imgur.com/yXQMisP.jpg)
+![](https://i.imgur.com/mjA8R9r.png)
