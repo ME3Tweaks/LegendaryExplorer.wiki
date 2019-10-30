@@ -21,7 +21,7 @@ This means that offsets are much easier to break because extending the name tabl
 
 "Slave" textures are textures that link to the master texture. Linking is done through the parent package name. An example slave texture:
 ![Slave texture 1](https://i.imgur.com/NDmo86K.png)
-As you can see, there is no Texture File Cache property (ME1 does not have these). The package name that contains this export (BIOA_GXM10_T) is the file that the same-named export will reside in.
+As you can see, there is no Texture File Cache property (ME1 does not have these). The package export object that contains this export (BIOA_GXM10_T) is the filename that the same-named export will reside in.
 
 ![slave texture 2](https://i.imgur.com/Uu8BaGe.png)
 As you can see, the texture is stored as extLZO. This means it is in an external file - the one I showed above with pccLZO textures.
