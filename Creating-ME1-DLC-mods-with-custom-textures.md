@@ -1,6 +1,6 @@
 DLC mods for Mass Effect (1) are relatively new (at the time of writing, October 2019). There are still a lot of unknowns and the tools to support development of these mods is still pretty sparse.
 
-To create a DLC mod for ME1 you can use ME3Tweaks Mod Manager (version 6 or above). In the tools menu, when in Developer mode, you can generate a starter kit mod that will make a working blank DLC mod. You can then place your files into this DLC mod. There is not dedicated folder structure as the game matches on filenames, so feel free to put files where you want as long as they are under the CookedPC folder. Movies cannot be overridden by DLC mods in ME1 due to how the native code for picking which movie in an ambiguous package lookup (duplicate names found in game directories) was designed.
+To create a DLC mod for ME1 you can use ME3Tweaks Mod Manager (version 6 or above). In the tools menu, when in Developer mode, you can generate a starter kit mod that will make a working blank DLC mod. You can then place your files into this DLC mod. There is no dedicated folder structure as the game matches on filenames, so feel free to put files where you want as long as they are under the CookedPC folder. Movies cannot be overridden by DLC mods in ME1 due to how the native code for picking which movie in an ambiguous package lookup (duplicate names found in game directories) was designed.
 
 To create custom textures for your DLC mods, we currently don't have tools for this feature. This will be coming in ME3Explorer 5.
 
