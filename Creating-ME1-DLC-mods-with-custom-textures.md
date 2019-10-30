@@ -11,7 +11,7 @@ While you won't be able to do this in 4.1 or below, the way texture replacements
 - You add the textures (and only the textures!) as root-level exports in this package file.
 - In files that reference these textures, the package name IN THE FILE YOU WANT TO USE THE TEXTURE IN must have the same texture export as the master, except the higher mips must be external types. Lower mips will stay in the local package (64 and below, if I recall).
 - ME3Explorer will link the textures via offsets
-- ME3Explorer will recalculate the offsets for all packages linking to this file, as the offsets will change as exports are added. This is a crucial step as any invalid pointers will cause ME1 to crash.
+- ME3Explorer will recalculate the offsets for all packages linking to this file, as the offsets will change as exports are added. This is a crucial step as any invalid pointers will cause ME1 to crash. Essentially, any time you modify textures, we will have to recook the textures that are specific to your mod.
 
 
 ME1 textures are stored in a similar fashion to ME2/3. There are Texture2D (and other) exports that say they are stored externally. However, ME2/3 have a file with plain offsets in it, where ME1 stores them in package files as exports. These package files are known in the texture modding scene as "masters". These files are where full-resolution mips are stored. In the base game, you will find these under CookedPC\Packages\Textures. 
