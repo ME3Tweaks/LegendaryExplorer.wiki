@@ -2,7 +2,7 @@ If you want to find an existing asset such as a mesh, texture or class of functi
 
 **Database Generation**
 
-Open the Asset Database program.  Under the Database menu you can select which game to focus on, and generate a new database.  If you are Texture focused modder and used to using CRCs under the Tools menu click "Scan CRCs".  This means the database will compile CRCs as well and textures can be searched by CRC.  It will make the scan take moderately longer.  Without CRC checking a single game will take 5 - 10 minutes on a modern PC with SSD.
+Open the Asset Database program.  Under the Database menu you can select which game to focus on, and generate a new database.  If you are Texture focused modder and are used to using CRCs, under the Tools menu click "Compile Texture CRCs".  This means the database will compile CRCs as well and textures can be searched by CRC.  It will make the scan take moderately longer.  Without CRC checking a single game will take 5 - 10 minutes on a modern PC with SSD.
 
 **Files Tab**
 
@@ -16,4 +16,4 @@ This contains information on all the class functions used by the game.  These ar
 
 ![Classes](https://i.imgur.com/nJNhYDS.png)
 
-In the middle are all the properties that are used by the game.  Note some (rarely used) classes have more properties than this but Bioware didn't use them.  On the right is the list of usages.  This shows every file and export where this class was used.  Right click to Open Usage, which will open it in Package Editor.  Note the default value of the class is listed in bold.  This contains the default values of properties.
+In the middle are all the properties that are used by the game.  Note some (rarely used) classes have more properties than this but Bioware didn't use them.  On the right is the list of usages.  This shows every file and export where this class was used.  Right click to Open Usage, which will open it in Package Editor.  Note the default version of the class is listed in bold.  This contains the default values of properties that will be used if not present in a usage.
