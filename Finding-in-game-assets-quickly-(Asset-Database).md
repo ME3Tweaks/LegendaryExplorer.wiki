@@ -8,7 +8,7 @@ Open the Asset Database program.  Under the Database menu you can select which g
 
 ### **Files Tab**
 
-Once scan is complete the first tab is the Files tab.  This shows a list of all the asset containing files in the game, including DLC.  You can sort by file or DLC directory (BIOGame is the basegame directory).  On the top right is a search box, enter part of a filename and the main screen will filter down.  This is a good way to open files without having to go through the directory.
+Once scan is complete the first tab is the Files tab.  This shows a list of all the asset containing files in the game, including DLC.  You can sort by file or DLC directory (BIOGame is the basegame directory).  On the top right is a search box, enter part of a filename and the main screen will filter down.  This is a convenient way to open files without having to go through the game directories.
 ![files tab](https://i.imgur.com/sgd8grw.png)
 Right click any file and you can open it in a variety of tools.
 
@@ -26,9 +26,9 @@ These tabs work similarly to the Classes tab.  The records on the left, details 
 
 ### Meshes Tab
 
-In addition to the usual lookup you can view Meshes.  Select a mesh and click "_Toggle Mesh Rendering_".  This will enable the viewport, the database will fetch the assets from the first usage, and show the mesh with assets, similar to meshplorer.  You can then open the mesh in meshplorer by right clicking the usage.
+In addition to the usual lookup you can view Meshes.  Select a mesh and click "_Toggle Mesh Rendering_".  This will enable the mesh viewer, the database will fetch the assets from the first usage, and show the mesh similar to meshplorer. If a mesh doesn't show it maybe because the correct materials/textures couldn't be found, try clicking view in wireframe. You can then open the mesh in meshplorer by right clicking the usage.
 
-[mesh picture]
+![mesh picture](https://cdn.discordapp.com/attachments/375788463523495942/640857945327796234/unknown.png)
 
 ### Textures Tab
 
