@@ -10,7 +10,7 @@ Package files in Mass Effect games (and Unreal Engine 3 games) have 3 main entri
 ME3Explorer has individual views for all three of these items, as well as a combined view for the logical hierarchy of package files, called Tree View.
 
 ## Names
-Names account for nearly every string in a file (though there are exceptions to this) - from object names, property names and values, and other things. You can find the list of names that are in the package's Name Table in the Name's view.
+Names account for nearly every string in a file (though there are exceptions to this) - from object names, property names and values, and other things. You can find the list of names that are in the package's Name Table in the Names view.
 
 ![Names view](https://i.imgur.com/bdlPoVW.png)
 
