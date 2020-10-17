@@ -40,12 +40,12 @@ Ensure the configuration of the project matches the below picture in the configu
 The different values change how the project builds.
 
 ### Toolset Configurations
-**WinDebug**: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.
-**WinRelease*: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
-**WinAzureRelease**: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.
+- **WinDebug**: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.
+- **WinRelease**: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
+- **WinAzureRelease**: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.
 
 ### Library Configurations
-ME3ExplorerCore supports building for Linux. You can build in Linux mode by setting the configuration to **LinuxDebug** or **LinuxRelease**. The main difference between Windows and Linux code is the automatic game lookup is disabled, as it depends on the Windows Registry. These options are not shown in the solution and must be added by whatever solution is hosting ME3ExplorerCore.
+ME3ExplorerCore supports building for Linux. You can build in Linux mode by setting the configuration to **LinuxDebug** or **LinuxRelease**. The main difference between Windows and Linux code is the automatic game lookup is disabled, as it depends on the Windows Registry. These options are not shown in the ME3Explorer.sln solution, and must be added by whatever solution is hosting the ME3ExplorerCore project.
 
 ### Processor type
 **x64**: ME3Explorer + ME3ExplorerCore will not properly work on any platform besides x64, as it depends on x64 native libraries. If the selection is not x64, change it to x64.
