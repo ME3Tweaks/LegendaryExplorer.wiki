@@ -3,7 +3,7 @@ Package Dumper is a tool that reads package files and dumps their contents to te
 ![Package Dumper UI](https://i.imgur.com/92Be6qv.png)
 
 ## Creating a dump
-You can create a package dump by dumping the entire game or by selecting specific files. You can also drag and drop files onto the interface. Ensure you a good amount of disk space as package dumps take up significant amounts of disk space.
+You can create a package dump by dumping the entire game or by selecting specific files. You can also drag and drop files onto the interface. Ensure you a disk space to spare as package dumps will take more space than the files they are dumping in most instances.
 
 ![Dumped file](https://i.imgur.com/ulFRD50.png)
 
