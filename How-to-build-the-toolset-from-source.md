@@ -33,8 +33,8 @@ Once the repository has downloaded, Visual Studio will open the directory for th
 
 The project will load. It may take some time.
 
-## Set project to x64
-We have to keep AnyCPU configuration around for designing some of the older Winforms windows. Decompressing will not work in AnyCPU, so change it to x64 and leave it there.
+## Set project to WinDebug x64
+We have to keep AnyCPU processor configuration around for designing some of the older Winforms windows. Decompressing will not work in AnyCPU, so change it to x64 and leave it there. Ensure the configuration is set to **WinDebug**.
 
 ![](https://i.imgur.com/AijK49W.png)
 
