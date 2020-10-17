@@ -44,7 +44,7 @@ The different values change how the project builds.
 **WinRelease*: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
 **WinAzureRelease**: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.
 
-## Library Configurations
+### Library Configurations
 ME3ExplorerCore supports building for Linux. You can build in Linux mode by setting the configuration to **LinuxDebug** or **LinuxRelease**. The main difference between Windows and Linux code is the automatic game lookup is disabled, as it depends on the Windows Registry. These options are not shown in the solution and must be added by whatever solution is hosting ME3ExplorerCore.
 
 ### Processor type
