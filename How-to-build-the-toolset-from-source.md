@@ -34,9 +34,24 @@ Once the repository has downloaded, Visual Studio will open the directory for th
 The project will load. It may take some time.
 
 ## Set project to WinDebug x64
-We have to keep AnyCPU processor configuration around for designing some of the older Winforms windows. Decompressing will not work in AnyCPU, so change it to x64 and leave it there. Ensure the configuration is set to **WinDebug**.
+Ensure the configuration of the project matches the below picture in the configuration selector. 
+![](https://i.imgur.com/2FtWqOp.png)
 
-![](https://i.imgur.com/AijK49W.png)
+The different values change how the project builds.
+
+### Toolset Configurations
+**WinDebug**: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.
+**WinRelease*: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
+**WinAzureRelease**: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.
+
+## Library Configurations
+ME3ExplorerCore supports building for Linux. You can build in Linux mode by setting the configuration to **LinuxDebug** or **LinuxRelease**. The main difference between Windows and Linux code is the automatic game lookup is disabled, as it depends on the Windows Registry. These options are not shown in the solution and must be added by whatever solution is hosting ME3ExplorerCore.
+
+### Processor type
+**x64**: ME3Explorer + ME3ExplorerCore will not properly work on any platform besides x64, as it depends on x64 native libraries. If the selection is not x64, change it to x64.
+
+### Project to run
+**ME3Explorer**: The ME3Explorer UI app. The other projects are supporting projects and can't actually be run by Visual Studio except for Hex Converter.
 
 ## Build and run project
 Select the Start button next to the project name at the top, and the project will build and run.
