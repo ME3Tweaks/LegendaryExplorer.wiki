@@ -2,7 +2,7 @@ DLC mods for Mass Effect (1) are relatively new (at the time of writing, October
 
 To create a DLC mod for ME1 you can use ME3Tweaks Mod Manager (version 6 or above). In the tools menu, when in Developer mode, you can generate a starter kit mod that will make a working blank DLC mod. You can then place your files into this DLC mod. There is no dedicated folder structure as the game matches on filenames, so feel free to put files where you want as long as they are under the CookedPC folder. Movies cannot be overridden by DLC mods in ME1 due to how the native code for picking which movie in an ambiguous package lookup (duplicate names found in game directories) was designed.
 
-To create custom textures for your DLC mods, we currently don't have tools for this feature. This will be coming in ME3Explorer 5.
+To create custom textures for your DLC mods, we currently don't have tools for this feature. This will be coming in a release of ME3Explorer post 5.0.
 
 While you won't be able to do this in 4.1 or below, the way texture replacements for ME1 will likely take place (for DLC mods) will likely look something like this. A good chunk of this will likely be automated:
 
@@ -28,4 +28,4 @@ As you can see, the texture is stored as extLZO. This means it is in an external
 
 While we have not done research into this fully, the data is accessed by offset, which points directly to where it also resides in the primary file, rather than a large continuous set of data (like a TFC). It may be possible to use a UPK file (as long as the data is valid) like a TFC, however until more research is done this is not an avenue we are pursuing. It will require coordination of many developers.
 
-We will be exploring these concepts after shipment and development cooldown on ME3Explorer 4.1.
+We will be exploring these concepts after shipment and development cooldown on ME3Explorer 5.0.
