@@ -8,20 +8,20 @@ So you’ve found a hair mod. It’s super awesome. But it was made in 2013, whe
 
 Use ME3Tweaks’ Mod Manager to create an empty DLC mod starter kit. This allows you to package your mod as DLC instead of having to replace base game files. A DLC mod needs a bunch of specific files to be recognised, and the Mod Manager automates that process. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789801265072308234/unknown.png)
+![](https://i.imgur.com/hL3cnlV.png)
 
 						Figure 1
 
 You’ll need to fill in a bunch of information (see Fig 2), and then it’ll generate a mod folder in your Mod Library that you can drop your modified game files into.  Note: it is not applying the mod to any game, just generating the mod in your library so you can apply it later.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789801437785882634/unknown.png)
+![](https://i.imgur.com/oXJFKpw.png)
 
 
 						Figure 2
 
 Right-click on your newly generated mod and open the mod’s folder. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789801919974473758/unknown.png)
+![](https://i.imgur.com/OW7NxmB.png)
 
 						Figure 3
 
@@ -33,7 +33,7 @@ Move vanilla copies of the package files you want to modify into your mod’s Co
 
 These can all be found in BIOGame\CookedPCConsole. However, if you are using the Genesis 2 DLC, it has its own BIOP_Char.pcc file which overrides the base game, and you’ll need to pull the file from BIOGAME/DLC/DLC_CON_DH1 instead. _NOTE: if you can only see a “Default.sfar” file in the DLC_CON_DH1 folder, extract your DLC using the DLC extractor tool in ME3Explorer (which you will need to open in just a moment in Step 2.)_
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789802656599113738/unknown.png)
+![](https://i.imgur.com/b1p73ip.png)
 
 						Figure 4
 
@@ -49,7 +49,7 @@ First, open ME3Explorer – ME3Tweaks’ Fork.  This can be accessed via the Mod
 
 Nightly is the most recent version. Stable is, well, more stable. This tutorial uses Nightly, but Stable should work the same way for everything included here. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789803041716830218/unknown.png)
+![](https://i.imgur.com/8jyuySq.png)
 
 						Figure 5
 
@@ -60,7 +60,7 @@ Now, open TWO instances of the Package Editor. That’s right, open one, then op
 
 It should look something like this: 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789803400896053258/unknown.png)
+![](https://imgur.com/GhZICPg)
 
 						Figure 6
 
@@ -72,13 +72,13 @@ BIOP_Char’s hair sub-package is full of hairstyles that might be used during c
 
 We’re gonna use EDI’s hair as a base transfer, though, just...cus.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789803568089006090/unknown.png)
+![](https://i.imgur.com/JRzVkRR.png)
 
 						Figure 7
 
 Drag Export 1462 Hair PROEva (in the BIOG_HMF_HIR_PRO file) over to Export 15282 biog_hmf_hir_pro (in the BIOP_Char file).  Choose Clone All References (Experimental).  Ta-da! We have EDI’s hair at the bottom of BIOP_Char’s hair package. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789803678440882186/unknown.png)
+![](https://i.imgur.com/S0hLBhn.png)
 
 						Figure 8
 
@@ -90,23 +90,23 @@ So first off, we need to rename the package to something unique. In the Package 
 
 You can retain the basic naming convention – just change PROEva to something that represents the hair mod you’re using. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789804350443880458/unknown.png)
+![](https://i.imgur.com/lPbXDUu.png)
 
 						Figure 9
 
 Now that the new name has been added to the package, you can enter it as the Object Name in the pane on the right-hand side of the screen, then “Save all changes”.  
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789804458824695818/unknown.png)
+![](https://i.imgur.com/UMvBc4s.png)
 
 						Figure 10
 
 You must add the name to the package, then change the Object Name, then save changes, for each entry. Yes, this is boring and fiddly. Turn Figure 11 into Figure 12.  
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789804584267677706/unknown.png)
+![](https://i.imgur.com/YZMKZWt.png)
 
 						Figure 11
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789804692318060634/unknown.png)
+![](https://i.imgur.com/Qcj5rsx.png)
 
 						Figure 12
 
@@ -118,13 +118,13 @@ A quick tour of the hair package.  In Figure 12, Exp 29187 is the material – w
 
 Now, to actually replace the mesh. Right-click on the mesh and Open in Meshplorer.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789805257462120468/unknown.png)
+![](https://i.imgur.com/KMsMyp1.png)
 
 						Figure 13
 
 Find your new hair mesh – it should be at the bottom.  The number of bones is highlighted in red. You can only import a mesh with the same number of bones. Right-click, Replace Mesh from UDK. You’ll get a little dialogue box with a drop down, but there will only be one entry in it.  Choose that, watch your new mesh load.  Save the file. Close Meshplorer.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789805389763313675/unknown.png)
+![](https://i.imgur.com/TKJDlpM.png)
 
 						Figure 14
 
@@ -143,13 +143,13 @@ Most hair packages will have either one texture or none (because they use a text
 
 > **You must then link the textures to the material.** Choose the material instance (Export 29187 in Figure 13). Go to the Interpreter tab, then under TexterParameterValues, expand Item 0 (the diff texture entry) and enter the export number for the correct Diff texture (green highlight). 
 
-> ![](https://cdn.discordapp.com/attachments/691743425367900164/789805798410289152/unknown.png)
+> ![](https://i.imgur.com/A3g6euy.png)
 
 >                                                                 Figure 15
 
 > If you have a Norm texture, then select Item 0 and choose “Add Array Element” (Green). This will create Item 1. Change the blue entry to HAIR_Norm. Then amend the export number highlighted in red to reflect the new Norm texture’s export number.
 
-> ![](https://cdn.discordapp.com/attachments/691743425367900164/789805902441349120/unknown.png)
+> ![](https://i.imgur.com/4e7f7nr.png)
 
 >                                                                   Figure 16
 
@@ -159,7 +159,7 @@ Most hair packages will have either one texture or none (because they use a text
 
 In the Package Editor, navigate to the texture that needs replacing, and choose the texture tab in the right-hand pane. Figure 17 shows the texture highlighted in yellow and the texture tab in green.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789806495218794497/unknown.png)
+![](https://i.imgur.com/c5XxvYB.png)
 
 						Figure 17
 
@@ -167,7 +167,7 @@ Next, set the box highlighted in blue to “Create new TFC” (this stands for T
 
 You will be asked to name your new TFC file and a suggested name will be provided based on your DLC mod’s name. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789806674566316042/unknown.png)
+![](https://i.imgur.com/7tlXwrX.png)
 
 						Figure 18
 
@@ -185,7 +185,7 @@ In Step 2, we cloned a vanilla hairstyle from BIOG_HMF_HIR_PRO into BIOP_Char. N
 
 Once again, open two instances of the Package Editor and open up one file in each. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789806907849834496/unknown.png)
+![](https://i.imgur.com/MYcKLYT.png)
 
 						Figure 19
 
@@ -199,13 +199,13 @@ But currently, it’s just sitting hidden. There’s no way to access it via the
 
 For this we’ll be back working with BIOP_Char only. Towards the top of the file tree, there is an Export titled “BioChar Player”, which you can expand in order to edit various parts of the character creation options. As highlighted in blue in Figure 20 below, there is a high level division between options for Male and Female Shepard. We are working with FemShep. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807185336205312/unknown.png)
+![](https://i.imgur.com/MkQlPVY.png)
 
 						Figure 20
 
 The right-hand pane (Interpreter tab) has a number of options. Expand the file tree as shown in Figure 20. Items 0 through 12 correspond to the 13 vanilla hair options available to FemShep during Character Creation. We need to add one. Select the final entry (Item 12) and “Add Array Element” (highlighted in red). 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807378610126848/unknown.png)
+![](hhttps://i.imgur.com/nBaoMjd.png)
 
 						Figure 21
 
@@ -213,7 +213,7 @@ The new Item 13 will be an identical copy of Item 12. We will need to rename and
 
 Figure 22 shows the changed names, and highlights in yellow where new new names/Export numbers need to be added and set.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807501586464778/unknown.png)
+![](https://i.imgur.com/GkTE8vz.png)
 
 						Figure 22
 
@@ -225,7 +225,7 @@ Items 8 through 11 all refer to “SpecShift” textures. I’m going to be supe
 
 Most of your work will be on Items 4 through 7 – the textures for the actual hair mesh itself.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807599994011678/unknown.png)
+![](https://i.imgur.com/TWXEWc6.png)
 
 						Figure 23
 
@@ -235,7 +235,7 @@ OH GOD, WE’RE ALMOST DONE.
 
 Now we need to explore a different branch of the file tree.  This time expand “Textures: Object array” as shown in Figure 24.  
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807700224770058/unknown.png)
+![](https://i.imgur.com/QbxFqa6.png)
 
 						Figure 24
 
@@ -245,7 +245,7 @@ LAST BIT.
 
 This time we’re expanding “MorphCategories: Struct array”. We are looking for the section that tells the Character Creator how many “steps” to add to the hair slider.  That is, how many hairstyles it displays. It’s currently set to 13, which means hairstyle number 14 (our modded hair) won’t show up.  Set this to 14.  See red highlighted areas in Figure 25. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789807818047488040/unknown.png)
+![](https://i.imgur.com/skRLZLt.png)
 
 								Figure 25
 
@@ -293,13 +293,13 @@ This tutorial assumes you have a mesh in .upk format and textures in either .dds
 
 Open the .pcc file in ME3Explorer’s Meshplorer tool. Find the modded hairstyle. Right-click, “Export Mesh to UDK”. Now you have a .udk file!
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789808966648463380/unknown.png)
+![](https://i.imgur.com/KupVKlI.png)
 
 						Appendix: Figure 1
 
 Next, right-click, Open in Package Editor.  This will open the Package Editor on the mesh and the texture should be immediately below it.  Click on the texture, choose the Texture tab in the right-hand pane (blue highlight).  Export to PNG (red highlight).  Now you have a .png texture file!
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789809046038773800/unknown.png)
+![](https://i.imgur.com/oVYxVtC.png)
 
 						Appendix: Figure 2
 
@@ -307,13 +307,13 @@ Next, right-click, Open in Package Editor.  This will open the Package Editor on
 
 You can use Mass Effect Modder to extract the .dds files.  Launch Mass Effect Modder from the Mod Manager’s tools menu.  
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789809752598642689/unknown.png)
+![](https://i.imgur.com/HYhdZUb.png)
 
 						Appendix: Figure 3
 
 In Mass Effect Modder, under the Mass Effect 3 header, go to Mods Manager → Extract Mods and choose the texture file shipped with the mod. It will ask you to designate a folder where the extracted .dds files will be saved. 
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789810085815779328/unknown.png)
+![](https://i.imgur.com/gE430MM.png)
 
 						Appendix: Figure 4
 
@@ -339,7 +339,7 @@ Your textures may not be formatted correctly for highlights. If the hair is dark
 
 Open your texture file in GIMP. Choose Colours-→Components-→Decompose. Choose RGBA as the colour model and make sure “decompose to layers” is checked. Click okay. You should now have a greyscale image with four layers.
 
-![](https://cdn.discordapp.com/attachments/691743425367900164/789810430238392320/unknown.png)
+![](https://i.imgur.com/ep7WBND.png)
 
 						Appendix: Figure 5
 
