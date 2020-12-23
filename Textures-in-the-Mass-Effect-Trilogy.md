@@ -30,6 +30,13 @@ Textures in Mass Effect 2/3 are much easier to work with than Mass Effect, in th
 
 These textures are referenced by data offsets in the external mips of a texture (storage types of extUnc, extZlib, extLZO), along with the filename and guid as properties of the texture. Only mips higher than 6 are stored externally, all lower ones are stored locally in the package. Mips above the 6th one, if stored locally, must be in an export that contains the `NeverStream` flag, with it's value set to true, otherwise the package will crash the game when LODs are raised and the file is loaded. You will see an I/O failure on the package file in ME3Logger output if this condition occurs.
 
+In DLC folders, TFC files must be named Textures_[DLCFolderName].tfc. The game will not look for any TFC files in a DLC folder beyond this one in the DLC's CookedPC[Console] directory. TFCs can only be up to 2GiB in size, and textures in them can be stored in several ways:
+- Uncompressed (extUnc) - TFC files in ME3 SFARs are all extUnc, as the SFAR itself provides the compression for the TFC
+- Compressed with LZO (extLZO, ME2)
+- Compressed with Zlib (extZlib, ME3)
+
+Compression of textures with LZO and Zlib have no effect on the texture quality, as these algorithms are lossless.
+
 Textures in these games are loaded on a background thread, so slow disk access is typically not a big issue. Mass Effect 2 seems to have issues with texture loading causing FaceFX to desynchronize from the audio due to FaceFX not being synced up with anything.
 
 ## Empty Mips
