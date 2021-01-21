@@ -3,6 +3,11 @@ Welcome to the ME3Explorer wiki!
 If you're a mod developer and want to write a tutorial on how to do something modding related, feel free to make pages on this wiki and link to them on the ME3Tweaks Discord's #resources channel.
 
 
+# Documentation Jam
+If you're working on a page for the Documentation Jam (Jan 2021), please post a link to the page under this section so participants know what topics are being worked on.
+
+ - [Debugging the Mass Effect Trilogy, Mgamerz](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
+
 
 # File & Data format
 * [Textures in the Mass Effect Trilogy](https://github.com/ME3Tweaks/ME3Explorer/wiki/Textures-in-the-Mass-Effect-Trilogy)
