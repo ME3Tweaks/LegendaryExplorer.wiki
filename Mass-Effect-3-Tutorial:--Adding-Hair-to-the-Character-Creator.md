@@ -60,7 +60,7 @@ Now, open TWO instances of the Package Editor. That’s right, open one, then op
 
 It should look something like this: 
 
-![](https://imgur.com/GhZICPg)
+![](https://i.imgur.com/GhZICPg.png)
 
 						Figure 6
 
