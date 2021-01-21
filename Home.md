@@ -7,6 +7,7 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 If you're working on a page for the Documentation Jam (Jan 2021), please post a link to the page under this section so participants know what topics are being worked on.
 
  - [Debugging the Mass Effect Trilogy, Mgamerz](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
+ - [Overview of the Dialogue Editor, beccatoria](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
 
 
 # File & Data format
