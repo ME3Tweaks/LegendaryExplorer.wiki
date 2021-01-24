@@ -3,6 +3,7 @@ Debugging issues in the Mass Effect trilogy can be difficult, especially if you 
 
 Depending on which game you are modding, you will have different tools available. In order of how "easy" it is to debug a game, Mass Effect 3 is the easiest, followed by Mass Effect, and finally ending with the 'cursed' Mass Effect 2.
 
+### Game specific tools
 Each game has specific debugging tools for the game, in addition to the global tools we'll discuss below.
 
 #### Mass Effect
