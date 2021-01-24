@@ -4,14 +4,14 @@ Debugging issues in the Mass Effect trilogy can be difficult, especially if you 
 Depending on which game you are modding, you will have different tools available. In order of how "easy" it is to debug a game, Mass Effect 3 is the easiest, followed by Mass Effect, and finally ending with the 'cursed' Mass Effect 2.
 
 ### Game specific tools
-Each game has specific debugging tools for the game, in addition to the global tools we'll discuss below.
+Each game has specific debugging tools for the game, in addition to the global tools we'll discuss below. ASI mods are native code mods that run along with the game and can provide additional features.
 
 #### Mass Effect
 Mass Effect conveniently outputs program logs, which include crash error messages for some crashes. It is by far the most useful output, but it only typically only helps with crashes. The native SDK we have for ME1 is built differently than ME2/ME3 and is not easy to use, and as such, there are no game-hooking ASIs.
  - The application log located in Documents/BioWare/Mass Effect/Logs
 
 #### Mass Effect 2
-Mass Effect 2 removed the logging feature from the first game, as well as fully stripping out any useful debug methods. As such there is no way for us to tell why the game crashed or see internal debug methods (such as ClientMessage), which can be very frustrating to debug.
+Mass Effect 2 removed the logging feature from the first game, as well as fully stripping out any useful debug methods. As such there is no way for us to tell why the game crashed (without resorting to a debugger & disasembler), or see internal debug methods (such as ClientMessage), which means developing mods for ME2 can be very frustrating when the game begins to crash.
  - Kismet Logger ASI
  - Function Logger ASI
  - Streaming Levels HUD ASI
