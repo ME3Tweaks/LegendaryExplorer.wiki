@@ -1,4 +1,27 @@
 # Debugging the Mass Effect Trilogy
+Debugging issues in the Mass Effect trilogy can be difficult, especially if you don't know where to begin. As a developer, you should ensure you're taking consistent snapshots of your mod, as an issue that appears at one point may be triggered by changes further back then your last save. Many modders have learned the hard way when working on mods that a backup saves valuable time - once your file is broken, without a backup you have no way to get it back without recreating it.
+
+Depending on which game you are modding, you will have different tools available. In order of how "easy" it is to debug a game, Mass Effect 3 is the easiest, followed by Mass Effect, and finally ending with the 'cursed' Mass Effect 2.
+
+Each game has specific debugging tools for the game, in addition to the global tools we'll discuss below.
+
+#### Mass Effect
+Mass Effect conveniently outputs program logs, which include crash error messages for some crashes. It is by far the most useful output, but it only typically only helps with crashes. The native SDK we have for ME1 is built differently than ME2/ME3 and is not easy to use, and as such, there are no game-hooking ASIs.
+ - The application log located in Documents/BioWare/Mass Effect/Logs
+
+#### Mass Effect 2
+Mass Effect 2 removed the logging feature from the first game, as well as fully stripping out any useful debug methods. As such there is no way for us to tell why the game crashed or see internal debug methods (such as ClientMessage), which can be very frustrating to debug.
+ - Kismet Logger ASI
+ - Function Logger ASI
+ - Streaming Levels HUD ASI
+
+#### Mass Effect 3
+Mass Effect 3 does not have a logging feature, but they left an internal native method stub for 'appErrorF', which is the internal procedure call for logging error messages. By default this was a stub and did nothing, but with the ME3 Logger ASI installed, calls to this method are logged. It only catches handled error messages and crashes, unhandled errors that crash the application are unlikely to be logged. Common output from this log includes bad import/export/name index, I/O error operation on files, Serial Size mismatch, incorrect class declarations, and more.
+ - Kismet Logger ASI
+ - Function Logger ASI
+ - Streaming Levels HUD ASI
+ - ME3Logger ASI
+
 
 P L A C E H O L D E R
 
@@ -7,6 +30,7 @@ Topics include:
  - ProcMon tutorial debugging
  - ME3Logger + ME3Explorer debugging
  - Mod Manager debugging
+
 
 
 ## Using Process Monitor (ProcMon)
