@@ -9,11 +9,14 @@ _BioConversations_, on the other hand, are cinematic situations where conversati
 We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify where a conversation's cameras you want to edit is located, and how to know if this guide is applicable to it, please refer to the end of this guide.
 With all that said, let's get started!
 
-* Tweaking an Existing Camera
+### Tweaking an Existing Camera
 The first thing you need to do is identify which camera you want to edit.
-You can quickly do this by:
-1. Expanding the InterpGroupDirector
-2. Clicking on the InterpTrackDirector track
+You can quickly do this with the following steps:
+<ADD STEP TO OPEN THE INTERPDATA IN THE INTERPVIEWER>
+1. Expand the InterpGroupDirector. With it expanded you can see when 
+2. Click on the InterpTrackDirector track.
+3. On the lower center, expand the CutTrack property.
+4. 
 3. Checking the array elements inside the CutTrack array
 
 
