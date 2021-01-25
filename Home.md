@@ -9,7 +9,7 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
  - [Debugging the Mass Effect Trilogy, Mgamerz](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
  - [Overview of the Dialogue Editor, beccatoria](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
  - [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Intro-to-Plot-Management)
- - [Working with Cameras, Exkywor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Working-with-Cameras-in-Mass-effect-3)
+ - [Working with Cameras, Exkywor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3:-Working-with-Cameras-in-Conversations-in-InterpDatas)
 
 
 # File & Data format
