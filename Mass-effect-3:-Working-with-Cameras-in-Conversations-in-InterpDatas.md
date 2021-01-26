@@ -10,6 +10,14 @@ We're gonna continue under the assumption that you've found a suitable conversat
 With all that said, let's get started!
 
 ### Tweaking an Existing Camera
+Once you have your InterpData object opened in the InterpViewer, you'll be able to see the cameras the object currently has. If you expand a camera you'll see the following:
+![Figure 1](https://imgur.com/a/tl0RF3z)
+1. The camera InterpGroup container. Contains the position and fov tracks.
+2. The InterpTrackMove track. This is where the position and rotation of a camera is set.
+3. The FOVAngle track. This track controls the FOV (Field of View) of the camera, and can have different keys having different values at different times.
+4. A key. These determine when a specific set of values happen. Multiple keys allow you to have change of values over time, creating movement.
+5. The track's properties. This area is context depending, you'll be able to modify and add/remove different properties depending on the track you have selected.
+
 The first thing you need to do is identify which camera you want to edit.
 You can quickly do this with the following steps:
 <ADD STEP TO OPEN THE INTERPDATA IN THE INTERPVIEWER>
