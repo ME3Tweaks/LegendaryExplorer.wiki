@@ -34,9 +34,8 @@ Figure 3
 3. The keys in the track, similar to the camera ones.
 4. The InterpTrackEvent. This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-### Tweaking an Existing Camera
-Now that you know the main elements, we can proceed to identify the camera you want to edit.
-You can quickly do this with the following steps:
+### Identify the Camera to Edit
+Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the InterpGroupDirector.
 2. Click on the InterpTrackDirector track.
 3. On the Interpreter area (Figure 2, 5), expand the CutTrack property.
@@ -48,13 +47,38 @@ _Each item in the CutTrack array maps to a key in the timeline, where the first 
 ![Figure 5](https://i.imgur.com/g4n2k71.png)  
 Figure 5  
 
+A more precise method is discussed later on, in the _Advanced Tricks_ section of this guide.
+
+### Tweaking the Camera
+With your camera chosen, we can finally get to the fun part.
+Click on the InterpTrackMove track of your chosen camera, and you'll see the following:
+
+![Figure 6](https://i.imgur.com/zlRPmOO.png)
+Figure 6  
+
+1. The PosTrack. This track contains the controls for the camera's position.
+![Figure 7](https://i.imgur.com/9ApDo68.png)  
+Figure 7  
+As with the InterpGroupDirector, each key in the timeline maps to an item in the _Points_ array. Expanding an Item reveals the controls for the camera's position.
+The InVal controls when the key happens in the timeline.
+The OutVal contains the X, Y, and Z positional values. X and Y control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The Z value controls how high or low the camera is.
+We'll discus the ArriveTangent, LeaveTangent, and InterpMode later on, but these change how changes between Items happen.
+
+To change any of these values, click on the value to change, then on the top of the Interpreter area you can input the new value, and then click _Set_ to set the change.
+![Figure 8](https://i.imgur.com/CLizj36.png)  
+Figure 8  
+
+
+
+
 * _Rotation_
-* _Position_
 * _FOV_
 * How Cameras are Controlled?
 * Adding and Switching to a New Camera
 * Motion Between Cameras
 
-**Advanced Tricks**
+## Advanced Tricks
 - Finding your PCC
 - Finding your InterpData
+### Getting precise positions for your camera
+You may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right! But don't worry, there's hope. I'm gonna show you how to be able to get the desired position and rotation in-game so you get precise values and can visualize what you're doing.
