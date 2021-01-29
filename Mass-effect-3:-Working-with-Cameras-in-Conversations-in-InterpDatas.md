@@ -64,13 +64,22 @@ The InVal controls when the key happens in the timeline.
 The OutVal contains the X, Y, and Z positional values. X and Y control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The Z value controls how high or low the camera is.
 We'll discus the ArriveTangent, LeaveTangent, and InterpMode later on, but these change how changes between Items happen.
 
-To change any of these values, click on the value to change, then on the top of the Interpreter area you can input the new value, and then click _Set_ to set the change.
-![Figure 8](https://i.imgur.com/CLizj36.png)  
+2. EulerTrack. This track controls the camera's rotation.  
+![Figure 8](https://i.imgur.com/knKY489.png)  
 Figure 8  
+The InVal controls when the key happens in the timeline.
+The Outval contains the X, Y, and Z positional values. The X value is the rotation along the Roll axis, the Y value is the rotation along the Pitch axis, and the Z value is the rotation along the Yaw axis.  
+<img src="https://i.imgur.com/YSLAmAt.png" alt="Figure 9" width="400"/>  
+Figure 9  
 
+3. The LookupTrack (NEEDS RESEARCH!!!). This track allows you to have a visual key added into the timeline. Without it you won't see any key markers.
+The Time property is where you set at what time to add the key.  
+![Figure 10](https://i.imgur.com/nWGdESN.png)  
+Figure 10  
 
-
-
+To change any of the values in these tracks, click on the value to change, then on the top of the Interpreter area you can input the new value, and then click _Set_ to set the change.  
+![Figure 11](https://i.imgur.com/CLizj36.png)   
+Figure 11   
 * _Rotation_
 * _FOV_
 * How Cameras are Controlled?
