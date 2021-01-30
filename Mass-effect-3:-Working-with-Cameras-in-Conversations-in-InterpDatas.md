@@ -87,6 +87,7 @@ The other thing you can change from the camera InterpGroup is the field of view 
 2. Expand the FloatTrack.
 3. Expand the points array and the desired element.
 4. Change the values to what you want.
+Do note that the items in the FOVAngle track don't necessarily need to be the same amount or match those in the InterpTrackMove.
 
 ![Figure 12](https://i.imgur.com/nECAao8.png)  
 Figure 12  
@@ -94,12 +95,14 @@ Figure 12
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.
 ![Figure 13](https://i.imgur.com/IS9w5i0.png)
 Figure 13  
-Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you move the camera position closer to the subject you'll see that what has changed is, in fact, the area captured by the camera.
+Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.
 ![Figure 14](https://i.imgur.com/kr8ZbIq.png)  
 Figure 14  
 As you can see, an effect of a higher FOV value is that faces and subjects seem to become thinner and stretched forward, while a smaller FOV value makes the subject appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for close-ups, 24-36 FOV works the best.
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
+
+### Depth of Field
 
 ### Creating Motion
 
