@@ -36,6 +36,9 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
 **ME1**
 * [*advanced*] [Creating ME1 DLC mods with custom textures](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-ME1-DLC-mods-with-custom-textures)
 
+**ME2**
+* [*easy*] [Adding powers to ME2 Shepard](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-powers-to-ME2-characters)
+
 **ME3**
 * [*easy*] [Adding Helmets Back To Cutscenes That Remove Them](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-Helmets-Back-To-Cutscenes-That-Remove-Them) (Package Editor)
 * [*easy*] [How To Change Hair, Eye, and Skin Color for NPCS](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-To-Change-Hair,-Eye,-and-Skin-Color-for-NPCS) (Package Editor)
