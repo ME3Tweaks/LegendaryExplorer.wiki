@@ -144,6 +144,14 @@ Figure 21
 Make sure that if you add a new array element to either the PosTrack, EulerTrack, or LookupTrack, you also add a new element to the other ones, or else the game will crash. Also, remember that if you make a change of the InVal (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The FOV, DoF, and InterpTrackDirector tracks are independent and not subject to these observations.
 
 #### Switching Between Cameras
+Switching between cameras is very similar to what we've done before. This is controlled in the CutTrack of the InterpTrackDirector of the InterpGroup Director.
+<img src="https://i.imgur.com/49ggVWo.png" alt="Figure 22" width="600"/>  
+Figure 22  
+Inside an element of the CutTrack you'll find:
+1. TargetCamGroup. Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera group name.
+2. Time. Controls when the game is gonna switch to the given camera.
+3. TransitionTime. This sets the length of the transition between the previous camera and the current one. A value of 0 makes the change instantenous, while higher numbers make the transition longer, and is read as seconds (1 second, 2 seconds... n seconds). This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
+4. bSkipcameraReset. !!!
 
 #### Creating Motion
 
