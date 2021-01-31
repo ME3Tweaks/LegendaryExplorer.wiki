@@ -9,7 +9,7 @@ _BioConversations_, on the other hand, are cinematic situations where conversati
 We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify where a conversation's cameras you want to edit is located, and how to know if this guide is applicable to it, please refer to the end of this guide.
 With all that said, let's get started!
 
-### The Key Elements
+## The Key Elements
 Once you have your InterpData object opened in the InterpViewer, you'll be able to see the two important InterpGroups for camera work: The _Camera_ group, and the _InterpGroupDirector_.  
 
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
@@ -34,7 +34,7 @@ Figure 3
 3. The keys in the track, similar to the camera ones.
 4. The InterpTrackEvent. This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-### Identify the Camera to Edit
+## Identify the Camera to Edit
 Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the InterpGroupDirector.
 2. Click on the InterpTrackDirector track.
@@ -49,10 +49,10 @@ Figure 5
 
 A more precise method is discussed later on, in the _Advanced Tricks_ section of this guide.
 
-### Tweaking the Camera
+## Tweaking the Camera
 With your camera chosen, we can finally get to the fun part.
 
-#### The Position and Rotation
+### The Position and Rotation
 Click on the InterpTrackMove track of your chosen camera, and you'll see the following:
 
 ![Figure 6](https://i.imgur.com/zlRPmOO.png)
@@ -83,7 +83,7 @@ To change any of the values in these tracks, click on the value to change, then 
 ![Figure 11](https://i.imgur.com/CLizj36.png)   
 Figure 11   
 
-#### The Field of View
+### The Field of View
 From the camera InterpGroup you can also change the field of view of the camera, which you can change in the same way you changed any of the properties seen before:
 1. Click on the track.
 2. Expand the FloatTrack.
@@ -104,7 +104,7 @@ As you can see, an effect of a higher FOV value is that faces and subjects seem 
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
 
-#### The Depth of Field
+### The Depth of Field
 The DOF can be edited from the InterpGroupDirector group, by working in the BioEvtSysTrackDOF.
 ![Figure 15](https://i.imgur.com/W0XwaR4.png)
 
@@ -129,7 +129,7 @@ Figure 17
 <img src="https://i.imgur.com/YaG1Htm.jpg" alt="Figure 18" width="1200"/>  
 Figure 18
 
-#### Add/Remove a Key for Position/FOV/DoF
+### Add/Remove a Key for Position/FOV/DoF
 To add a new key click on the desired array (Points for PosTrack, EulerTrack, LookupTrack, and FloatTrack; m_aDOFData for DOF):  
 <img src="https://i.imgur.com/PtSkgzJ.png" alt="Figure 19" width="800"/>  
 Figure 19  
@@ -143,7 +143,7 @@ Figure 21
 
 Make sure that if you add a new array element to either the PosTrack, EulerTrack, or LookupTrack, you also add a new element to the other ones, or else the game will crash. Also, remember that if you make a change of the InVal (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The FOV, DoF, and InterpTrackDirector tracks are independent and not subject to these observations.
 
-#### Switching Between Cameras
+### Switching Between Cameras
 Switching between cameras is very similar to what we've done before. This is controlled in the CutTrack of the InterpTrackDirector of the InterpGroup Director.
 <img src="https://i.imgur.com/49ggVWo.png" alt="Figure 22" width="600"/>  
 Figure 22  
@@ -153,10 +153,32 @@ Inside an element of the CutTrack you'll find:
 3. TransitionTime. This sets the length of the transition between the previous camera and the current one. A value of 0 makes the change instantenous, while higher numbers make the transition longer, and is read as seconds (1 second, 2 seconds... n seconds). This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
 4. bSkipcameraReset. !!!
 
-#### Creating Motion
+### Controlling Motion Interpolation
+The way the game changes between the position/rotation of two elements is controlled with the InterpMode, ArriveTangent, and LeaveTangent.
+<img src="https://i.imgur.com/8ljNvda.png" alt="Figure 23" width="600"/>  
+Figure 23  
+The InterpMode is generally set to CIM_CurveAutoClamped, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. What the Arrive and Leave Tangents control will make sense in a second, thought controlling them manually from the Interpreter is pretty much never done.
+The real power of these elements lies in the Curve Editor, where you can visualize and easily manually control the changes. To access the Curve Editor click on it under the Interpreter area, and you'll see the following:  
+<img src="https://i.imgur.com/HDex0rU.png" alt="Figure 23" width="500"/>  
+Figure 23  
+1. The PosTrack's values. Clicking on any of them will change the curve display to visualize the elements that are in there.
+2. The EulterTrack's values. Similar to the PosTrack's.
+3. The Interpolation modes. From here you can easily change between modes.
+4. The track element. These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.
 
-### Adding New Cameras
-With all the previous knowledge, adding and switch to different cameras is super simple.
+The available interpolation modes are as follow:  
+<img src="https://i.imgur.com/JKwyTEB.png" alt="Figure 24" width="800"/>  
+Figure 24  
+- Constant: Makes the current element's position/rotation not change, and then instantly switch values to the next element.
+- Linear: Makes the change between elements be linear without smoothening at the start or end.
+- Auto: Smooths the curve by making the start and end smoother. Usually Auto/Clamped works better.
+- Auto/Clamped: Makes the curve smooth by tweaking the start and end of the elements.
+- User: Allows for a custom made curve. It's switched to whenever you manually tweak the handles of the track element.
+- Break: No idea!!!
+
+The ArriveTangent and LeaveTangent control the handles of the points in the curve, but it's better to modify them from the curve editor, rather than manually inputting the values.
+
+## Adding New Cameras
 
 
 ## Advanced Tricks
