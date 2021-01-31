@@ -129,9 +129,26 @@ Figure 17
 <img src="https://i.imgur.com/YaG1Htm.jpg" alt="Figure 18" width="1200"/>  
 Figure 18
 
-### Creating Motion
+#### Add/Remove a Key for Position/FOV/DoF
+To add a new key click on the desired array (Points for PosTrack, EulerTrack, LookupTrack, and FloatTrack; m_aDOFData for DOF):  
+<img src="https://i.imgur.com/PtSkgzJ.png" alt="Figure 19" width="800"/>  
+Figure 19  
+Then click on "Add Array Element".
+<img src="https://i.imgur.com/K9BiuCf.png" alt="Figure 20" width="600"/>  
+Figure 20  
+This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.
+To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.
+<img src="https://i.imgur.com/YnbJdlX.png" alt="Figure 21" width="600"/>  
+Figure 21  
 
-### Adding and Switching to New Cameras
+Make sure that if you add a new array element to either the PosTrack, EulerTrack, or LookupTrack, you also add a new element to the other ones, or else the game will crash. Also, remember that if you make a change of the InVal (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The FOV, DoF, and InterpTrackDirector tracks are independent and not subject to these observations.
+
+#### Switching Between Cameras
+
+#### Creating Motion
+
+### Adding New Cameras
+With all the previous knowledge, adding and switch to different cameras is super simple.
 
 
 ## Advanced Tricks
