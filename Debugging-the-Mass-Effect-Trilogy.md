@@ -50,3 +50,8 @@ The toolbar at the top of ProcMon is where useful actions are performed. The one
 ![Toolbar](https://i.imgur.com/h3CdtOV.png)
 
 Capture enable/disable is the magnifying glass, with the items directly to the right of it being autoscroll, clear log, and filter, in order. At this time you should disable capture and clear the log. You can tell capture is disabled when the log is cleared by looking at the bottom left of the window.
+
+## ME3Logger
+ME3Logger is an asi mod for Mass Effect 3, and ages ago was directly included in the binkw32.dll bypass (not asi loader version). You can install this ASI from within ME3Explorer's ASI Manager, or ME3Tweaks Mod Manager's ASI Mod Manager (located in the tools menu).
+
+![ME3Logger - in ME3Explorer](https://i.imgur.com/8TrHY5c.png)
