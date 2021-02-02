@@ -178,11 +178,37 @@ Figure 24
 
 The ArriveTangent and LeaveTangent control the handles of the points in the curve, but it's better to modify them from the curve editor, rather than manually inputting the values.
 
-## Adding New Cameras
+Adding new cameras is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
+## Miscellaneous
+Here I'll cover some extra information that is very handy when working with cameras.
 
-## Advanced Tricks
+### Getting Precise Camera Positions
+After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
+
+#### Setting things up
+Before going in-game, we need to add a couple of keybindings to the BioInput in the game's Coalesced.
+To do so:
+1. Open the Coalesced Editor.
+2. Next to Source, click "Browse".
+3. Navigate to and select your game's Coalesced.bin. It should be under "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin".
+4. Click on "Convert".
+5. Go to the folder where the Coalesced was converted. If you didn't change anything it should be "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced".
+6. Open the BioInput.xml file.
+7. Look for "\<Section name="sfxgame.sfxgamemodeconversation"\>" and paste the following text under "\<Value type="2"\>( Name="MouseY", Command="PC_LookY" )</Value>" (it'll end up looking as Figure 25, down below):  
+    <Value type="2">( Name="A", Command="PC_StrafeLeft" )</Value>  
+    <Value type="2">( Name="D", Command="PC_StrafeRight" )</Value>  
+    <Value type="2">( Name="W", Command="PC_MoveForward" )</Value>  
+    <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>    
+8. Save the file.
+9. Go back to the Coalesced Editor, click "Browse" next to Source.
+10. Navigate to and select Coalesced.xml. It's inside the same folder as the "BioInput.xml".
+11. For Destination, choose the path where the original Coalesced.bin was. "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\".
+12. Click Convert.
+13. You can leave the Coalesced folder that was created at the beginning, or you can delete if you want. DO NOT delete the Coalesced.bin file that you just created.  
+<img src="https://i.imgur.com/fT2pS6G.png" alt="Figure 25" width="800"/>  
+Figure 25  
+
 - Finding your PCC
 - Finding your InterpData
-### Getting precise positions for your camera
-You may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right! But don't worry, there's hope. I'm gonna show you how to be able to get the desired position and rotation in-game so you get precise values and can visualize what you're doing.
+
