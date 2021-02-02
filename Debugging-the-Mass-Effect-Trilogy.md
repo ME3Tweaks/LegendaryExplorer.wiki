@@ -51,7 +51,34 @@ The toolbar at the top of ProcMon is where useful actions are performed. The one
 
 Capture enable/disable is the magnifying glass, with the items directly to the right of it being autoscroll, clear log, and filter, in order. At this time you should disable capture and clear the log. You can tell capture is disabled when the log is cleared by looking at the bottom left of the window.
 
+## ME3Explorer Debugging Tools
+
+
+## ME3Tweaks Mod Manager Debugging Tools
+
 ## ME3Logger
 ME3Logger is an asi mod for Mass Effect 3, and ages ago was directly included in the binkw32.dll bypass (not asi loader version). You can install this ASI from within ME3Explorer's ASI Manager, or ME3Tweaks Mod Manager's ASI Mod Manager (located in the tools menu).
 
 ![ME3Logger - in ME3Explorer](https://i.imgur.com/8TrHY5c.png)
+
+When Mass Effect 3 is running, calls to `appErrorF` inside of the game's executable will be routed out to a file named 'me3log.txt' next to the game executable. If your game is crashing (or you've run out of ideas), looking at this log may help indicate what the problem is.
+
+The following types of messages are reported by ME3Logger (but are not limited to) are fairly generic in nature and may not accurately describe the actual error that occurred. Some of the error messages include:
+
+**I/O error operating on file <file>**
+ - The file was attempted to be read in a way that produced an error. This could mean it was reading beyond the end of the file (or at a negative offset), or data may attempted to be loaded that is inconsistent with engine design. For example, reading the 7th or higher mip on a texture that is not externally stored, but the texture is missing the 'NeverStream' flag, will result in an I/O error reading on that file.
+
+**Import index out of bounds**
+ - The listed import index will be a positive value. You need to add one, then multiple it by -1 to get the actual stored value. You can try searching a decompressed's package hex for this value (4 bytes, little endian) to try to figure out the offset of where this data is actually stored at.
+
+**Export index out of bounds**
+ - The listed export index will be a positive value. You need to add 1 to get the get the actual stored value. You can try searching a decompressed's package hex for this value (4 bytes, little endian) to try to figure out the offset of where this data is actually stored at.
+
+**Name index out of bounds**
+ - The listed name index will be a positive or negative value. Only 0 and positive values within the name table range are valid.  You can try searching a decompressed's package hex for this value (4 bytes, little endian) to try to figure out the offset of where this data is actually stored at.
+
+### Finding the entry by offset
+Once you've found the offset. You can use Package Editor's 'Find entry by offset' feature to locate what entry contains that offset of data.
+![Find Entry by Offset](https://i.imgur.com/aL0vLsv.png)
+
+
