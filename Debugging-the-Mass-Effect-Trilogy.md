@@ -56,6 +56,15 @@ A vital step in using procmon is filtering the events down to only what is relev
 
 ![Procmon Filter](https://i.imgur.com/3WeGgvq.png)
 
+### Identifying issues
+Common issues you will likely be looking for are things like the following:
+* Is the right file actually being loaded? (E.g. is my DLC mounted high enough? Did I name a file wrong?)
+* What was the last file that was read before the game died?
+* Was the read offset correct (for things like what offset in a TFC is being accessed - rare, but may be useful)
+
+ProcMon is a powerful tool that takes some playing around with to get a feel for the power of it. The filters allow you to greatly scope down what you're looking for. ProcMon can be used to discover application's hidden or lesser known features, such as it looking for flag files, or in areas that are unknown - like how Unreal Engine can load packages from the Documents folder first.
+
+
 ## ME3Explorer Debugging Tools
 ME3Explorer has a few debugging tools available in it that can help find broken files. While it will not catch a lot of cases that can crash the game (since there are effectively infinite), many common ones stem from invalid properties and references.
 
