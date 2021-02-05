@@ -73,13 +73,13 @@ Inside of Package Editor, there is a 'Debugging' menu. Once a package is loaded,
 
 ![Debugging menu](https://i.imgur.com/ljdloff.png)
 
-**Find entry via File Offset**
+### Find entry via File Offset
 You can find an entry that contains a specified offset in a file using this feature. You typically use this with output from ME3Logger to try and track down invalid data after finding instances of the invalid numerical value in an uncompressed package file.
 
-**Find entry via Tag**
+### Find entry via Tag
 You can use this to find an entry that has a specific Tag nameproperty. Not that useful for debugging game issues but can help track down actors that don't do what you want.
 
-**Check for duplicate indexes**
+## Check for duplicate indexes
 This feature will check for any entries that have a duplicate full-instanced index. Unreal Engine 3 will not hold duplicate objects in memory, and the full object path - the name of the object, and it's index - are used. This system can greatly complicate mod design, and easily increase memory usage if abused. It is a key part of Unreal Engine 3 and you should adhere to it as best as possible, even though it can be difficult at times.
 
 Paths are constructed by concatenating each object in the heirarchy with a . - so, for example, in the below picture, the highlighted object's full path is `Wwise_Samara_Loy_Cinedesign.Wwise_Samara_Loy_Cinedesign`.
