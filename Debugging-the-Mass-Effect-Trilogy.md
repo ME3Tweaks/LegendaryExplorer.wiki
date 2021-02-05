@@ -61,6 +61,7 @@ Common issues you will likely be looking for are things like the following:
 * Is the right file actually being loaded? (E.g. is my DLC mounted high enough? Did I name a file wrong?)
 * What was the last file that was read before the game died?
 * Was the read offset correct (for things like what offset in a TFC is being accessed - rare, but may be useful)
+* Was my package file actually fully read? Or was just the beginning of the file? This typically means there is something wrong in the package header itself, or the metadata about the package such as import or export tables.
 
 ProcMon is a powerful tool that takes some playing around with to get a feel for the power of it. The filters allow you to greatly scope down what you're looking for. ProcMon can be used to discover application's hidden or lesser known features, such as it looking for flag files, or in areas that are unknown - like how Unreal Engine can load packages from the Documents folder first.
 
