@@ -57,6 +57,12 @@ A vital step in using procmon is filtering the events down to only what is relev
 ![Procmon Filter](https://i.imgur.com/3WeGgvq.png)
 
 ## ME3Explorer Debugging Tools
+ME3Explorer has a few debugging tools available in it that can help find broken files. While it will not catch a lot of cases that can crash the game (since there are effectively infinite), many common ones stem from invalid properties and references.
+
+Inside of Package Editor, there is a 'Debugging' menu. Once a package is loaded, you can use features in this menu to help identify issues in the package. It's not super robust - most of these are experiments that got promoted into usable features - but they can help identify issues, if you know the loaded file is the one causing issues.
+
+![Debugging menu](https://i.imgur.com/ljdloff.png)
+
 
 
 ## ME3Tweaks Mod Manager Debugging Tools
