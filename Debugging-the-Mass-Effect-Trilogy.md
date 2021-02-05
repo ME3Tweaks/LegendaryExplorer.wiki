@@ -32,7 +32,6 @@ Topics include:
  - Mod Manager debugging
 
 
-
 ## Using Process Monitor (ProcMon)
 Process Monitor is a very useful utility that logs tons of things a process does, from file reading, registry key reading, subprocess start/stop, thread start/stop... While a lot of these features are not useful to us, ones such as ReadFile are. We're going to go through a scenario and use ProcMon to try and identify the issue.
 
@@ -50,6 +49,11 @@ The toolbar at the top of ProcMon is where useful actions are performed. The one
 ![Toolbar](https://i.imgur.com/h3CdtOV.png)
 
 Capture enable/disable is the magnifying glass, with the items directly to the right of it being autoscroll, clear log, and filter, in order. At this time you should disable capture and clear the log. You can tell capture is disabled when the log is cleared by looking at the bottom left of the window.
+
+### Filter events to only the game
+A vital step in using procmon is filtering the events down to only what is relevant, otherwise you're going to dig through a lot of useless info. Sometimes it's useful to see everything, but often it will not be. Below is an example setting that I use to see which pcc files are being used by Mass Effect 2 (Origin version).
+
+![Procmon Filter](https://i.imgur.com/3WeGgvq.png)
 
 ## ME3Explorer Debugging Tools
 
