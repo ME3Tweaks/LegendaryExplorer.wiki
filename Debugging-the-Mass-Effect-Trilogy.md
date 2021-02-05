@@ -27,7 +27,7 @@ P L A C E H O L D E R
 
 Topics include:
  - Available debugging tools for each game
- - ProcMon tutorial debugging
+ - ProcMon intro
  - ME3Logger + ME3Explorer debugging
  - Mod Manager debugging
 
@@ -73,7 +73,35 @@ Inside of Package Editor, there is a 'Debugging' menu. Once a package is loaded,
 
 ![Debugging menu](https://i.imgur.com/ljdloff.png)
 
+**Find entry via File Offset**
+You can find an entry that contains a specified offset in a file using this feature. You typically use this with output from ME3Logger to try and track down invalid data after finding instances of the invalid numerical value in an uncompressed package file.
 
+**Find entry via Tag**
+You can use this to find an entry that has a specific Tag nameproperty. Not that useful for debugging game issues but can help track down actors that don't do what you want.
+
+**Check for duplicate indexes**
+This feature will check for any entries that have a duplicate full-instanced index. Unreal Engine 3 will not hold duplicate objects in memory, and the full object path - the name of the object, and it's index - are used. This system can greatly complicate mod design, and easily increase memory usage if abused. It is a key part of Unreal Engine 3 and you should adhere to it as best as possible, even though it can be difficult at times.
+
+Paths are constructed by concatenating each object in the heirarchy with a . - so, for example, in the below picture, the highlighted object's full path is `Wwise_Samara_Loy_Cinedesign.Wwise_Samara_Loy_Cinedesign`.
+
+![fullpath example](https://i.imgur.com/X0mBFxh.png)
+
+You may notice some objects end with a _0, _1, etc. These are 'indexes' of names, and can be used to help make memory-distinct objects. You can edit the index of the object name in the `Metadata` tab. Index values of 0 are not displayed, and values greater than zero are shown, but with the value decremented by 1 so they line up with Unreal's internal system.
+
+![memory index](https://i.imgur.com/fX1EUBe.png)
+
+Level object memory indexes (items under `TheWorld` object) are tied to the local level, so they can have same named objects as other levels. Objects outside of `TheWorld` however will be compared to existing items in memory.
+
+Here's an example:
+You want to edit BioH_Vixen_00.pcc, which is ME2 Miranda. You change her hair, save the package, and then go to test it at in the starting level of BioP_ProCer. Miranda looks normal in the table scene - this is normal, as the Miranda shown here is not actually the BioH_Miranda, but rather another actor that has her mesh. You go to the end of the mission and upon meeting her... she looks like normal Miranda. What gives?
+
+Inside of BioP_ProCer is a copy of Miranda - SFXPawn_Miranda, specifically, and this copy is kept in memory for the whole level. The Miranda at the end may be the same one from her BioH_Miranda.pcc file - but since most of her data was already in memory from BioP_ProCer by the time her BioH_Vixen file loaded, it saw it was already in memory and was never used.
+
+To fix this, you must make the root object that is referenced, and sub objects too, have a different name. Renaming a single object is not enough as it may use a version already in memory that points to the original values.
+
+For example, renaming Miranda's class itself will make the game use the new class, assuming it is the object that was referenced - but while her BioH's BIOG_HMF hair mesh has changed, it was not renamed, so it still used the version in memory, as it is still a duplicate by name.
+
+Duplicate index checker in ME3Explorer only checks the local package, and ignores trashed items, as we purposely make these duplicate objects so they are not stored in memory more than once.
 
 ## ME3Tweaks Mod Manager Debugging Tools
 
