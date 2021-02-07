@@ -6,7 +6,7 @@ In Mass Effect 3, cameras operate in two types of situations: _Animcutscenes_ an
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. These are not covered by this guide.  
 _BioConversations_, on the other hand, are cinematic situations where conversations happen. These can be ambient conversations, where no camera work happens, or have a _BioStage_ that allows, among other things, for cameras to be set up and manipulated. Now, these _BioStages_ can have automatic cameras set up that are triggered when a conversation piece has no _InterpData_ associated with it, or the one it had finished playing. _BioStages_ can also have cameras that operate inside _InterpData_ blocks, these give you greater control over how things look and are the ones we're gonna be discussing in this guide.
 
-We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify where a conversation's cameras you want to edit is located, and how to know if this guide is applicable to it, please refer to the end of this guide.
+We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify if this guide is applicable to the camera you want to edit, please refer to the miscellaneous section at the end of this guide.
 With all that said, let's get started!
 
 ## The Key Elements
@@ -211,25 +211,31 @@ Figure 25
 
 #### Getting the coordinates
 With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.
-You'd probably want to slow the conversation with the slomo [0-n] console command and then pause it with playersonly when the camera you want to edit is active.
-With the game paused, type toggledebugcamera into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
+You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.
+With the game paused, type `toggledebugcamera` into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
 <img src="https://i.imgur.com/NnCTAQw.png" alt="Figure 26" width="1000"/>  
 Figure 26  
 On the top left of your screen you'll see CamLoc and CamRot, among other things.  
 CamLoc is the location of the camera in (X, Y, Z) form.  
 CamRot is the rotation of the camera in (Y, Z, X) form. The first value is the Y value, the second the Z, and the third the X. These values are in unreal degrees. 1 degree equals 182.04 unreal degrees, so you can easily convert back and forth. You can also use the Hex Converter tool in the latest ME3Explorer build, which has a built-in converter.  
-You can change the camera's FOV by typing fov [0-n] into the console. On the debug camera mode you can't see the effects of the DOF though.  
-Do keep in mind that if you use toggledebugcamera you'll need to restart the game if you want to load a save because the game will crash otherwise.
+You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
+Do keep in mind that if you use `toggledebugcamera` you'll need to restart the game if you want to load a save because the game will crash otherwise.
 
 ### Is this a Suitable Camera?
-As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a BioStage and don't have InterpGroup controls. So, how can you know if this is applicable to your camera?  
+As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a BioStage and don't have InterpGroup controls. So, how can you know if this is applicable to your camera?
+
+#### Is it in Bio Cinematic Mode?
+If you type `profile conversation` into the console, and all you get is Bio Cinematic Mode ON, then this guide is not applicable to it.  (Type `profile none` to disable the conversation profiler)
+![Figure 27](https://i.imgur.com/Tb1Ylcj.png)  
+Figure 27
 
 #### Does the conversation have a BioStage?
-To know if it has a BioStage go into the game and type `profile conversation` into the console. This will display new information in the HUD. There take a look at the Kismet Action part, which will give you a path to the conversation's starting object.
-![Figure 27](https://imgur.com/CJqzSQh)  
-Figure 27  
-Launch the Sequence Editor and open the PCC mentioned at the beginning of the Kismet Action. Select the described sequence and find the SFXSeqAct_StartConversation object.  
-![Figure 28](https://i.imgur.com/duJWjQa.png)  
+To know if it has a BioStage go into the game and type `profile conversation` into the console. This will display new information in the HUD. There take a look at the Kismet Action part, which will give you a path to the conversation's starting object.   
+![Figure 28](https://i.imgur.com/CJqzSQh.png)  
 Figure 28  
-If the sequence object has BioStage node attached to it, then it does have a BioStage, otherwise... well... it doesn't.
+Launch the Sequence Editor and open the PCC mentioned at the beginning of the Kismet Action. Select the described sequence and find the SFXSeqAct_StartConversation object.  
+![Figure 29](https://i.imgur.com/duJWjQa.png)  
+Figure 29  
+If the sequence object has BioStage node attached to it, then it does have a BioStage, otherwise... well... it doesn't.  
 If it does not have it then this guide is not suitable for the camera you want to edit.
+
