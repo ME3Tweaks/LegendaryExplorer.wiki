@@ -240,7 +240,7 @@ If the sequence object has BioStage node attached to it, then it does have a Bio
 If it does not have it then this guide is not suitable for the camera you want to edit.
 
 #### Is the camera a Matinee camera?
-Only Matinee cameras can be controlled manually via InterpGroups in the way described in this guide. To know if it's one go into `player conversation` mode and check if it says Matinee Camera.  
+Only Matinee cameras can be controlled manually via InterpGroups in the way described in this guide. To know if it's one, go into `player conversation` mode and check if it says Matinee Camera.  
 Figure 30 is a Matinee camera:  
 ![Figure 30](https://i.imgur.com/eLKTWxk.png)
 Figure 30  
@@ -250,3 +250,13 @@ Figure 31
 
 #### Does it have an InterpGroup to control it?
 Lastly, if all of the above checks pass but when you check into the corresponding InterpDatas for the conversation there is no InterpGroup that controls the camera, this guide does not apply. It is possible to add new InterpGroups to control the Matinee cameras, but it's outside the current scope of the guide.
+
+### Finding the Right InterpData
+To find which InterpData contains the camera InterpGroup you want to edit, if there's any dialogue in the file, open the file containing the StarConversation object with the Sequence Editor, then right-click it and select Open in Dialogue Editor.  
+![Figure 32](https://i.imgur.com/sa4s1eU.png)  
+Figure 32  
+In the Dialogue Editor, search for the conversation node containing the piece of dialogue that triggers around your camera. Click said node, go into the Matinee tab in the right, and click the icon displayed in Figure 33, which will open the InterpData in the Interp Viewer. (If the Dialogue Editor does not display the dialogue texts above/beside the nodes, you need to load the TLK for the game into it. How to do so is not covered by this guide.)  
+![Figure 33](https://i.imgur.com/XVMNU0d.png)  
+Figure 33  
+Then it's a matter of checking if the InterpData has a camera InterpGroup. If it doesn't, check other InterpDatas/Dialogue Nodes around it, sometimes the camera work may happen in a previous InterpData.  
+If the Matinee camera happens in a moment that contains no dialogue, you'll need to open the file in the InterpViewer and manually check by trial and error the InterpDatas in the file, until you find the camera you need to edit.
