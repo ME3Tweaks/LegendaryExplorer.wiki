@@ -239,3 +239,14 @@ Figure 29
 If the sequence object has BioStage node attached to it, then it does have a BioStage, otherwise... well... it doesn't.  
 If it does not have it then this guide is not suitable for the camera you want to edit.
 
+#### Is the camera a Matinee camera?
+Only Matinee cameras can be controlled manually via InterpGroups in the way described in this guide. To know if it's one go into `player conversation` mode and check if it says Matinee Camera.  
+Figure 30 is a Matinee camera:  
+![Figure 30](https://i.imgur.com/eLKTWxk.png)
+Figure 30  
+While Figure 31 does not contain a Matinee Camera:  
+![Figure 31](https://i.imgur.com/ZWpvuLd.png)  
+Figure 31
+
+#### Does it have an InterpGroup to control it?
+Lastly, if all of the above checks pass but when you check into the corresponding InterpDatas for the conversation there is no InterpGroup that controls the camera, this guide does not apply. It is possible to add new InterpGroups to control the Matinee cameras, but it's outside the current scope of the guide.
