@@ -1,40 +1,44 @@
-## **WORK IN PROGRESS**
+# WORK IN PROGRESS
+Hello there.  
+The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
-The goal of this guide is to help you understand how cameras in InterpDatas work in Mass Effect 3, how to control them, add new ones, and create motion between them so you can modify the camera work behind conversations in the game.
-
-In Mass Effect 3, cameras operate in two types of situations: _Animcutscenes_ and _BioConversations_.  
+Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
+In Mass Effect 3, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. These are not covered by this guide.  
-_BioConversations_, on the other hand, are cinematic situations where conversations happen. These can be ambient conversations, where no camera work happens, or have a _BioStage_ that allows, among other things, for cameras to be set up and manipulated. Now, these _BioStages_ can have automatic cameras set up that are triggered when a conversation piece has no _InterpData_ associated with it, or the one it had finished playing. _BioStages_ can also have cameras that operate inside _InterpData_ blocks, these give you greater control over how things look and are the ones we're gonna be discussing in this guide.
+_BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or interrupts. Sometimes no interaction happens, but generally this a sign of them.  
+These can be _ambient conversations_, where no camera work happens, have automatic _Behavior cameras_, or have a _BioStage_ that allows, among other things, for cameras to be set up and manipulated. In these _BioStages_ is where _Matinee cameras_ occur.  
+_Matinee cameras_ have default position, rotation, FOV, and DOF values, but if a _camera InterpGroup_ is set to control them, they can be controlled manually, which is what we're gonna be discussing in this guide.
 
-We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify if this guide is applicable to the camera you want to edit, please refer to the miscellaneous section at the end of this guide.
+We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify if the camera you want to edit is applicable for this guide, please refer to the [Miscellaneous section](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous) at the end.  
+If you also still need to identify where the _camera InterpGroup_ for your camera is located, also refer to the [Miscellaneous section](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous).
 With all that said, let's get started!
 
-## The Key Elements
-Once you have your InterpData object opened in the InterpViewer, you'll be able to see the two important InterpGroups for camera work: The _Camera_ group, and the _InterpGroupDirector_.  
+# The Key Elements
+Once you have your _InterpData_ object opened in the **Interp Viewer**, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
 
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
-Figure 1
+_Figure 1_
 
-Expanding the camera group will display the following:
+Expanding the camera group will display the following releveant elements:
 
 ![Figure 2](https://i.imgur.com/8dMgXp8.png)  
-Figure 2
-1. The camera InterpGroup container. Contains the position and fov tracks.
-2. The InterpTrackMove track. This is where the position and rotation of a camera is set.
-3. The FOVAngle track. This track controls the FOV (Field of View) of the camera, and can have different keys having different values at different times.
-4. The keys in the track. These determine when a specific set of values happen. Multiple keys allow you to have change of values over time, creating movement.
-5. The Interpreter. This area is context depending, you'll be able to modify and add/remove different properties depending on the track you have selected.
+_Figure 2_
+1. **The camera InterpGroup.** Contains the position and FOV tracks.
+2. **The InterpTrackMove track.** Where the position and rotation of a camera is set.
+3. **The FOVAngle track.** The FOV _(Field of View)_ of the camera.
+4. **The track's keys.** These are a visual display of when values are set to happen. Multiple keys allow you to have a change in them over time.
+5. **The Interpreter.** This area is context depending. You'll be able to modify and add/remove different properties depending on the track you have selected.
 
-Expanding the InterpGroupDirector will display the following:
+Expanding the _InterpGroupDirector_ will display the following:
 
 ![Figure 3](https://i.imgur.com/ecJY2IR.png)  
-Figure 3
-1. The InterpTrackDirector track. This is where you control which camera is active at different moments.
-2. The BioEvtSysTrackDOF track. Here is where the DOF (Depth of Field) is set. You can change it through the timeline with the different keys.
-3. The keys in the track, similar to the camera ones.
-4. The InterpTrackEvent. This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
+_Figure 3_
+1. **The InterpTrackDirector track.** This is where you control which camera is active.
+2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is set.
+3. **The track's keys.** Similar to the camera grop ones.
+4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-## Identify the Camera to Edit
+# Identify the Camera to Edit
 Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the InterpGroupDirector.
 2. Click on the InterpTrackDirector track.
@@ -180,7 +184,7 @@ The ArriveTangent and LeaveTangent control the handles of the points in the curv
 
 Adding new cameras is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
-## Miscellaneous
+# Miscellaneous
 Here I'll cover some extra information that is very handy when working with cameras.
 
 ### Getting Precise Camera Positions
