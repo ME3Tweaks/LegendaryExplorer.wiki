@@ -1,6 +1,21 @@
 Hello there.  
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
+### Content
+- [The Key Elements](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-key-elements)
+- [Identifying the Camera to Edit](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#identifying-the-camera-to-edit)
+- [Operating the Camera](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
+    - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
+    - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
+    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-depth-of-field)
+    - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#addremove-a-key-for-positionfovdof)
+    - [Switching Between Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
+    - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#controlling-motion-interpolation)
+- [Miscellaneous](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous)
+    - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#getting-precise-camera-position-and-rotation)
+    - [Is This a Suitable Camera?](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#is-this-a-suitable-camera)
+    - [Finding the Right InterpData](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#finding-the-right-interpdata)
+
 Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
 In Mass Effect 3, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 
@@ -50,7 +65,7 @@ Now that you know the main elements, you can identify which camera to edit with 
 ![Figure 4](https://i.imgur.com/UgqFNKh.png)  
 _Figure 4_  
 
-Each item in the CutTrack array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+Each item in the _CutTrack_ array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
 
 5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
 
@@ -101,7 +116,7 @@ To change any of the values in these tracks, click on the value to change, then 
 ![Figure 11](https://i.imgur.com/CLizj36.png)   
 _Figure 11_  
 
-## The Field of View
+## Field of View
 The Field of View controls the area captured by the camera.  
 From the camera _InterpGroup_ you can also change the field of view of the camera. You can change this in the same way you changed any of the properties seen before:
 1. Click on the track.
@@ -127,7 +142,7 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
 
-## The Depth of Field
+## Depth of Field
 The Depth of Field controls the area in focus and the area out of focus.  
 The DOF can be edited from the _InterpGroupDirector_ group, by working in the _BioEvtSysTrackDOF_.  
 
@@ -158,7 +173,7 @@ _Figure 17_
 ![Figure 18](https://i.imgur.com/YaG1Htm.jpg)  
 _Figure 18_  
 
-## Add/Remove a Key for Position/FOV/DoF
+## Add/Remove a Key for Position/FOV/DOF
 To add a new key, click on the desired array (_Points_ for _PosTrack, EulerTrack, LookupTrack,_ and _FloatTrack_; _m_aDOFData_ for _DOF_):  
 
 ![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
@@ -225,7 +240,7 @@ Adding new camera _InterpGroups_ is something a bit more involved with its own t
 # Miscellaneous
 Here I'll cover some extra information that is very handy when working with cameras.
 
-## Getting Precise Camera Positions
+## Getting Precise Camera Position and Rotation
 After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
 
 ### Setting things up
@@ -270,7 +285,7 @@ These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, s
 You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
 Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
 
-## Is this a Suitable Camera?
+## Is This a Suitable Camera?
 As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a _BioStage_ and don't have _InterpGroup_ controls. So, how can you know if this is applicable to your camera?
 
 ### Is it in Bio Cinematic Mode?
