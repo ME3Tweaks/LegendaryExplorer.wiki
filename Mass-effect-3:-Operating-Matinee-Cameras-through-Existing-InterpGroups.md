@@ -7,7 +7,7 @@ The goal of this guide is to help you understand how to operate _Matinee cameras
 - [Operating the Camera](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
     - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
-    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-depth-of-field)
+    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#depth-of-field)
     - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#addremove-a-key-for-positionfovdof)
     - [Switching Between Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#controlling-motion-interpolation)
