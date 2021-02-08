@@ -153,55 +153,68 @@ _Figure 17_
 _Figure 18_  
 
 ## Add/Remove a Key for Position/FOV/DoF
-To add a new key click on the desired array (Points for PosTrack, EulerTrack, LookupTrack, and FloatTrack; m_aDOFData for DOF):  
-<img src="https://i.imgur.com/PtSkgzJ.png" alt="Figure 19" width="800"/>  
-Figure 19  
-Then click on "Add Array Element".
-<img src="https://i.imgur.com/K9BiuCf.png" alt="Figure 20" width="600"/>  
-Figure 20  
-This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.
-To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.
-<img src="https://i.imgur.com/YnbJdlX.png" alt="Figure 21" width="600"/>  
-Figure 21  
+To add a new key, click on the desired array (_Points_ for _PosTrack, EulerTrack, LookupTrack,_ and _FloatTrack_; _m_aDOFData_ for _DOF_):  
 
-Make sure that if you add a new array element to either the PosTrack, EulerTrack, or LookupTrack, you also add a new element to the other ones, or else the game will crash. Also, remember that if you make a change of the InVal (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The FOV, DoF, and InterpTrackDirector tracks are independent and not subject to these observations.
+![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
+_Figure 19_  
 
-### Switching Between Cameras
-Switching between cameras is very similar to what we've done before. This is controlled in the CutTrack of the InterpTrackDirector of the InterpGroup Director.
-<img src="https://i.imgur.com/49ggVWo.png" alt="Figure 22" width="600"/>  
-Figure 22  
-Inside an element of the CutTrack you'll find:
-1. TargetCamGroup. Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera group name.
-2. Time. Controls when the game is gonna switch to the given camera.
-3. TransitionTime. This sets the length of the transition between the previous camera and the current one. A value of 0 makes the change instantenous, while higher numbers make the transition longer, and is read as seconds (1 second, 2 seconds... n seconds). This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
-4. bSkipcameraReset. !!!
+Then click on _Add Array Element_.  
 
-### Controlling Motion Interpolation
-The way the game changes between the position/rotation of two elements is controlled with the InterpMode, ArriveTangent, and LeaveTangent.
-<img src="https://i.imgur.com/8ljNvda.png" alt="Figure 23" width="600"/>  
-Figure 23  
-The InterpMode is generally set to CIM_CurveAutoClamped, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. What the Arrive and Leave Tangents control will make sense in a second, thought controlling them manually from the Interpreter is pretty much never done.
-The real power of these elements lies in the Curve Editor, where you can visualize and easily manually control the changes. To access the Curve Editor click on it under the Interpreter area, and you'll see the following:  
-<img src="https://i.imgur.com/HDex0rU.png" alt="Figure 23" width="500"/>  
-Figure 23  
-1. The PosTrack's values. Clicking on any of them will change the curve display to visualize the elements that are in there.
-2. The EulterTrack's values. Similar to the PosTrack's.
-3. The Interpolation modes. From here you can easily change between modes.
-4. The track element. These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.
+![Figure 20](https://i.imgur.com/K9BiuCf.png)  
+ 
+This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.  
+To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.  
+
+![Figure 21](https://i.imgur.com/YnbJdlX.png)  
+_Figure 21_  
+
+Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+
+## Switching Between Cameras
+Switching between cameras is very similar to what we've done before. This is controlled in the _CutTrack_ of the _InterpTrackDirector_, in the _InterpGroupDirector_.  
+
+![Figure 22](https://i.imgur.com/49ggVWo.png)  
+_Figure 22_  
+
+Inside an element of the _CutTrack_ you'll find:
+1. **TargetCamGroup.** Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
+2. **Time.** Controls when the game is gonna switch to the given camera.
+3. **TransitionTime.** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
+4. **bSkipcameraReset.** Its effects are unknown to me at the moment of writing this guide.
+
+## Controlling Motion Interpolation
+The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
+
+![Figure 23](https://i.imgur.com/8ljNvda.png)  
+_Figure 23_  
+
+The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
+The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
+To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
+
+![Figure 23](https://i.imgur.com/HDex0rU.png)  
+_Figure 23_  
+
+1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
+2. **The EulterTrack's values.** Similar to the PosTrack's.
+3. **The Interpolation modes.** From here you can change between interpolation modes.
+4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
 
 The available interpolation modes are as follow:  
-<img src="https://i.imgur.com/JKwyTEB.png" alt="Figure 24" width="800"/>  
+
+![Figure 24](https://i.imgur.com/JKwyTEB.png)
 Figure 24  
-- Constant: Makes the current element's position/rotation not change, and then instantly switch values to the next element.
-- Linear: Makes the change between elements be linear without smoothening at the start or end.
-- Auto: Smooths the curve by making the start and end smoother. Usually Auto/Clamped works better.
-- Auto/Clamped: Makes the curve smooth by tweaking the start and end of the elements.
-- User: Allows for a custom made curve. It's switched to whenever you manually tweak the handles of the track element.
-- Break: No idea!!!
 
-The ArriveTangent and LeaveTangent control the handles of the points in the curve, but it's better to modify them from the curve editor, rather than manually inputting the values.
+- **Constant:** Makes the current element's position/rotation not change, and then instantly switch values to the next element.
+- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
+- **Auto:** Smooths the curve by making the start and end smoother. Usually Auto/Clamped works better.
+- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
+- **User:** Allows for a custom made curve. It's switched to whenever you manually tweak the handles of the track element.
+- **Break:** Its effects are unknown to me at the moment of writing this guide.  
 
-Adding new cameras is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
+The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
+
+Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
 # Miscellaneous
 Here I'll cover some extra information that is very handy when working with cameras.
