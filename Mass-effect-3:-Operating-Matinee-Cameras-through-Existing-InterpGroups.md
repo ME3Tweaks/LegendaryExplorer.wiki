@@ -3,6 +3,7 @@ The goal of this guide is to help you understand how to operate _Matinee cameras
 
 Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
 In Mass Effect 3, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
+
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. These are not covered by this guide.  
 _BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or interrupts. Sometimes no interaction happens, but generally this a sign of them.  
 These can be _ambient conversations_, where no camera work happens, have automatic _Behavior cameras_, or have a _BioStage_ that allows, among other things, for cameras to be set up and manipulated. In these _BioStages_ is where _Matinee cameras_ occur.  
@@ -22,6 +23,7 @@ Expanding the camera group will display the following relevant elements:
 
 ![Figure 2](https://i.imgur.com/8dMgXp8.png)  
 _Figure 2_
+
 1. **The camera InterpGroup.** Contains the position and FOV tracks.
 2. **The InterpTrackMove track.** Where the position and rotation of a camera are set.
 3. **The FOVAngle track.** The FOV _(Field of View)_ of the camera.
@@ -32,6 +34,7 @@ Expanding the _InterpGroupDirector_ will display the following:
 
 ![Figure 3](https://i.imgur.com/ecJY2IR.png)  
 _Figure 3_
+
 1. **The InterpTrackDirector track.** This is where you control which camera is active.
 2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is set.
 3. **The track's keys.** Similar to the camera group ones.
@@ -43,10 +46,14 @@ Now that you know the main elements, you can identify which camera to edit with 
 2. Click on the _InterpTrackDirector_ track.
 3. On the Interpreter area (Figure 2, #5), expand the _CutTrack_ property.
 4. Identify the _Item_ that corresponds to the camera key in the timeline.
+
 ![Figure 4](https://i.imgur.com/UgqFNKh.png)  
 _Figure 4_  
+
 Each item in the CutTrack array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+
 5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
+
 ![Figure 5](https://i.imgur.com/g4n2k71.png)  
 _Figure 5_  
 
@@ -202,7 +209,7 @@ _Figure 23_
 The available interpolation modes are as follow:  
 
 ![Figure 24](https://i.imgur.com/JKwyTEB.png)
-Figure 24  
+_Figure 24_  
 
 - **Constant:** Makes the current element's position/rotation not change, and then instantly switch values to the next element.
 - **Linear:** Makes the change between elements be linear without smoothening at the start or end.
