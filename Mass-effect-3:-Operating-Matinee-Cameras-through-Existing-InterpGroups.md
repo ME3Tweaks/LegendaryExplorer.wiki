@@ -19,12 +19,12 @@ Once you have your _InterpData_ object opened in the **Interp Viewer**, you'll b
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
 _Figure 1_
 
-Expanding the camera group will display the following releveant elements:
+Expanding the camera group will display the following relevant elements:
 
 ![Figure 2](https://i.imgur.com/8dMgXp8.png)  
 _Figure 2_
 1. **The camera InterpGroup.** Contains the position and FOV tracks.
-2. **The InterpTrackMove track.** Where the position and rotation of a camera is set.
+2. **The InterpTrackMove track.** Where the position and rotation of a camera are set.
 3. **The FOVAngle track.** The FOV _(Field of View)_ of the camera.
 4. **The track's keys.** These are a visual display of when values are set to happen. Multiple keys allow you to have a change in them over time.
 5. **The Interpreter.** This area is context depending. You'll be able to modify and add/remove different properties depending on the track you have selected.
@@ -35,59 +35,67 @@ Expanding the _InterpGroupDirector_ will display the following:
 _Figure 3_
 1. **The InterpTrackDirector track.** This is where you control which camera is active.
 2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is set.
-3. **The track's keys.** Similar to the camera grop ones.
+3. **The track's keys.** Similar to the camera group ones.
 4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-# Identify the Camera to Edit
+# Identifying the Camera to Edit
 Now that you know the main elements, you can identify which camera to edit with the following steps:
-1. Expand the InterpGroupDirector.
-2. Click on the InterpTrackDirector track.
-3. On the Interpreter area (Figure 2, 5), expand the CutTrack property.
-4. Identify the Item that corresponds to the camera key in the timeline.
+1. Expand the _InterpGroupDirector_.
+2. Click on the _InterpTrackDirector_ track.
+3. On the Interpreter area (Figure 2, #5), expand the _CutTrack_ property.
+4. Identify the _Item_ that corresponds to the camera key in the timeline.
 ![Figure 4](https://i.imgur.com/UgqFNKh.png)  
-Figure 4  
-_Each item in the CutTrack array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array._
-5. Expand the desired item, which will display, among other things, which camera is active at that key.
+_Figure 4_  
+Each item in the CutTrack array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
 ![Figure 5](https://i.imgur.com/g4n2k71.png)  
-Figure 5  
+_Figure 5_  
 
-A more precise method is discussed later on, in the _Advanced Tricks_ section of this guide.
+# Operating the Camera
+With your camera chosen, we can finally get to the fun part!
 
-## Tweaking the Camera
-With your camera chosen, we can finally get to the fun part.
+## Position and Rotation
+Click on the _InterpTrackMove_ track of your chosen camera, and you'll see the following:
 
-### The Position and Rotation
-Click on the InterpTrackMove track of your chosen camera, and you'll see the following:
+![Figure 6](https://i.imgur.com/zlRPmOO.png)  
+_Figure 6_  
 
-![Figure 6](https://i.imgur.com/zlRPmOO.png)
-Figure 6  
+1. **PosTrack.** This track contains the controls for the camera's position.  
 
-1. The PosTrack. This track contains the controls for the camera's position.
 ![Figure 7](https://i.imgur.com/9ApDo68.png)  
-Figure 7  
-As with the InterpGroupDirector, each key in the timeline maps to an item in the _Points_ array. Expanding an Item reveals the controls for the camera's position.
-The InVal controls when the key happens in the timeline.
-The OutVal contains the X, Y, and Z positional values. X and Y control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The Z value controls how high or low the camera is.
-We'll discus the ArriveTangent, LeaveTangent, and InterpMode later on, but these change how changes between Items happen.
+_Figure 7_  
 
-2. EulerTrack. This track controls the camera's rotation.  
+As with the _InterpGroupDirector_, each key in the timeline maps to an item in the _Points_ array. Expanding an _Item_ reveals the controls for the camera's position:
+- The _InVal_ controls when the _Item_ happens in the timeline.
+- The _OutVal_ contains the **X, Y, and Z** positional values. **X** or **Y** control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The **Z** value controls how high or low the camera is.  
+We'll discuss the _ArriveTangent_, _LeaveTangent_, and _InterpMode_ later on, but these control how change between values happens.
+
+2. **EulerTrack.** This track controls the camera's rotation.  
+
 ![Figure 8](https://i.imgur.com/knKY489.png)  
-Figure 8  
-The InVal controls when the key happens in the timeline.
-The Outval contains the X, Y, and Z positional values. The X value is the rotation along the Roll axis, the Y value is the rotation along the Pitch axis, and the Z value is the rotation along the Yaw axis.  
-<img src="https://i.imgur.com/YSLAmAt.png" alt="Figure 9" width="400"/>  
-Figure 9  
+_Figure 8_  
 
-3. The LookupTrack (NEEDS RESEARCH!!!). This track allows you to have a visual key added into the timeline. Without it you won't see any key markers.
-The Time property is where you set at what time to add the key.  
+- The _InVal_ controls when the _Item_ happens in the timeline.
+- The _Outval_ contains the **X, Y, and Z** positional values. The **X** value is the rotation along the **Roll** axis, the **Y** value is the rotation along the **Pitch** axis, and the **Z** value is the rotation along the **Yaw** axis.  
+
+![Figure 9](https://i.imgur.com/YSLAmAt.png)  
+_Figure 9_  
+
+3. **LookupTrack**. This track allows you to have a visual key added into the timeline.  
+
 ![Figure 10](https://i.imgur.com/nWGdESN.png)  
-Figure 10  
+_Figure 10_  
 
-To change any of the values in these tracks, click on the value to change, then on the top of the Interpreter area you can input the new value, and then click _Set_ to set the change.  
+- _Time_ is where you set at what time to add the key.  
+Without the keys in this track you won't see any key markers. For every key in the _PosTrack_ or _EulerTrack_ there must be a corresponding one here.  
+
+
+To change any of the values in these tracks, click on the value to change, then on the top of the **Interpreter** area you can input the new value, and then click _Set_ to set the change.  
+
 ![Figure 11](https://i.imgur.com/CLizj36.png)   
-Figure 11   
+_Figure 11_  
 
-### The Field of View
+## The Field of View
 From the camera InterpGroup you can also change the field of view of the camera, which you can change in the same way you changed any of the properties seen before:
 1. Click on the track.
 2. Expand the FloatTrack.
