@@ -96,52 +96,63 @@ To change any of the values in these tracks, click on the value to change, then 
 _Figure 11_  
 
 ## The Field of View
-From the camera InterpGroup you can also change the field of view of the camera, which you can change in the same way you changed any of the properties seen before:
+The Field of View controls the area captured by the camera.  
+From the camera _InterpGroup_ you can also change the field of view of the camera. You can change this in the same way you changed any of the properties seen before:
 1. Click on the track.
-2. Expand the FloatTrack.
-3. Expand the points array and the desired element.
+2. Expand the _FloatTrack_.
+3. Expand the _Points_ array and the desired element.
 4. Change the values to what you want.
-Do note that the items in the FOVAngle track don't necessarily need to be the same amount or match those in the InterpTrackMove.
+Do note that the items in the _FOVAngle_ track don't necessarily need to be the same amount or match those in the _InterpTrackMove_.
 
 ![Figure 12](https://i.imgur.com/nECAao8.png)  
-Figure 12  
+_Figure 12_  
 
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.  
-<img src="https://i.imgur.com/IS9w5i0.png" alt="Figure 13" width="800"/>  
-Figure 13  
-Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.
-<img src="https://i.imgur.com/kr8ZbIq.png" alt="Figure 14" width="800"/>  
-Figure 14  
-As you can see, an effect of a higher FOV value is that faces and subjects seem to become thinner and stretched forward, while a smaller FOV value makes the subject appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for close-ups, 24-36 FOV works the best.
+
+![Figure 13](https://i.imgur.com/IS9w5i0.png)  
+_Figure 13_  
+
+Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.  
+
+![Figure 14](https://i.imgur.com/kr8ZbIq.png)  
+_Figure 14_  
+
+As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 24 to 36 FOV works the best.
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
 
-### The Depth of Field
-The DOF can be edited from the InterpGroupDirector group, by working in the BioEvtSysTrackDOF.
-![Figure 15](https://i.imgur.com/W0XwaR4.png)
+## The Depth of Field
+The Depth of Field controls the area in focus and the area out of focus.  
+The DOF can be edited from the _InterpGroupDirector_ group, by working in the _BioEvtSysTrackDOF_.  
 
-From here you can edit any of the DOF items inside the m_aDOFData array.
-The properties you can edit are the following:
+![Figure 15](https://i.imgur.com/W0XwaR4.png)  
+
+From here you can edit any of the DOF items inside the _m_aDOFData_ array.  
+The properties you can edit are the following:  
+
 ![Figure 16](https://i.imgur.com/4qAojBQ.png)  
-Figure 16
-1. fFocusDistance. The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
-2. fFocusInnerRadius. The radius of the area in focus. A higher value makes the area bigger.
-3. fFallofExponent. In theory it controls how abrupt or soft the focused area extends/ends at the edge of its area. However, its effects are not entirely clear, but lower values seem to reduce the focused area.
-4. fMaxNearBlurAmount. The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blue and 1 is max blue.
-5. fMaxFarBlurAmount. Similar to fMaxNearBlurAmount, but it affects the area from the center of the focused area and away from the camera.
-6. fBlurKernelSize. Controls how strong the blur is in the affected areas.
-7. fInterpolateSeconds. Controls how long does it take for the key to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 will make the change instantenous, while a bigger number of seconds allows for having a smooth transition.
-8. bEnableDOF. Enables/disables the DOF for that key.
-9. vFocusPosition. In theory it should control the position, in the X, Y, and Z axis, of the focused area from the center of it. However, changes to this value don't seem to show any noticeable change.
-10. cModulateBlurColor. It's effects are unknown.
+_Figure 16_  
+
+1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
+2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
+3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are not entirely clear, but lower values seem to reduce the focused area.
+4. **fMaxNearBlurAmount.** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
+5. **fMaxFarBlurAmount.** Similar to fMaxNearBlurAmount, but it affects the area from the center of the focused area and away from the camera.
+6. **fBlurKernelSize.** Controls how strong the blur is in the affected areas.
+7. **fInterpolateSeconds.** Controls how long it takes for the values to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for having a smoother transition.
+8. **bEnableDOF.** Enables/disables the DOF for that key.
+9. **vFocusPosition.** In theory it should control the position, in the X, Y, and Z-axis, of the focused area from the center of it. However, changes to these don't seem to show any noticeable change.
+10. **cModulateBlurColor.** Its effects are unknown.  
 
 Here's a visual help for the effects of these values:  
-<img src="https://i.imgur.com/ATVkrqF.png" alt="Figure 17" width="400"/>  
-Figure 17  
-<img src="https://i.imgur.com/YaG1Htm.jpg" alt="Figure 18" width="1200"/>  
-Figure 18
 
-### Add/Remove a Key for Position/FOV/DoF
+![Figure 17](https://i.imgur.com/ATVkrqF.png)  
+_Figure 17_  
+
+![Figure 18](https://i.imgur.com/YaG1Htm.jpg)  
+_Figure 18_  
+
+## Add/Remove a Key for Position/FOV/DoF
 To add a new key click on the desired array (Points for PosTrack, EulerTrack, LookupTrack, and FloatTrack; m_aDOFData for DOF):  
 <img src="https://i.imgur.com/PtSkgzJ.png" alt="Figure 19" width="800"/>  
 Figure 19  
