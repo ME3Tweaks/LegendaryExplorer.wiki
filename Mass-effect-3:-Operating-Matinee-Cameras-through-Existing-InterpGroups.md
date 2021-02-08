@@ -14,7 +14,7 @@ If you also still need to identify where the _camera InterpGroup_ for your camer
 With all that said, let's get started!
 
 # The Key Elements
-Once you have your _InterpData_ object opened in the **Interp Viewer**, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
+Once you have your _InterpData_ object opened in the **Interp Viewer** tool from ME3Explorer, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
 
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
 _Figure 1_
@@ -219,80 +219,104 @@ Adding new camera _InterpGroups_ is something a bit more involved with its own t
 # Miscellaneous
 Here I'll cover some extra information that is very handy when working with cameras.
 
-### Getting Precise Camera Positions
+## Getting Precise Camera Positions
 After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
 
-#### Setting things up
-Before going in-game, we need to add a couple of keybindings to the BioInput in the game's Coalesced.
+### Setting things up
+Before going in-game, we need to add a couple of keybindings to the _BioInput_ in the game's _Coalesced_.  
 To do so:
-1. Open the Coalesced Editor.
+1. Open the **Coalesced Editor** tool from ME3Explorer.
 2. Next to Source, click "Browse".
-3. Navigate to and select your game's Coalesced.bin. It should be under "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin".
+3. Navigate to and select your game's **Coalesced.bin**. It should be under `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin`
 4. Click on "Convert".
-5. Go to the folder where the Coalesced was converted. If you didn't change anything it should be "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced".
-6. Open the BioInput.xml file.
-7. Look for "\<Section name="sfxgame.sfxgamemodeconversation"\>" and paste the following text under "\<Value type="2"\>( Name="MouseY", Command="PC_LookY" )</Value>" (it'll end up looking as Figure 25, down below):  
-    <Value type="2">( Name="A", Command="PC_StrafeLeft" )</Value>  
+5. Go to the folder where the Coalesced was converted. If you didn't change anything it should be `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced`.
+6. Open the _BioInput.xml_ file.
+7. Look for `<Section name="sfxgame.sfxgamemodeconversation">` and paste the following text under `<Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>`. (it'll end up looking as _Figure 25_, down below):  
+```
+    <Value type="2">( Name="A", Command="PC_StrafeLeft" )\</Value>  
     <Value type="2">( Name="D", Command="PC_StrafeRight" )</Value>  
     <Value type="2">( Name="W", Command="PC_MoveForward" )</Value>  
     <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>    
+```
 8. Save the file.
-9. Go back to the Coalesced Editor, click "Browse" next to Source.
-10. Navigate to and select Coalesced.xml. It's inside the same folder as the "BioInput.xml".
-11. For Destination, choose the path where the original Coalesced.bin was. "[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\".
-12. Click Convert.
-13. You can leave the Coalesced folder that was created at the beginning, or you can delete if you want. DO NOT delete the Coalesced.bin file that you just created.  
-<img src="https://i.imgur.com/fT2pS6G.png" alt="Figure 25" width="800"/>  
-Figure 25  
+9. Go back to the **Coalesced Editor**, click "Browse" next to Source again.
+10. Navigate to and select _Coalesced.xml_. It's inside the same folder as the _BioInput.xml_.
+11. For Destination, choose the path where the original Coalesced.bin was. `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\`.
+12. Click "Convert".
+13. You can leave the coalesced folder that was created at the beginning, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
 
-#### Getting the coordinates
-With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.
-You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.
+![Figure 25](https://i.imgur.com/fT2pS6G.png)  
+_Figure 25_  
+
+### Getting the coordinates
+With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
+You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.  
 With the game paused, type `toggledebugcamera` into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
-<img src="https://i.imgur.com/NnCTAQw.png" alt="Figure 26" width="1000"/>  
-Figure 26  
-On the top left of your screen you'll see CamLoc and CamRot, among other things.  
-CamLoc is the location of the camera in (X, Y, Z) form.  
-CamRot is the rotation of the camera in (Y, Z, X) form. The first value is the Y value, the second the Z, and the third the X. These values are in unreal degrees. 1 degree equals 182.04 unreal degrees, so you can easily convert back and forth. You can also use the Hex Converter tool in the latest ME3Explorer build, which has a built-in converter.  
+
+![Figure 26](https://i.imgur.com/NnCTAQw.png)  
+__Figure 26_  
+
+On the top left of your screen you'll see **CamLoc** and **CamRot**, among other things.  
+- **CamLoc** is the location of the camera in **X, Y, Z** form.  
+- **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
+These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
+
 You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
-Do keep in mind that if you use `toggledebugcamera` you'll need to restart the game if you want to load a save because the game will crash otherwise.
+Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
 
-### Is this a Suitable Camera?
-As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a BioStage and don't have InterpGroup controls. So, how can you know if this is applicable to your camera?
+## Is this a Suitable Camera?
+As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a _BioStage_ and don't have _InterpGroup_ controls. So, how can you know if this is applicable to your camera?
 
-#### Is it in Bio Cinematic Mode?
-If you type `profile conversation` into the console, and all you get is Bio Cinematic Mode ON, then this guide is not applicable to it.  (Type `profile none` to disable the conversation profiler)
+### Is it in Bio Cinematic Mode?
+If you type `profile conversation` into the console, and all you get in the profiler is _Bio Cinematic Mode ON_, then this guide is not applicable.  (Type `profile none` to disable the conversation profiler)  
+
 ![Figure 27](https://i.imgur.com/Tb1Ylcj.png)  
-Figure 27
+_Figure 27_  
 
-#### Does the conversation have a BioStage?
-To know if it has a BioStage go into the game and type `profile conversation` into the console. This will display new information in the HUD. There take a look at the Kismet Action part, which will give you a path to the conversation's starting object.   
+### Does the conversation have a BioStage?
+To know if it has a _BioStage_, go into the game and type `profile conversation` into the console. This will display new information in the HUD. There take a look at the _Kismet Action_ part, which will give you a path to the conversation's starting object.  
+
 ![Figure 28](https://i.imgur.com/CJqzSQh.png)  
-Figure 28  
-Launch the Sequence Editor and open the PCC mentioned at the beginning of the Kismet Action. Select the described sequence and find the SFXSeqAct_StartConversation object.  
+_Figure 28_  
+
+Launch the **Sequence Editor** tool from ME3Explorer, and open the PCC mentioned at the beginning of the _Kismet Action_. Select the described sequence and find the _SFXSeqAct_StartConversation_ object.  
+
 ![Figure 29](https://i.imgur.com/duJWjQa.png)  
-Figure 29  
-If the sequence object has BioStage node attached to it, then it does have a BioStage, otherwise... well... it doesn't.  
-If it does not have it then this guide is not suitable for the camera you want to edit.
+_Figure 29_  
 
-#### Is the camera a Matinee camera?
-Only Matinee cameras can be controlled manually via InterpGroups in the way described in this guide. To know if it's one, go into `player conversation` mode and check if it says Matinee Camera.  
-Figure 30 is a Matinee camera:  
+If the sequence object has _BioStage_ node attached to it, then it does have a _BioStage_, otherwise... well... it doesn't.  
+If it does not have it then this guide is not suitable for the camera you want to edit.  
+
+### Is the camera a Matinee camera?
+Only _Matinee cameras_ can be controlled manually via _InterpGroups_ in the way described in this guide. To know if it's one, go into `player conversation` mode and check if it says _Matinee Camera_.  
+
+_Figure 30_ IS a _Matinee camera_:  
+
 ![Figure 30](https://i.imgur.com/eLKTWxk.png)
-Figure 30  
-While Figure 31 does not contain a Matinee Camera:  
+_Figure 30_  
+
+While _Figure 31_ is not a _Matinee Camera_:  
+
 ![Figure 31](https://i.imgur.com/ZWpvuLd.png)  
-Figure 31
 
-#### Does it have an InterpGroup to control it?
-Lastly, if all of the above checks pass but when you check into the corresponding InterpDatas for the conversation there is no InterpGroup that controls the camera, this guide does not apply. It is possible to add new InterpGroups to control the Matinee cameras, but it's outside the current scope of the guide.
+_Figure 31_  
 
-### Finding the Right InterpData
-To find which InterpData contains the camera InterpGroup you want to edit, if there's any dialogue in the file, open the file containing the StarConversation object with the Sequence Editor, then right-click it and select Open in Dialogue Editor.  
+### Does it have an InterpGroup to control it?
+Lastly, if all of the above checks pass but when you check into the corresponding _InterpDatas_ for the conversation there is no _InterpGroup_, this guide does not apply. It is possible to add new _InterpGroups_ to control the _Matinee cameras_, but it's outside the current scope of the guide.  
+Also, check the following part since the camera _InterpGroup_ may or may not be in a different _InterpData_.  
+
+## Finding the Right InterpData
+To find which _InterpData_ contains the camera _InterpGroup_ you want to edit, if there's any dialogue in the file, open the file containing the _StarConversation_ object with the **Sequence Editor** tool from ME3Explorer, then right-click it and select "Open in Dialogue Editor".  
+
 ![Figure 32](https://i.imgur.com/sa4s1eU.png)  
-Figure 32  
-In the Dialogue Editor, search for the conversation node containing the piece of dialogue that triggers around your camera. Click said node, go into the Matinee tab in the right, and click the icon displayed in Figure 33, which will open the InterpData in the Interp Viewer. (If the Dialogue Editor does not display the dialogue texts above/beside the nodes, you need to load the TLK for the game into it. How to do so is not covered by this guide.)  
+_Figure 32_  
+
+In the **Dialogue Editor**, search for the conversation node containing the piece of dialogue that triggers around your camera.  
+Click said node, go into the Matinee tab in the right, and click the icon displayed in _Figure 33_, which will open the _InterpData_ in the **Interp Viewer**.  
+_If the Dialogue Editor does not display the dialogue texts above/beside the nodes, you need to load the TLK for the game into it. How to do so is not covered by this guide._  
+
 ![Figure 33](https://i.imgur.com/XVMNU0d.png)  
-Figure 33  
-Then it's a matter of checking if the InterpData has a camera InterpGroup. If it doesn't, check other InterpDatas/Dialogue Nodes around it, sometimes the camera work may happen in a previous InterpData.  
-If the Matinee camera happens in a moment that contains no dialogue, you'll need to open the file in the InterpViewer and manually check by trial and error the InterpDatas in the file, until you find the camera you need to edit.
+_Figure 33_  
+
+Then, it's a matter of checking if the _InterpData_ has a camera _InterpGroup_. If it doesn't, check other InterpDatas/Dialogue Nodes around it, sometimes the camera _InterpGroup_ may happen in a previous _InterpData_.  
+If the Matinee camera happens in a moment that contains no dialogue, you'll need to open the file in the **Interp Viewer*, and manually check by trial and error the _InterpDatas_ in the file, until you find the camera you need to edit.
