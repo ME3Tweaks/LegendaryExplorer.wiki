@@ -1,4 +1,3 @@
-# WORK IN PROGRESS
 Hello there.  
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
