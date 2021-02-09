@@ -70,7 +70,7 @@ As you’d expect, **Paragon** choices and interrupts are represented by blue li
 
 _Figure 4_
 
-In `R3`, Shepard addresses Kelly, and this triggers `Transition 2566`.  
+In `R0`, Shepard addresses Kelly, and this triggers `Transition 2566`.  
 
 There are two possible responses from Kelly.  `E1` will be triggered if Conditional `1231` is `true`. This conditional is checking whether Kelly and Shepard have a romantic relationship. `E3` will be triggered if the conditional is `false` and they do not have a romantic relationship. 
 
