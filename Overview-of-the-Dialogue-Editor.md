@@ -4,7 +4,7 @@ This is a basic overview of the Dialogue Editor, and is based on editing dialogu
 
 English language conversations are usually stored in files with filenames that end in `LOC_INT` (localisation international). Other languages are stored in filenames with corresponding acronyms – `LOC_FRA` for French, `LOC_DEU` for German, etc. 
 
-Localised files are usually paired with another file with an identical name, minus the `LOC_INT` suffix. These non-localised files usually hold event sequences, including when to trigger various conversations held in the corresponding localised file. 
+Localised files are usually paired with another file with an identical name, minus the `LOC_INT` suffix. These non-localised files usually hold event sequences, including when to trigger various conversations held in the corresponding localised file. These files are loaded before the main file, and are referenced by imports. This way of loading allowed languages to be changed out without requiring language-specific changes to the main file that references them.
 
 We will be looking at `BioD_CitHub_UnderbellyP2_LOC_INT.pcc` for this overview. This is the English localised file for the Refugee area of the Citadel during certain portions of the game. Specifically we will be looking at Kelly Chambers’ dialogue. 
 
