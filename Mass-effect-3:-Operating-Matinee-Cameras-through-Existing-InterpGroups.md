@@ -102,13 +102,13 @@ _Figure 8_
 ![Figure 9](https://i.imgur.com/YSLAmAt.png)  
 _Figure 9_  
 
-3. **LookupTrack**. This track allows you to have a visual key added into the timeline.  
+3. **LookupTrack**. This track allows you to have a visual key added to the timeline.  
 
 ![Figure 10](https://i.imgur.com/nWGdESN.png)  
 _Figure 10_  
 
 - _Time_ is where you set at what time to add the key.  
-Without the keys in this track you won't see any key markers. For every key in the _PosTrack_ or _EulerTrack_ there must be a corresponding one here.  
+Without the keys in this track, you won't see any key markers. For every key in the _PosTrack_ or _EulerTrack_ there must be a corresponding one here.  
 
 
 To change any of the values in these tracks, click on the value to change, then on the top of the **Interpreter** area you can input the new value, and then click _Set_ to set the change.  
@@ -226,11 +226,11 @@ The available interpolation modes are as follow:
 ![Figure 24](https://i.imgur.com/JKwyTEB.png)
 _Figure 24_  
 
-- **Constant:** Makes the current element's position/rotation not change, and then instantly switch values to the next element.
+- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
 - **Linear:** Makes the change between elements be linear without smoothening at the start or end.
-- **Auto:** Smooths the curve by making the start and end smoother. Usually Auto/Clamped works better.
+- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
 - **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
-- **User:** Allows for a custom made curve. It's switched to whenever you manually tweak the handles of the track element.
+- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
 - **Break:** Its effects are unknown to me at the moment of writing this guide.  
 
 The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
@@ -277,10 +277,11 @@ With the game paused, type `toggledebugcamera` into the console. Now the game is
 ![Figure 26](https://i.imgur.com/NnCTAQw.png)  
 __Figure 26_  
 
-On the top left of your screen you'll see **CamLoc** and **CamRot**, among other things.  
+On the top left of your screen, you'll see **CamLoc** and **CamRot**, among other things.  
 - **CamLoc** is the location of the camera in **X, Y, Z** form.  
 - **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
 These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
+If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are not really close to what the Interp Viewer shows, try adding or subtracting 360 or 720 to the converted unreal degrees until they match, since sometimes the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
 
 You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
 Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
