@@ -52,7 +52,7 @@ In this case the first Starting node leads to dialogue where Shepard and Kelly r
 
 The **number string** in the entry and reply nodes correspond to strings in the TLK. This is used to determine what subtitles are displayed, what audio fires and which animation is used. 
 
-You may also see references to** Plot Bools (Bool)**, **Conditionals (Cnd)** and **Transitions (Trans)**. 
+You may also see references to **Plot Bools (Bool)**, **Conditionals (Cnd)** and **Transitions (Trans)**. 
 
 **Plot Bools** refer to true/false flags that indicate whether a specific event has happened in the game.  For instance, “Kelly died on the suicide mission,” or “Had dinner with Kelly.”  
 
@@ -104,7 +104,7 @@ _Figure 7_ shows Plot Control tab which displays information about the condition
 
 Here is `R21`, where Shepard tells Kelly to change her identity.  As a general note, most of the numbers seen in the node editor – even when they are not in boxes that seem selectable – can be selected and overwritten in order to edit the events of the game. Just double-click on them.
 
-The **Line String Ref** (in the blue box), refers to the line in the script that will fire. This is hooked up to the audio line, the subtitles and the FaceFX animation. Changing this string will wholesale swap one line for another, including correct audio, subtitles and lipsync.
+The **Line String Ref** (in the blue box), refers to the line in the script that will fire. This refers to the subtitle, but the number is also used to find the audio line and the FaceFX animation. Changing this string will wholesale swap one line for another, including correct audio, subtitles and lipsync. **This will only work within the same conversation**. If you assign a Line String Ref from another conversation, the subtitles will display, but the game will be unable to load the audio or facial animations.
 
 ![](https://i.imgur.com/eueFUgo.png)
 
@@ -166,7 +166,7 @@ All lines come in Male/Female pairs.  For Shepard they will be voiced by the app
 
 ## **ACTUALLY EDITING STUFF!**
 
-As already noted, it is possible to swap the line that is triggered by overwriting the **Line String Ref** in the **Node Pane**.  This will change the audio, subtitles and facial animation.
+As already noted, it is possible to swap the line that is triggered by overwriting the **Line String Ref** in the **Node Pane**.  This will change the audio, subtitles and facial animation, **as long as the new line is present in the same conversation**. Using lines from other conversations is covered by a different tutorial.
 
 **Conditionals**, **plot bools** and **transitions** are also by overwriting in the Node Pane’s **Plot Control tab**. 
 
@@ -184,7 +184,7 @@ The link is the little line between nodes. Which link are we going to follow? We
 
 The green box shows where you can delete or re-order the possible links to the next lines. 
 
-Where the player has the opportunity to choose a response, and there is more than one option set within the same **GUI Category** (see below), the first valid option in the list will be displayed on the dialogue wheel. So, for instance, a `REPLY_CATEGORY_AGREE` response tied to a romance-related Conditional listed above another 'REPLY_CATEGORY_AGREE' with no plot conditions, would result in only one `REPLY_CATEGORY_AGREE` option being displayed on the dialogue wheel option. If the bool was `true`, the first link would be displayed. If the bool was `false`, the second would load.
+Where the player has the opportunity to choose a response, and there is more than one option set within the same **GUI Category** (see below), the first valid option in the list will be displayed on the dialogue wheel. So, for instance, a `REPLY_CATEGORY_AGREE` response tied to a romance-related Conditional listed above another `REPLY_CATEGORY_AGREE` with no plot conditions, would result in only one `REPLY_CATEGORY_AGREE` option being displayed on the dialogue wheel option. If the bool was `true`, the first link would be displayed. If the bool was `false`, the second would load.
 
 ### NEW LINKS
 
@@ -240,14 +240,21 @@ You can now reference your new strings in the Dialogue Editor.  You will need to
 
 There are some differences between adding new strings, overwriting existing strings, and which option should be used when working with subtitles or the dialogue wheel. _Note: the vanilla game sticks to a 32 character limit on the dialogue wheel to ensure readability, though this is a style guide, not a limit of the game itself._
 
-If you add an existing Line String Ref, this will override the vanilla game.  This means you can change subtitles, or text on the dialogue wheel.  Changing subtitles by overriding an existing string will not break your game (although it will no longer match the audio line, unless you have also replaced this).
+If you add an **existing** Line String Ref (i.e. you want to change a line that already exists) this will override the vanilla game.  This means you can change subtitles, or text on the dialogue wheel.  Changing subtitles by overriding an existing string will not break your game (although it will no longer match the audio line, unless you have also replaced this).
 
-If you add a completely new string, you will need to pick a unique number, and should start by adding 1 to the number used for the Male and Female lines (as shown in the picture above). **You cannot use this option to add new subtitles.** Strings for subtitles are also used to reference audio lines, and unless you add new audio (which is not generally an option), you will break your game by referencing a dialogue line that does not exist. However, **this option can be used to add new text to the dialogue wheel** without overwriting existing options. 
+If you add a completely new string, you will need to pick a unique number, and should start by adding 1 to the number used for the Male and Female lines (as shown in the picture above). This option **can** be used to add new text to the **dialogue wheel**. However, as the dialogue system uses the Line String Ref to find audio and facial animations as well, using this option to add **new** subtitles will break those links, and consequently break the line of dialogue. To fix this you would need to do some renaming within the package to restore those links, which is beyond the scope of this tutorial. 
 
 ## **EDITING AUDIO**
 
 It is not possible to add new audio or overwrite existing audio within ME2. The only option, therefore, is to redirect existing audio within the game. 
 
-It is extremely difficult, if not impossible to add new audio to ME3, but overwriting and redirecting existing audio is possible. 
+It is extremely difficult, if not impossible to add new audio to ME3 conversations, but it is possible to clone and overwrite conversations, then redirect them for a similar effect. 
 
-Doing these things is, though, you guessed it, outside the scope of this overview. 
+This process involves using a hack to pipe dialogue from Conversation A into Conversation B. It is lengthy and complex and, you guessed it, beyond the scope of this tutorial. See below for a different tutorial! 
+
+## **OTHER USEFUL TUTORIALS**
+Here are a few other tutorials that might help you with dialogue editing. 
+
+* [Introduction to Plot Management](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
+* [Operating Matinee Cameras through Existing InterpGroups](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3:-Operating-Matinee-Cameras-through-Existing-InterpGroups)
+* [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations)
