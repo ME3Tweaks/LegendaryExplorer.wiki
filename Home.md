@@ -45,6 +45,7 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
 * [*easy*] [Make a new email](https://github.com/ME3Tweaks/ME3Explorer/wiki/Make-a-new-email) (Coalesced and TLK Editor)
 * [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
+* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations)
 
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
