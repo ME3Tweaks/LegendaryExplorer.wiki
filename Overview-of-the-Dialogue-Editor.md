@@ -48,7 +48,7 @@ _Figure 3_
 
 In this case the first Starting node leads to dialogue where Shepard and Kelly reunite. The next time Shepard visits Kelly, if she was told to change her looks, the second Starting node will fire, and they will discuss her makeover.  If she did not change her looks, the second Starting node will be skipped and the game will go straight to the third Starting node (which features Kelly apologising for spying on the Illusive Man’s behalf).  
 
-**Entry** and **Reply nodes**.  A conversation will always alternate between Entry nodes (NPC lines) and Reply nodes (Shepard’s lines).  Where you see boxes labelled “Autocontinue” this is a sign that nothing is happening. There is no dialogue or interp data (camera changes, facial animation, etc.). This node exists purely to pass the conversation along to the next node.  You may also see boxes labelled “No data” that are not purely “autocontinues”.  They may set plot bools or transitions, or represent non-vocal lines (reaction shots, etc.).  
+**Entry** and **Reply nodes**.  A conversation will always alternate between Entry nodes (NPC lines) and Reply nodes (Shepard’s lines).  Where you see boxes labelled “Autocontinue” this is a sign that nothing is happening. There is no dialogue, plot or interp data (camera changes, facial animation, etc.). This node exists purely to pass the conversation along to the next node.  You may also see boxes labelled “No data” that are not purely “autocontinues”.  They may set plot bools or transitions, or represent non-vocal lines (reaction shots, etc.).  
 
 The **number string** in the entry and reply nodes correspond to strings in the TLK. This is used to determine what subtitles are displayed, what audio fires and which animation is used. 
 
