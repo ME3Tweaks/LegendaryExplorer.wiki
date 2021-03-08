@@ -19,6 +19,12 @@ _Figure 1_
 
 Drag and drop the Resource Conversation onto the top level of the package containing the Modded Conversation and choose Clone All References. 
 
+***
+
+> _If you will be replacing the audio, you should choose a Resource Conversation from a .pcc file which will not be loaded at the same time as the .pcc file which holds the Modded Conversation, for instance a file from a different mission or location. This is to prevent the original Resource Conversation and the cloned version we will be hijacking from loading at the same time. If you are unsure what .pcc files are loaded, you can verify this by using the Streaming Levels HUD ASI mod available within the ME3Tweaks Mod Manager (via the Mod Management menu)._ 
+
+***
+
 ## **2. Add new Node to the Modded Conversation**
 
 _If you are replacing a line in the Modded Conversation, not creating a new line, you can skip this step._
@@ -185,7 +191,9 @@ _Figure 16_
 
 This will need to be done for both male and female facial animation and dialogue for most of Shepard’s lines. Other characters' data is always held in the male line, regardless of gender. 
 
-_Figure 17_ (below) shows the Soundplorer application, which will let you directly replace audio.  Note that while there is an option to clone audio and add new lines to the conversation, accessing these lines is not currently something most modders are able to reliably replicate. That’s why you are using a hacky workaround instead...
+_Figure 17_ (below) shows the Soundplorer application, which will let you directly replace audio.  It is recommended to replace the audio at 32k rather than 24k. 
+
+Note that while there is an option to clone audio and add new lines to the conversation, accessing these lines is not currently something most modders are able to reliably replicate. That’s why you are using a hacky workaround instead...
 
 ![](https://i.imgur.com/5i7wuXY.png)
 
