@@ -143,12 +143,10 @@ What's most useful about Audacity here is that it's easy to correlate the shape 
 These are all my `m_Jaw+` keys, from beginning to end. By comparing the waveform to the keys, you will see a basic correlation.
 Ingame, this won't look like much yet, however:
 
-![](https://imgur.com/QSiq7Lu.mp4)
-[If the above is not loading, see here](https://imgur.com/QSiq7Lu)
+[First Iteration](https://imgur.com/QSiq7Lu)
 >This has a head gesture left in, and a few other phonemes at the very beginning that I want to work with. The rest is all the jaw. You can see there's a lot to be done. 
 
-![](https://imgur.com/AHVYg0Q.mp4]
-[If the above is not loading, see here](https://imgur.com/AHVYg0Q)
+[Second Iteration](https://imgur.com/AHVYg0Q)
 > This is the same line, with just a few more phonemes added later on in the sequence, including the blink from earlier. It's beginning to look a lot more lively, like she's talking!
 
 The secret is iteration. When I make a few significant changes, I reapply my mod, load it up and record what's happening using OBS. Then, I look at my recording and use GIFCam to make a GIF of the line in its current state. I use this for visual reference in adding more changes, because it's nice to have a looping example of what my changes have done right in front of me. ME3's phonemes are quite forgiving, so long as an effort is made to basically match sounds, it will look believable enough.
