@@ -128,8 +128,8 @@ It's important to understand that whilst FaceFX is a powerful tool, it is limite
 * Have a backup of your mod before you start messing with FaceFX.
 * Look around in dialogue nodes at the vanilla's FaceFX. Compare what keys look like, what values are usually used.
 
-So, you have a modded Dialogue Node with fresh audio injected into it. It's a combination of lines from all over the place and doesn't have animation data you can steal easily from other places. You have checked that the line plays properly, but the FaceFX look weird, because of course they're set up for a different line. You are looking at the line's FaceFX not know where to start. \
-If I'm working from scratch, I tend to delete almost all the existing FaceFX information. Sometimes, I leave in things like blinks, eyebrow movements, or head movements if I think they work. /
+So, you have a modded Dialogue Node with fresh audio injected into it. It's a combination of lines from all over the place and doesn't have animation data you can steal easily from other places. You have checked that the line plays properly, but the FaceFX look weird, because of course they're set up for a different line. You are looking at the line's FaceFX not knowing where to start. \
+If I'm working from scratch, I tend to delete almost all the existing FaceFX information. Sometimes, I leave in things like blinks, eyebrow movements, or head movements if I think they work. \
 Because these need to be done one phoneme at a time, I like to start with `m_Jaw+`. The reason for this is it usually has movements that go all the way through the line from beginning to end. It's something that makes an immediate and obvious difference. So I go ahead and delete what's there.
 
 Open your line's audio in Audacity.
@@ -174,3 +174,9 @@ Or, once your animation is complete, you may need to duplicate it into another s
 If your intent is to take information from one node to another to work on as a template, it is best to delete all unneeded information first, as importing a `.json` file in this manner is _additive_. If the timeline from your import overlaps with information you already have, the imported file will add its own keys to the ones you already have. Be aware of what keys you already have at what points in time, or you will end up needing to do extensive repair work.
 
 If you just want one phoneme or gesture, open two instances of FaceFX. Find the set with the desired phoneme or gesture, and drag and drop it into your target set's animations list. It should populate at the bottom.
+
+## A Note on Expressions
+
+By clicking around in dialogue nodes, you will notice that different FaceFX sets have different emotional values attached to them.  
+Things like` E_S_Amusement`, `E_B_Anxiety`, `E_Y_Concern` and so on.  
+What these do is change the way phonemes interact with each other to produce an overall expression, the general effect of which also has its own weight value that can be turned up or down for emphasis. You can even transition through emotions in a sentence in this way, by blending and fading weights across emotion sets. Try them out!
