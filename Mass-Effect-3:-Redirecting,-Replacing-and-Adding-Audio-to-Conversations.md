@@ -189,7 +189,7 @@ You will need to replace the audio and FaceFX of the line you have chosen in the
 
 _Figure 16_
 
-This will need to be done for both male and female facial animation and dialogue for most of Shepard’s lines. Other characters' data is always held in the male line, regardless of gender. 
+This will need to be done for both male and female facial animation and dialogue for all characters. While audio for NPCs is always kept under the male line, NPCs will use FaceFX that corresponds to Shepard's gender (as will Shepard, of course). 
 
 _Figure 17_ (below) shows the Soundplorer application, which will let you directly replace audio.  It is recommended to replace the audio at 32k rather than 24k. 
 
@@ -265,7 +265,7 @@ As noted in **Step 8**, just adding a custom TLK string to a dialogue node will 
 
 So if you do a simple overwrite for the audio on a particular node, and want to update the subtitles to match, the first thing you need to do is add a new text string to your TLK file. 
 
-Next, in the Dialogue Editor, navigate to the node where you want to replace the subtitle. Go to the Assets tab, open the FaceFX editor, and look at the bottom left corner. You will see three places where the current Line String Ref forms all or part of an entry. Double-click on these entries and replace the current Line String Ref with your new one.  (See _Figure 21_ in blue, green and red). If this is a Shepard line you will need to do this for both genders. For other characters, only the male FaceFX must be corrected.
+Next, in the Dialogue Editor, navigate to the node where you want to replace the subtitle. Go to the Assets tab, open the FaceFX editor, and look at the bottom left corner. You will see three places where the current Line String Ref forms all or part of an entry. Double-click on these entries and replace the current Line String Ref with your new one.  (See _Figure 21_ in blue, green and red). You will need to do this for both genders.
 
 ![](https://i.imgur.com/o8z8PHL.png)
 
@@ -279,7 +279,7 @@ The Package Editor will open with the audio line selected in the left-hand tree-
 
 _Figure 22_
 
-You will need to copy the new Object name you have created and add it as a `Name` to the Package (Tools→ Add Name) before you can Save All Changes (red).  Again, this may need to be done twice if it is a Shepard line, to account for both genders.
+You will need to copy the new Object name you have created and add it as a `Name` to the Package (Tools→ Add Name) before you can Save All Changes (red).  This needs to be done twice if it is a Shepard line, to account for both genders.
 
 _Tip: Double-check that you have saved the name change correctly. Sometimes you must paste the newly-added `Name` in again before saving._
 
