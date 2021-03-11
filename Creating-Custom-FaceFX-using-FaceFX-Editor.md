@@ -93,7 +93,7 @@ Right-click the key itself.
 * **Set Value** gives it weight value.
 * **Break Tangents** is usually used to fix weird curves after deleting keys.
 * **Delete Key** does what's on the tin.
-* **Flatten Tangents** is a contextually available option that creates a straight line from one key across to another. Useful for holding an animation in position.
+* **Flatten Tangents** is a contextually available option that creates a straight line from one key across to another. This option usually appears when a tangent does something it shouldn't and takes on a value it should not have. If your tangents look weird, see if this option is available. 
 
 > Note: Keys depend on what is ahead of them. You cannot move a key ahead in time if it overtakes another in front of it. You must delete the key, and then place another ahead, in the desired position.
 
@@ -147,10 +147,29 @@ Ingame, this won't look like much yet, however:
 >This has a head gesture left in, and a few other phonemes at the very beginning that I want to work with. The rest is all the jaw. You can see there's a lot to be done. 
 
 [Second Iteration](https://imgur.com/AHVYg0Q)
-> This is the same line, with just a few more phonemes added later on in the sequence, including the blink from earlier. It's beginning to look a lot more lively, like she's talking!
+>This is the same line, with just a few more phonemes added later on in the sequence, including the blink from earlier. It's beginning to look a lot more lively, like she's talking!
 
-The secret is iteration. When I make a few significant changes, I reapply my mod, load it up and record what's happening using OBS. Then, I look at my recording and use GIFCam to make a GIF of the line in its current state. I use this for visual reference in adding more changes, because it's nice to have a looping example of what my changes have done right in front of me. ME3's phonemes are quite forgiving, so long as an effort is made to basically match sounds, it will look believable enough.
+[Final Iteration](https://imgur.com/JFTS0um)
+>The final line sequence. It can be seen in context with sound [here.](https://youtu.be/bmG8LMOBFqM)
 
-#Exporting and Importing FaceFX Animation
+Iteration is key when animating blind. When I make a few significant changes, I reapply my mod, load it up and record what's happening using OBS. Then, I look at my recording and use GIFCam to make a GIF of the line in its current state. I use this for visual reference in adding more changes or focussing on problem areas, because it's nice to have a looping example of what my changes have done right in front of me. ME3's phonemes are quite forgiving, so long as an effort is made to basically match sounds, it will look believable enough, or at least on par with the rest of ME3's lip-sync.
 
-Once your animation is complete, you may need to duplicate it into another set.
+# Exporting and Importing FaceFX Animation
+
+You may wish to take entire portions of a different FaceFX set and import them into yours. Perhaps it has a word or expression you like.
+Or, once your animation is complete, you may need to duplicate it into another set. This is usually a relatively painless process.
+
+![](https://imgur.com/xz6Qimn.png)
+>Warning, these options deal with _**all information in a given set**_, not just the selected phoneme or gesture. Everything.
+
+* **Delete Section of line** deletes all information from all phonemes and gestures in a set between defined points of time.
+* **Import Section of line** takes `.json` file information and adds all keys from it to everything in the timeline between defined points.
+* **Export Section of line** exports all information from all phonemes and gestures in a set between points of time. Its output is a `.json` file.
+* **Offset keys after time** is like the function inside the editor, except it applies it to everything in the set at once.
+* **Delete Line** does what's on the tin, the nuclear option. Caution.
+
+### Best Practises  
+
+If your intent is to take information from one node to another to work on as a template, it is best to delete all unneeded information first, as importing a `.json` file in this manner is _additive_. If the timeline from your import overlaps with information you already have, the imported file will add its own keys to the ones you already have. Be aware of what keys you already have at what points in time, or you will end up needing to do extensive repair work.
+
+If you just want one phoneme or gesture, open two instances of FaceFX. Find the set with the desired phoneme or gesture, and drag and drop it into your target set's animations list. It should populate at the bottom.
