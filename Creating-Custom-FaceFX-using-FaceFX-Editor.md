@@ -6,6 +6,7 @@ This tutorial covers:
 * Adding a blink animation to a line
 * How to use FaceFX to prevent the clipping of dialogue that has been overwritten or redirected
 * Best practises for using FaceFX to create entirely bespoke facial effects
+* Importing FaceFX sets from one node to another, in whole or in part
 
 This tutorial assumes basic familiarity with Dialogue Editor. If it is unfamiliar to you, you may wish to visit the Dialogue Editor overview tutorial first. 
 
