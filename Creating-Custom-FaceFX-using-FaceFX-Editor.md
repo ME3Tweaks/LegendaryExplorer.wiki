@@ -23,9 +23,13 @@ _Figure 1_
 Both the Male and Female sections have their own sets of FaceFX.
 
 Mark Meer and Jennifer Hale's line readings can differ in terms of timing, even on the same set of words, and so one set of animations may not work for both. They may need to be edited independently.\
-For non-player characters, both sets may also need to be edited independently; for example, when a non-player character has two versions of a line. This is typically the case for when lines refer to Shepard's gender in some way.\
-A non-player character uses the male FaceFX when speaking to a male Shepard, and female FaceFX when speaking to a female Shepard.
+For non-player characters, both sets may also need to be edited independently.\
+In all cases regardless of an NPC's gender, NPC audio is stored in the Male section of the dialogue node, and it is usually the male set of FaceFX used. There are exceptions to this.
+
+> **Be Aware:** Even when no conditionals are checked, when the `Listener` of a conversation node is the `player`, and the player is female, NPCs may use audio assets from the male section of the dialogue node, yet use the female FaceFX when speaking. Be sure to check what the `Listener` is.
+
 Fortunately, there is a process for exporting and importing FaceFX animation. More on that later.
+
 
 
 In the Female section, click the button with the tragedy and comedy masks on it to bring up our friend, the FaceFX Editor.
