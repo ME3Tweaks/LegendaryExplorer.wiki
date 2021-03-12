@@ -27,7 +27,7 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
 ### Utilities
 * **Asset Database.** [Quickly find assets](https://github.com/ME3Tweaks/ME3Explorer/wiki/Finding-in-game-assets-quickly-%28Asset-Database%29)
 * **Package Dumper.** [Find very specific usages of things](https://github.com/ME3Tweaks/ME3Explorer/wiki/Find-very-specific-usages-of-things-with-Package-Dumper)
-* [ME3 - Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
+* **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
 
 
 
