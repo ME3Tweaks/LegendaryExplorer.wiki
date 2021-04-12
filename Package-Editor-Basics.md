@@ -25,6 +25,7 @@ You can view imports in the Imports tab.
 
 ![Imports tab](https://i.imgur.com/O9tJxHz.png)
 
+Note that Unreal Engine will remove unreferenced objects from memory. If you change a reference in a BioP file for example, the reference to the original items may be lost. An example of this would be changing what weapon an enemy has - the original weapon may become unreferenced. If a subfile uses an import on this lost reference, it may no longer reside in memory. You can force a reference in the binary of TheWorld by adding it to ExtraReferencedObjects.
 
 ## Exports 
 Exports define the actual data stored in the file and are what you will spend a majority of your time editing. Exports are singular objects that are logically sorted by their link to their parent object. You can view exports in the Export view.
