@@ -39,14 +39,15 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
 
 **ME2**
 * [*easy*] [Adding powers to ME2 Shepard](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-powers-to-ME2-characters) (Package Editor, Coalesced and in-game console)
+* [*advanced*] [Creating Startup Files and Adding Custom Conditionals for ME2 Mods](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Startup-Files-and-Adding-Custom-Conditionals-for--ME2-Mods) (Package Editor)
 
 **ME3**
 * [*easy*] [Adding Helmets Back To Cutscenes That Remove Them](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-Helmets-Back-To-Cutscenes-That-Remove-Them) (Package Editor)
 * [*easy*] [How To Change Hair, Eye, and Skin Color for NPCS](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-To-Change-Hair,-Eye,-and-Skin-Color-for-NPCS) (Package Editor)
 * [*easy*] [Make a new email](https://github.com/ME3Tweaks/ME3Explorer/wiki/Make-a-new-email) (Coalesced and TLK Editor)
-* [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator)
+* [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Meshplorer)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
-* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations)
+* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Soundplorer, Dialogue Editor)
 
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
