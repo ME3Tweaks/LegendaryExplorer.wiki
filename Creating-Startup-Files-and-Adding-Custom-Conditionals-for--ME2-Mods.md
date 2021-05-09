@@ -140,11 +140,21 @@ There are several things that we must amend. Selecting items on the right will c
 
 ### **6a. Editing ChildStartList**
 
-This must correspond to the export number for the last conditional in your list of custom conditionals. Currently we have only one conditional – F5200, which is export 19 (shown in purple) – so we need `ChildStartList` to refer to integer 19. If we were to add `F5201`, `F5202` and `F5203`, then `F5203` would be the last conditional, and `ChildStartList` should refer to the export number for `F5203`.
+This must correspond to the export number for the last conditional in your list of custom conditionals. Currently we have only one conditional – `F5200`, which is export 19 (shown in purple) – so we need `ChildStartList` to refer to integer 19. If we were to add `F5201`, `F5202` and `F5203`, then `F5203` would be the last conditional, and `ChildStartList` should refer to the export number for `F5203`. 
+
+
+***
+
+
+> **NOTE**: The conditional _names_ do not need to be in order. Looking at vanilla conditionals, you will see they are often out of order. What is important is that each conditional is linked to another in a one-way chain. The final link in that chain links into `ChildStartList`. If you follow the procedures described in this tutorial, this will always be the most recent conditional you have added to the file.
+
+
+***
+
 
 In the Hex Converter – again shown in purple – we will enter 19 into the Signed Integer box, hit Enter, and get the Little Endian value – `13 00 00 00`. 
 
-If needed, toggle the Insert Key so that Overtype Mode is active. Change the current value (00 00 00 00) to the new value – `13 00 00 00`. In this instance, you just need to overwrite the first byte. Save Hex Changes (orange). 
+If needed, toggle the Insert Key so that Overtype Mode is active. Change the current value (`00 00 00 00`) to the new value – `13 00 00 00`. In this instance, you just need to overwrite the first byte. Save Hex Changes (orange). 
 
 ### **6b. Editing Local Functions**
 
@@ -196,13 +206,13 @@ _Figure 17_
 
 Great! We have now added conditional `5200` to our mod. We can reference this and it should work. But it’s still set to check some random condition from the Kasumi mod and we need to change that. 
 
-Select the new conditional (Figure 18, red), and then choose the Script Viewer tab (blue). The current conditional (copied from Kasumi’s DLC) will be shown (green). 
+Select the new conditional (_Figure 18_, red), and then choose the Script Viewer tab (blue). The current conditional (copied from Kasumi’s DLC) will be shown (green). 
 
 ![](https://i.imgur.com/Za5H9Ud.png)
 
 _Figure 18_
 
-This conditional is editable as it would be in any text editor, including using copy/paste shortcuts. Looking at other conditionals, and the [Introduction to Plot Management](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) tutorial are excellent ways to learn more about the conditionals and their syntax, but here is a crash course on some commonly used fucntions. 
+This conditional is editable as it would be in any text editor, including using copy/paste shortcuts. Looking at other conditionals, and the [Introduction to Plot Management](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) tutorial are excellent ways to learn more about the conditionals and their syntax, but here is a crash course on some commonly used functions. 
 
 `gv.GetBool(NUMBER)` is used to reference plot bools. Used with `TRUE` or `FALSE` arguments. 
 
