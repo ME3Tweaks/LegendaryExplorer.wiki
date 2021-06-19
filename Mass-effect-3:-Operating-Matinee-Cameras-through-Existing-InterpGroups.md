@@ -1,3 +1,5 @@
+### THIS GUIDE IS BEING UPDATED
+
 Hello there.  
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
@@ -281,7 +283,7 @@ On the top left of your screen, you'll see **CamLoc** and **CamRot**, among othe
 - **CamLoc** is the location of the camera in **X, Y, Z** form.  
 - **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
 These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
-If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are not really close to what the Interp Viewer shows, try adding or subtracting 360 or 720 to the converted unreal degrees until they match, since sometimes the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
+If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are higher than 360/-360, take that value, divide it by 360, and your value will be the remainder. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
 
 You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
 Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
