@@ -4,30 +4,30 @@ Hello there.
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
 ### Content
-- [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-basic-concepts)
-    - [The Key Elements](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-key-elements)
-- [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-intrpgroupdirector)
-    - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#camera-switching)
-    - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#depth-of-field)
+- [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
+    - [The Key Elements](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-key-elements)
+- [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-intrpgroupdirector)
+    - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
+    - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
 - Matinee Cameras
-    - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
-    - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
-- Switch Cameras
-    - What is a BioStage?
-    - Choosing a Camera
-- [Operating on Existing Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
-    - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#addremove-a-key-for-positionfovdof)
-    - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#controlling-motion-interpolation)
-- Advanced Topics
-    - Dialogue Wheel Cameras
-    - Adding a New Matinee Camera
-    - Adding a BioStage
-    - Linear Camera Motion Across InterpDatas
-- [Miscellaneous](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous)
-    - [Identifying the Camera to Edit](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#identifying-the-camera-to-edit)
-    - Setting up the Coalesced for Camera Editing
-    - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#getting-precise-camera-position-and-rotation)
-    - [Finding the Right InterpData](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#finding-the-right-interpdata)
+    - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
+    - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
+- [Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#switch-cameras)
+    - [What is a BioStage?](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#what-is-a-biostage)
+    - [Choosing a Camera]/}(https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-camera)
+- [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
+    - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremove-a-key-for-positionfovdof)
+    - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-motion-interpolation)
+- [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
+    - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
+    - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
+    - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
+    - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
+- [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
+    - [Identifying the Camera to Edit](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-the-camera-to-edit)
+    - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
+    - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
+    - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
 
 
 # The Basic Concepts
