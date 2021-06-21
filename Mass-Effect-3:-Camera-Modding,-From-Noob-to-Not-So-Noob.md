@@ -1,7 +1,7 @@
 ### THIS GUIDE IS BEING UPDATED
 
-Hello there.  
-The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
+Hello there,  
+The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3. The concepts of this guide are probably applicable to Mass Effect 3 in the Legendary Edition, and for the other games as well, but more testing is required.
 
 ### Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
@@ -29,18 +29,18 @@ The goal of this guide is to help you understand how to operate _Matinee cameras
     - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
 
-
 # The Basic Concepts
-Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
-In Mass Effect 3, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
+Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
+In the games, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. These are not covered by this guide.  
-_BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or interrupts. Sometimes no interaction happens, but generally this a sign of them.  
-These can be _ambient conversations_, where no camera work happens, have automatic _Behavior cameras_, or have a _BioStage_ that allows, among other things, for cameras to be set up and manipulated. In these _BioStages_ is where _Matinee cameras_ occur.  
-_Matinee cameras_ have default position, rotation, FOV, and DOF values, but if a _camera InterpGroup_ is set to control them, they can be controlled manually, which is what we're gonna be discussing in this guide.
+_BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _ambient conversations_, where no camera work happens, or enter into conversation mode.  
 
-We're gonna continue under the assumption that you've found a suitable conversation piece. If you want to learn how to identify if the camera you want to edit is applicable for this guide, please refer to the [Miscellaneous section](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous) at the end.  
-If you also still need to identify where the _camera InterpGroup_ for your camera is located, also refer to the [Miscellaneous section](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous).
+Now, if in a conversation there is no _BioStage_ (more on them later), the game will create _Behavior cameras_, which are cameras created out of nowhere to try to automatically show the appropriate stuff. We have no control over them and are the last resort. However, if a _BioStage_ is present, two types of cameras can happen:  
+1. _Switch Cameras_: These are cameras their position and other values built-in in the _BioStage_. Think of them as premade angles you can choose from. These can not be manipulated, but you can select which "angles" to use, so they provide a quick solution for camera work.  
+2. _Matinee Cameras_: These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
+
+Through this guide, we'll be working with _Switch_ and _Matinee_ cameras under the assumption that you've found a conversation that has a BioStage, or that you've added one. If you want to learn how to identify if your conversation has a BioStage or you want to learn how to add one, please refer to appropriate [Miscellaneous section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#miscellaneous) at the end.  
 With all that said, let's get started!
 
 ## The Key Elements
