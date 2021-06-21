@@ -9,12 +9,12 @@ The goal of this guide is to help you understand how to operate _Matinee cameras
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-intrpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
-- Matinee Cameras
+- [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#switch-cameras)
     - [What is a BioStage?](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#what-is-a-biostage)
-    - [Choosing a Camera]/}(https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-camera)
+    - [Choosing a Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-camera)
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
     - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremove-a-key-for-positionfovdof)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-motion-interpolation)
@@ -70,7 +70,7 @@ _Figure 3_
 3. **The track's keys.** Similar to the camera group ones.
 4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-# The Director
+# The InterpGroupDirector
 ## Camera Switching
 Switching between cameras is very similar to what we've done before. This is controlled in the _CutTrack_ of the _InterpTrackDirector_, in the _InterpGroupDirector_.  
 
@@ -186,7 +186,7 @@ To compare the FOV to real-life lenses, a high FOV value is similar to using a s
 ## What is a BioStage?
 ## Choosing a Camera
 
-# Operating the Camera
+# Operating on Existing Cameras
 With your camera chosen, we can finally get to the fun part!
 
 ## Add/Remove a Key for Position/FOV/DOF
@@ -245,7 +245,7 @@ Adding new camera _InterpGroups_ is something a bit more involved with its own t
 ## Dialogue Wheel Cameras
 ## Adding a new Matinee Camera
 ## Adding a BioStage
-## Linear Camera Motion Across InterpDatas
+## Creating Linear Camera Motion Across Multiple InterpDatas
 
 # Miscellaneous
 ## Identifying the Camera to Edit
