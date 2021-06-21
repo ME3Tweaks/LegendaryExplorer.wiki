@@ -4,11 +4,11 @@ Hello there.
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
 ### Content
-- The Basic Concepts
-    - [The Key Elements](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-key-elements)
-- The Director
-    - [Camera Switching](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
-    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#depth-of-field)
+- [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-basic-concepts)
+    - [The Key Elements](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-key-elements)
+- [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#the-intrpgroupdirector)
+    - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#camera-switching)
+    - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Camera-Modding:-From-Noob-to-Not-So-Noob#depth-of-field)
 - Matinee Cameras
     - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
