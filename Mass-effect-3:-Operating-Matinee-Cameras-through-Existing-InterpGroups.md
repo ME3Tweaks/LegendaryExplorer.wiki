@@ -4,18 +4,27 @@ Hello there.
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
 ### Content
-- [The Key Elements](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-key-elements)
-- [Identifying the Camera to Edit](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#identifying-the-camera-to-edit)
-- [Operating the Camera](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
+- The Basics
+    - [The Key Elements](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-key-elements)
+- The Director
+    - [Switching Between Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
+    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#depth-of-field)
+- Matinee Cameras
     - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
-    - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#depth-of-field)
+- Switch Cameras
+    - Understanding the BioStage
+    - Choosing a Camera
+- [Operating ton Existing Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
     - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#addremove-a-key-for-positionfovdof)
-    - [Switching Between Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#controlling-motion-interpolation)
+- Advanced Topics
+    - Dialogue Wheel Cameras
+    - Adding a New Matinee Camera
+    - Adding a BioStage    
 - [Miscellaneous](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous)
+    - [Identifying the Camera to Edit](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#identifying-the-camera-to-edit)
     - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#getting-precise-camera-position-and-rotation)
-    - [Is This a Suitable Camera?](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#is-this-a-suitable-camera)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#finding-the-right-interpdata)
 
 Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
