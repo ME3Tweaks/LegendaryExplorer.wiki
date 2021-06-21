@@ -4,29 +4,33 @@ Hello there.
 The goal of this guide is to help you understand how to operate _Matinee cameras_ in Mass Effect 3 so you can modify the camera work behind conversations in the game.
 
 ### Content
-- The Basics
+- The Basic Concepts
     - [The Key Elements](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#the-key-elements)
 - The Director
-    - [Switching Between Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
+    - [Camera Switching](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#switching-between-cameras)
     - [Depth of Field](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#depth-of-field)
 - Matinee Cameras
     - [Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#field-of-view)
 - Switch Cameras
-    - Understanding the BioStage
+    - What is a BioStage?
     - Choosing a Camera
-- [Operating ton Existing Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
+- [Operating on Existing Cameras](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#operating-the-camera)
     - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#addremove-a-key-for-positionfovdof)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#controlling-motion-interpolation)
 - Advanced Topics
     - Dialogue Wheel Cameras
     - Adding a New Matinee Camera
-    - Adding a BioStage    
+    - Adding a BioStage
+    - Linear Camera Motion Across InterpDatas
 - [Miscellaneous](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous)
     - [Identifying the Camera to Edit](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#identifying-the-camera-to-edit)
+    - Setting up the Coalesced for Camera Editing
     - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#getting-precise-camera-position-and-rotation)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#finding-the-right-interpdata)
 
+
+# The Basic Concepts
 Before we begin, let's clear some points of when cameras happen in the game so you know which are the _Matinee cameras_.
 In Mass Effect 3, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 
@@ -39,7 +43,7 @@ We're gonna continue under the assumption that you've found a suitable conversat
 If you also still need to identify where the _camera InterpGroup_ for your camera is located, also refer to the [Miscellaneous section](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3%3A-Operating-Matinee-Cameras-through-Existing-InterpGroups#miscellaneous).
 With all that said, let's get started!
 
-# The Key Elements
+## The Key Elements
 Once you have your _InterpData_ object opened in the **Interp Viewer** tool from ME3Explorer, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
 
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
@@ -66,26 +70,51 @@ _Figure 3_
 3. **The track's keys.** Similar to the camera group ones.
 4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
 
-# Identifying the Camera to Edit
-Now that you know the main elements, you can identify which camera to edit with the following steps:
-1. Expand the _InterpGroupDirector_.
-2. Click on the _InterpTrackDirector_ track.
-3. On the Interpreter area (Figure 2, #5), expand the _CutTrack_ property.
-4. Identify the _Item_ that corresponds to the camera key in the timeline.
+# The Director
+## Camera Switching
+Switching between cameras is very similar to what we've done before. This is controlled in the _CutTrack_ of the _InterpTrackDirector_, in the _InterpGroupDirector_.  
 
-![Figure 4](https://i.imgur.com/UgqFNKh.png)  
-_Figure 4_  
+![Figure 22](https://i.imgur.com/49ggVWo.png)  
+_Figure 22_  
 
-Each item in the _CutTrack_ array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+Inside an element of the _CutTrack_ you'll find:
+1. **TargetCamGroup.** Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
+2. **Time.** Controls when the game is gonna switch to the given camera.
+3. **TransitionTime.** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
+4. **bSkipcameraReset.** Its effects are unknown to me at the moment of writing this guide.
 
-5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
+## Depth of Field
+The Depth of Field controls the area in focus and the area out of focus.  
+The DOF can be edited from the _InterpGroupDirector_ group, by working in the _BioEvtSysTrackDOF_.  
 
-![Figure 5](https://i.imgur.com/g4n2k71.png)  
-_Figure 5_  
+![Figure 15](https://i.imgur.com/W0XwaR4.png)  
 
-# Operating the Camera
-With your camera chosen, we can finally get to the fun part!
+From here you can edit any of the DOF items inside the _m_aDOFData_ array.  
+The properties you can edit are the following:  
 
+![Figure 16](https://i.imgur.com/4qAojBQ.png)  
+_Figure 16_  
+
+1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
+2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
+3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are not entirely clear, but lower values seem to reduce the focused area.
+4. **fMaxNearBlurAmount.** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
+5. **fMaxFarBlurAmount.** Similar to fMaxNearBlurAmount, but it affects the area from the center of the focused area and away from the camera.
+6. **fBlurKernelSize.** Controls how strong the blur is in the affected areas.
+7. **fInterpolateSeconds.** Controls how long it takes for the values to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for having a smoother transition.
+8. **bEnableDOF.** Enables/disables the DOF for that key.
+9. **vFocusPosition.** In theory it should control the position, in the X, Y, and Z-axis, of the focused area from the center of it. However, changes to these don't seem to show any noticeable change.
+10. **cModulateBlurColor.** Its effects are unknown.  
+
+Here's a visual help for the effects of these values:  
+
+![Figure 17](https://i.imgur.com/ATVkrqF.png)  
+_Figure 17_  
+
+![Figure 18](https://i.imgur.com/YaG1Htm.jpg)  
+_Figure 18_  
+
+# Matinee Cameras
 ## Position and Rotation
 Click on the _InterpTrackMove_ track of your chosen camera, and you'll see the following:
 
@@ -153,36 +182,12 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
 
-## Depth of Field
-The Depth of Field controls the area in focus and the area out of focus.  
-The DOF can be edited from the _InterpGroupDirector_ group, by working in the _BioEvtSysTrackDOF_.  
+# Switch Cameras
+## What is a BioStage?
+## Choosing a Camera
 
-![Figure 15](https://i.imgur.com/W0XwaR4.png)  
-
-From here you can edit any of the DOF items inside the _m_aDOFData_ array.  
-The properties you can edit are the following:  
-
-![Figure 16](https://i.imgur.com/4qAojBQ.png)  
-_Figure 16_  
-
-1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
-2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
-3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are not entirely clear, but lower values seem to reduce the focused area.
-4. **fMaxNearBlurAmount.** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
-5. **fMaxFarBlurAmount.** Similar to fMaxNearBlurAmount, but it affects the area from the center of the focused area and away from the camera.
-6. **fBlurKernelSize.** Controls how strong the blur is in the affected areas.
-7. **fInterpolateSeconds.** Controls how long it takes for the values to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for having a smoother transition.
-8. **bEnableDOF.** Enables/disables the DOF for that key.
-9. **vFocusPosition.** In theory it should control the position, in the X, Y, and Z-axis, of the focused area from the center of it. However, changes to these don't seem to show any noticeable change.
-10. **cModulateBlurColor.** Its effects are unknown.  
-
-Here's a visual help for the effects of these values:  
-
-![Figure 17](https://i.imgur.com/ATVkrqF.png)  
-_Figure 17_  
-
-![Figure 18](https://i.imgur.com/YaG1Htm.jpg)  
-_Figure 18_  
+# Operating the Camera
+With your camera chosen, we can finally get to the fun part!
 
 ## Add/Remove a Key for Position/FOV/DOF
 To add a new key, click on the desired array (_Points_ for _PosTrack, EulerTrack, LookupTrack,_ and _FloatTrack_; _m_aDOFData_ for _DOF_):  
@@ -201,18 +206,6 @@ To reorder the array elements you can click on the element, and then on the bar 
 _Figure 21_  
 
 Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
-
-## Switching Between Cameras
-Switching between cameras is very similar to what we've done before. This is controlled in the _CutTrack_ of the _InterpTrackDirector_, in the _InterpGroupDirector_.  
-
-![Figure 22](https://i.imgur.com/49ggVWo.png)  
-_Figure 22_  
-
-Inside an element of the _CutTrack_ you'll find:
-1. **TargetCamGroup.** Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
-2. **Time.** Controls when the game is gonna switch to the given camera.
-3. **TransitionTime.** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
-4. **bSkipcameraReset.** Its effects are unknown to me at the moment of writing this guide.
 
 ## Controlling Motion Interpolation
 The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
@@ -248,13 +241,32 @@ The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the ha
 
 Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
+# Advanced Topics
+## Dialogue Wheel Cameras
+## Adding a new Matinee Camera
+## Adding a BioStage
+## Linear Camera Motion Across InterpDatas
+
 # Miscellaneous
+## Identifying the Camera to Edit
+Now that you know the main elements, you can identify which camera to edit with the following steps:
+1. Expand the _InterpGroupDirector_.
+2. Click on the _InterpTrackDirector_ track.
+3. On the Interpreter area (Figure 2, #5), expand the _CutTrack_ property.
+4. Identify the _Item_ that corresponds to the camera key in the timeline.
+
+![Figure 4](https://i.imgur.com/UgqFNKh.png)  
+_Figure 4_  
+
+Each item in the _CutTrack_ array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+
+5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
+
+![Figure 5](https://i.imgur.com/g4n2k71.png)  
+_Figure 5_  
 Here I'll cover some extra information that is very handy when working with cameras.
 
-## Getting Precise Camera Position and Rotation
-After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
-
-### Setting things up
+## Setting up the Coalesced for Camera Editing
 Before going in-game, we need to add a couple of keybindings to the _BioInput_ in the game's _Coalesced_.  
 To do so:
 1. Open the **Coalesced Editor** tool from ME3Explorer.
@@ -279,6 +291,9 @@ To do so:
 
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
+
+## Getting Precise Camera Position and Rotation
+After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
 
 ### Getting the coordinates
 With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
