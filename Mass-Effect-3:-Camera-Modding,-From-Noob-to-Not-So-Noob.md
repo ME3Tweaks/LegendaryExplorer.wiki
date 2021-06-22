@@ -5,7 +5,8 @@ The goal of this guide is to help you understand the basics and not so basics of
 
 ### Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
-    - [The Key Elements](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-key-elements)
+    - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
+    - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
@@ -33,17 +34,27 @@ The goal of this guide is to help you understand the basics and not so basics of
 Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
 In the games, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 
-_Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. These are not covered by this guide.  
+## Types of Cameras
+_Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. Editing these are not covered by this guide.  
 _BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _ambient conversations_, where no camera work happens, or enter into conversation mode.  
 
-Now, if in a conversation there is no _BioStage_ (more on them later), the game will create _Behavior cameras_, which are cameras created out of nowhere to try to automatically show the appropriate stuff. We have no control over them and are the last resort. However, if a _BioStage_ is present, two types of cameras can happen:  
-1. _Switch Cameras_: These are cameras their position and other values built-in in the _BioStage_. Think of them as premade angles you can choose from. These can not be manipulated, but you can select which "angles" to use, so they provide a quick solution for camera work.  
+Now, if in a conversation there is no _BioStage_ (more on them later), the game will create _Behavior cameras_, which are cameras created out of nowhere to try to automatically show the appropriate stuff. We have no control over them and are a last resort type of thing. However, if a _BioStage_ is present, two types of cameras can coexist:  
+1. _Switch Cameras_: These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be manipulated, but you can select which "angles" to use, so they provide a quick solution.  
 2. _Matinee Cameras_: These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
 
-Through this guide, we'll be working with _Switch_ and _Matinee_ cameras under the assumption that you've found a conversation that has a BioStage, or that you've added one. If you want to learn how to identify if your conversation has a BioStage or you want to learn how to add one, please refer to appropriate [Miscellaneous section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#miscellaneous) at the end.  
-With all that said, let's get started!
+Through this guide, we'll be working with _Switch_ and _Matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#advanced-topics) part at the end.  
 
-## The Key Elements
+## Opening the Dialogue Bits
+To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the specific dialogue segment. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
+You can learn how to find the appropriate file that has the dialogue and open it in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section, and get a more in-depth explanation of the Dialogue Editor in the [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor) guide, by beccatoria.  
+
+Suffice it to say, after you open your dialogue file in the **Dialogue Editor**, you'll find a screen like the following:  
+
+![Figure 1](https://i.imgur.com/AD8L6Ln.jpg)
+_Figure 1_
+
+In there, select the dialogue node you want and then click in the marked icon in the image above, which will open the _InterpData_ in the **Interp Viewer** tool, so you'll end up with a window that MAY look like the following:
+
 Once you have your _InterpData_ object opened in the **Interp Viewer** tool from ME3Explorer, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
 
 ![Figure 1](https://i.imgur.com/rL4q7JU.png)  
