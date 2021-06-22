@@ -1,4 +1,4 @@
-### THIS GUIDE IS BEING UPDATED
+### THIS GUIDE IS CURRENTLY UNDERGOING A MAJOR UPDATE
 
 Hello there,  
 The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3. The concepts of this guide are probably applicable to Mass Effect 3 in the Legendary Edition, and for the other games as well, but more testing is required.
@@ -10,18 +10,19 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
-- [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
-    - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
-    - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#switch-cameras)
     - [What is a BioStage?](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#what-is-a-biostage)
     - [Choosing a Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-camera)
+- [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
+    - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
+    - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
     - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremove-a-key-for-positionfovdof)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-motion-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
+    - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
@@ -55,66 +56,67 @@ _Figure 1_
 
 In there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open the _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
 
-![Figure 2](https://i.imgur.com/qBiC8Ct.jpg)
+![Figure 2](https://i.imgur.com/eGIiNPR.jpg)
 _Figure 2_
 
 1. **The InterpGroups area.** This area displays the _InterpGroups_ that the _InterpData_ references. An _InterpGroup_ is like a sub-container inside the _InterpData_ for different elements related to the conversation.
 2. **The Conversation InterpGroup.** For our purposes, this _InterpGroup_ is where you'll be able to switch between _switch cameras_, but it's also used to play audio lines, and/or control pawns animations and related things.
 3. **The InterpGroupDirector.** This group is responsible for controlling which _matinee camera_ is being displayed, switching between _matinee cameras_ and the _Conversation_ group, and controlling the _Depth of Field (DOF)_.
 4. **The Camera InterpGroup.** Every one of these (there can be multiple) controls one camera actor, which is what we call a _matinee camera_. Inside this group, you can control the position, movement, and _Field of View (FOV)_ of the _matinee camera_.
-5. **The Interpreter.** This area displays the _InterpDatas_, _InterpGroups_ and _InterpTracks'_ properties. What is displayed depends on what you have selected. When launching from the **Dialogue Editor**, you'll see the _InterpData's_ properties.
+5. **The Interpreter.** This area displays the _InterpDatas_, _InterpGroups_, and _Tracks'_ properties. What is displayed depends on what you have selected. When launching from the **Dialogue Editor**, you'll see the _InterpData's_ properties.
 6. **The InterpData list.** A list of all the _InterpDatas_ contained in the file, which you can use to quickly switch between them if you know their number.  
 
-Once you have your _InterpData_ object opened in the **Interp Viewer** tool from ME3Explorer, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
+A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
-![Figure 1](https://i.imgur.com/rL4q7JU.png)  
-_Figure 1_
+# The InterpGroupDirector
+As mentioned before, here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
 
-Expanding the camera group will display the following relevant elements:
-
-![Figure 2](https://i.imgur.com/8dMgXp8.png)  
-_Figure 2_
-
-1. **The camera InterpGroup.** Contains the position and FOV tracks.
-2. **The InterpTrackMove track.** Where the position and rotation of a camera are set.
-3. **The FOVAngle track.** The FOV _(Field of View)_ of the camera.
-4. **The track's keys.** These are a visual display of when values are set to happen. Multiple keys allow you to have a change in them over time.
-5. 
-
-Expanding the _InterpGroupDirector_ will display the following:
+If you expand this group, the following _Tracks_ will be displayed:
 
 ![Figure 3](https://i.imgur.com/ecJY2IR.png)  
 _Figure 3_
 
-1. **The InterpTrackDirector track.** This is where you control which camera is active.
-2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is set.
-3. **The track's keys.** Similar to the camera group ones.
-4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your InterpData. They allow for more specific effects like fades, rumbles, and others.
+1. **The InterpTrackDirector track.** This is where you control which camera is active and when.
+2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is controlled.
+3. **The track's keys.** These are the points in the timeline where values are set to happen. Multiple keys allow for different values to be set in the timeline.
+4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your group. They allow for more specific effects like fades, rumbles, opening doors, and others.
 
-# The InterpGroupDirector
 ## Camera Switching
-Switching between cameras is very similar to what we've done before. This is controlled in the _CutTrack_ of the _InterpTrackDirector_, in the _InterpGroupDirector_.  
+Clicking on the _InterpTrackDirector_ track will reveal the following properties in the interpreter area:  
 
-![Figure 22](https://i.imgur.com/49ggVWo.png)  
-_Figure 22_  
+![Figure 4](https://i.imgur.com/49ggVWo.png)  
+_Figure 4_  
 
-Inside an element of the _CutTrack_ you'll find:
-1. **TargetCamGroup.** Here you can change what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
+The important part here the _CutTrack_ array, which is where you can set the keys to control the camera switching. Inside an Item of the _CutTrack_ you'll find:
+1. **TargetCamGroup.** Here you can input the exact name of the _matinee camera_ group that you want the key to change to. Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
+what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
 2. **Time.** Controls when the game is gonna switch to the given camera.
 3. **TransitionTime.** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
-4. **bSkipcameraReset.** Its effects are unknown to me at the moment of writing this guide.
+4. **bSkipcameraReset.** Setting this property to true makes it so that the camera actor won't return to its default position once the _InterpData_ is over. Most of the time it's better to leave this as false to avoid weird bugs or not knowing why the camera is in X or Y position.  
+
+If you want to change any of these properties, follow the following steps:
+
+![Figure 5](https://i.imgur.com/VsDBosT.jpg)  
+_Figure 5_
+
+1. Click on the property you want to change.
+2. Input the new value, or select it from the dropdown.
+3. Click on set. (You'll need to save the file for the changes to be final)  
+
+Pay special attention to the _Index_ for camera groups. A camera group named **Cam1** is not the same as **Cam**, with index 2, which is displayed as **Cam_1** (the index is 0-based).  
 
 ## Depth of Field
 The Depth of Field controls the area in focus and the area out of focus.  
-The DOF can be edited from the _InterpGroupDirector_ group, by working in the _BioEvtSysTrackDOF_.  
+This can be edited from the _BioEvtSysTrackDOF_ track.  
 
-![Figure 15](https://i.imgur.com/W0XwaR4.png)  
+![Figure 6](https://i.imgur.com/W0XwaR4.png)  
+_Figure 6_
 
 From here you can edit any of the DOF items inside the _m_aDOFData_ array.  
 The properties you can edit are the following:  
 
-![Figure 16](https://i.imgur.com/4qAojBQ.png)  
-_Figure 16_  
+![Figure 7](https://i.imgur.com/4qAojBQ.png)  
+_Figure 7_  
 
 1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
 2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
@@ -129,11 +131,15 @@ _Figure 16_
 
 Here's a visual help for the effects of these values:  
 
-![Figure 17](https://i.imgur.com/ATVkrqF.png)  
-_Figure 17_  
+![Figure 8](https://i.imgur.com/ATVkrqF.png)  
+_Figure 8_  
 
-![Figure 18](https://i.imgur.com/YaG1Htm.jpg)  
-_Figure 18_  
+![Figure 9](https://i.imgur.com/YaG1Htm.jpg)  
+_Figure 9_  
+
+# Switch Cameras
+## What is a BioStage?
+## Choosing a Camera  
 
 # Matinee Cameras
 ## Position and Rotation
@@ -201,11 +207,7 @@ _Figure 14_
 
 As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 24 to 36 FOV works the best.
 
-To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.
-
-# Switch Cameras
-## What is a BioStage?
-## Choosing a Camera
+To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
 # Operating on Existing Cameras
 With your camera chosen, we can finally get to the fun part!
@@ -264,7 +266,9 @@ Adding new camera _InterpGroups_ is something a bit more involved with its own t
 
 # Advanced Topics
 ## Dialogue Wheel Cameras
-## Adding a new Matinee Camera
+## Adding a New Matinee Camera
+Technically we're not really "adding" a new camera, but rather setting an InterpGroup to control a specific camera actor.  
+## Adding the InterpGroupDirector
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
