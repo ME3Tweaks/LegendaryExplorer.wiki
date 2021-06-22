@@ -12,12 +12,12 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
 - [Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#switch-cameras)
     - [What is a BioStage?](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#what-is-a-biostage)
-    - [Choosing a Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-camera)
+    - [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera)
 - [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
-    - [Add/Remove a Key for Position/FOV/DOF](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremove-a-key-for-positionfovdof)
+    - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
     - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-motion-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
@@ -69,7 +69,7 @@ _Figure 2_
 A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
 # The InterpGroupDirector
-As mentioned before, here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
+Here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
 
 If you expand this group, the following _Tracks_ will be displayed:
 
@@ -105,6 +105,8 @@ _Figure 5_
 
 Pay special attention to the _Index_ for camera groups. A camera group named **Cam1** is not the same as **Cam**, with index 2, which is displayed as **Cam_1** (the index is 0-based).  
 
+Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
+
 ## Depth of Field
 The Depth of Field controls the area in focus and the area out of focus.  
 This can be edited from the _BioEvtSysTrackDOF_ track.  
@@ -137,9 +139,35 @@ _Figure 8_
 ![Figure 9](https://i.imgur.com/YaG1Htm.jpg)  
 _Figure 9_  
 
+Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
+
 # Switch Cameras
-## What is a BioStage?
-## Choosing a Camera  
+These are the easiest cameras to use because their information is already set and all you need to choose is to select the proper one. However, their limitation is the same thing, they are already prebuilt in the _BioStage_, so, in order to truly understand what they are, let's first understand what a _BioStage_ is.  
+
+## What is a BioStage?  
+When dialogue occurs between characters, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand and creating automatic _behavior cameras_, or it can have a _BioStage_.  
+This, like the name suggests, is sort of a stage that contains _Nodes_ and _Switch Cameras_. These nodes are predetermined locations where characters can stand and be set at. The _Switch Cameras_ are cameras set at specific angles to focus on the nodes.  
+In-game we do not have a way of visualizing where the nodes or switch _cameras_ are, aside from trial and error, but here is how a _BioStage_ looks like when exported and viewed in a 3D modeling program like Blender:  
+
+![Figure 10](https://i.imgur.com/c1hmuKM.jpg)  
+_Figure 10_
+
+The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more characters set at specific places or because through an animation you want the characters to reach those nodes and be set in them with _Switch cameras_ ready to focus on them. The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
+
+To figure out what _BioStage_ your dialogue is using and what nodes your characters are into, start the conversation you want to edit, open the console and enter the `playersonly` command to freeze the game (this is not really required, but it helps to have things not progressing). Then open the console again and enter `profile conversation`. This will display information related to the conversation on-screen like the following:  
+
+![Figure 11](https://i.imgur.com/CD4psmh.jpg)  
+_Figure 11_
+
+The information we care about is the one surrounded in colored boxes:  
+1. **Light-blue box:** This is the name of the file that contains the _BioStage_. Most of the time it's the "base" file of the conversation, meaning that if the conversation is in the `BioD_Something_LOC_INT.pcc` file, then the _BioStage_ will be in `BioD_Something.pcc` one.  
+2. **Green box:** The location of the sequence in the file. If you open it with the **Package Editor** tool this is the exact path, but if you open it via the **Sequence Editor** you can ignore the `TheWorld.PersistentLevel` part.  
+3. **Blue box:** The nested sequence has the relevant elements.
+4. **The purple box:**
+
+## Choosing a Switch Camera  
+Now that 
+
 
 # Matinee Cameras
 ## Position and Rotation
@@ -212,7 +240,7 @@ To compare the FOV to real-life lenses, a high FOV value is similar to using a s
 # Operating on Existing Cameras
 With your camera chosen, we can finally get to the fun part!
 
-## Add/Remove a Key for Position/FOV/DOF
+## Add/Remove/Reorder Key/Items in a Track
 To add a new key, click on the desired array (_Points_ for _PosTrack, EulerTrack, LookupTrack,_ and _FloatTrack_; _m_aDOFData_ for _DOF_):  
 
 ![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
