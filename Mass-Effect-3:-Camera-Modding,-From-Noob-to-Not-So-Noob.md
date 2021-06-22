@@ -53,7 +53,17 @@ Suffice it to say, after you open your dialogue file in the **Dialogue Editor**,
 ![Figure 1](https://i.imgur.com/AD8L6Ln.jpg)
 _Figure 1_
 
-In there, select the dialogue node you want and then click in the marked icon in the image above, which will open the _InterpData_ in the **Interp Viewer** tool, so you'll end up with a window that MAY look like the following:
+In there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open the _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
+
+![Figure 2](https://i.imgur.com/qBiC8Ct.jpg)
+_Figure 2_
+
+1. **The InterpGroups area.** This area displays the _InterpGroups_ that the _InterpData_ references. An _InterpGroup_ is like a sub-container inside the _InterpData_ for different elements related to the conversation.
+2. **The Conversation InterpGroup.** For our purposes, this _InterpGroup_ is where you'll be able to switch between _switch cameras_, but it's also used to play audio lines, and/or control pawns animations and related things.
+3. **The InterpGroupDirector.** This group is responsible for controlling which _matinee camera_ is being displayed, switching between _matinee cameras_ and the _Conversation_ group, and controlling the _Depth of Field (DOF)_.
+4. **The Camera InterpGroup.** Every one of these (there can be multiple) controls one camera actor, which is what we call a _matinee camera_. Inside this group, you can control the position, movement, and _Field of View (FOV)_ of the _matinee camera_.
+5. **The Interpreter.** This area displays the _InterpDatas_, _InterpGroups_ and _InterpTracks'_ properties. What is displayed depends on what you have selected. When launching from the **Dialogue Editor**, you'll see the _InterpData's_ properties.
+6. **The InterpData list.** A list of all the _InterpDatas_ contained in the file, which you can use to quickly switch between them if you know their number.  
 
 Once you have your _InterpData_ object opened in the **Interp Viewer** tool from ME3Explorer, you'll be able to see the two important _InterpGroups_ for camera work: The _Camera_ group, and the _InterpGroupDirector_ group.  
 
@@ -69,7 +79,7 @@ _Figure 2_
 2. **The InterpTrackMove track.** Where the position and rotation of a camera are set.
 3. **The FOVAngle track.** The FOV _(Field of View)_ of the camera.
 4. **The track's keys.** These are a visual display of when values are set to happen. Multiple keys allow you to have a change in them over time.
-5. **The Interpreter.** This area is context depending. You'll be able to modify and add/remove different properties depending on the track you have selected.
+5. 
 
 Expanding the _InterpGroupDirector_ will display the following:
 
