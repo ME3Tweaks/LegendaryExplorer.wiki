@@ -37,13 +37,13 @@ In the games, cameras appear in two types of situations: _Animcutscenes_ and _Bi
 
 ## Types of Cameras
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. Editing these are not covered by this guide.  
-_BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _ambient conversations_, where no camera work happens, or enter into conversation mode.  
+_BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _Ambient conversations_, where no camera work happens, or enter into _Conversation mode_, where camera work does happen.  
 
 Now, if in a conversation there is no _BioStage_ (more on them later), or no valid _Switch Camera_, the game will create _Behavior cameras_, which are cameras created out of nowhere to try to automatically show the appropriate stuff. We have no control over them and are a last resort type of thing. However, if a _BioStage_ is present, two types of cameras can coexist:  
 1. _Switch Cameras_: These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be manipulated, but you can select which "angles" to use, so they provide a quick solution.  
 2. _Matinee Cameras_: These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
 
-Through this guide, we'll be working with _Switch_ and _Matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#advanced-topics) part at the end.  
+Through this guide, we'll be working with _switch_ and _matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#advanced-topics) part at the end.  
 
 ## Opening the Dialogue Bits
 To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the specific dialogue segment. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
@@ -77,7 +77,7 @@ If you expand this group, the following _Tracks_ will be displayed:
 _Figure 3_
 
 1. **The InterpTrackDirector track.** This is where you control which camera is active and when.
-2. **The BioEvtSysTrackDOF track.** Here is where the DOF _(Depth of Field)_ is controlled.
+2. **The BioEvtSysTrackDOF track.** Here is where the Depth of Field (DOF) is controlled.
 3. **The track's keys.** These are the points in the timeline where values are set to happen. Multiple keys allow for different values to be set in the timeline.
 4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your group. They allow for more specific effects like fades, rumbles, opening doors, and others.
 
@@ -87,7 +87,7 @@ Clicking on the _InterpTrackDirector_ track will reveal the following properties
 ![Figure 4](https://i.imgur.com/49ggVWo.png)  
 _Figure 4_  
 
-The important part here the _CutTrack_ array, which is where you can set the keys to control the camera switching. Inside an Item of the _CutTrack_ you'll find:
+The important part here the `CutTrack` array, which is where you can set the keys to control the camera switching. Inside an `Item` of the `CutTrack` you'll find:
 1. **TargetCamGroup.** Here you can input the exact name of the _matinee camera_ group that you want the key to change to. Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
 what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
 2. **Time.** Controls when the game is gonna switch to the given camera.
@@ -103,7 +103,7 @@ _Figure 5_
 2. Input the new value, or select it from the dropdown.
 3. Click on set. (You'll need to save the file for the changes to be final)  
 
-Pay special attention to the _Index_ for camera groups. A camera group named **Cam1** is not the same as **Cam**, with index 2, which is displayed as **Cam_1** (the index is 0-based).  
+Pay special attention to the `Index` for camera groups. A camera group named **Cam1** is not the same as **Cam**, with index 2, which is displayed as **Cam_1** (the index is 0-based).  
 
 Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
 
@@ -114,7 +114,7 @@ This can be edited from the _BioEvtSysTrackDOF_ track.
 ![Figure 6](https://i.imgur.com/W0XwaR4.png)  
 _Figure 6_
 
-From here you can edit any of the DOF items inside the _m_aDOFData_ array.  
+From here you can edit any of the DOF items inside the `m_aDOFData` array.  
 The properties you can edit are the following:  
 
 ![Figure 7](https://i.imgur.com/4qAojBQ.png)  
@@ -122,9 +122,9 @@ _Figure 7_
 
 1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
 2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
-3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are not entirely clear, but lower values seem to reduce the focused area.
+3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are either not entirely clear or a bit too subtle, but lower values seem to reduce the focused area.
 4. **fMaxNearBlurAmount.** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
-5. **fMaxFarBlurAmount.** Similar to fMaxNearBlurAmount, but it affects the area from the center of the focused area and away from the camera.
+5. **fMaxFarBlurAmount.** Similar to `fMaxNearBlurAmount`, but it affects the area from the center of the focused area and away from the camera.
 6. **fBlurKernelSize.** Controls how strong the blur is in the affected areas.
 7. **fInterpolateSeconds.** Controls how long it takes for the values to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for having a smoother transition.
 8. **bEnableDOF.** Enables/disables the DOF for that key.
@@ -146,13 +146,13 @@ These are the easiest cameras to use because their information is already set an
 
 ## What is a BioStage?  
 When dialogue occurs between characters, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand, and create automatic _behavior cameras_ (in _conversation mode_), or it can have a _BioStage_.  
-This, like the name suggests, is sort of a stage that contains _Nodes_ and _Switch Cameras_. These nodes are predetermined locations where characters can stand and be set at. The _Switch Cameras_ are cameras set at specific angles to focus on the nodes.  
-In-game we do not have a way of visualizing where the nodes or switch _cameras_ are, aside from trial and error, but here is how a _BioStage_ looks like when exported and viewed in a 3D modeling program like Blender:  
+This, like the name suggests, is sort of a stage that contains _Nodes_ and _switch cameras_. These nodes are predetermined locations where characters can stand and be set at. The _switch cameras_ are cameras set at specific angles to focus on the nodes.  
+In-game we do not have a way of visualizing where the nodes or _switch cameras_ are, aside from trial and error, but here is how a _BioStage_ looks like when exported and viewed in a 3D modeling program like Blender:  
 
 ![Figure 10](https://i.imgur.com/c1hmuKM.jpg)  
 _Figure 10_
 
-The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more characters set at specific places or because through an animation you want the characters to reach those nodes and be set in them with _Switch cameras_ ready to focus on them. The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
+The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more characters set at specific places or because through an animation you want the characters to reach those nodes and be set in them with _switch cameras_ ready to focus on them. The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
 To figure out what _BioStage_ your dialogue is using and what nodes your characters are into, in-game start the conversation you want to edit, open the console and enter the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and enter `profile conversation`. This will display on-screen information related to the conversation like the following:  
 
@@ -176,7 +176,7 @@ The colored boxes are referring to the same things as in _Figure 11_. And surrou
 1. The _BioStage's_ tag name. `ST_citpres_tali_talk1_d` in this case.  
 2. The _BioStage's_ object name (click on the object from 1. to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
 
-After getting the previous information, open the file in the **Package Editor** and go into the Tree View tab.  
+After getting the previous information, open the file in the **Package Editor** and go into the `Tree View` tab.  
 Let's first take a look at the _BioStage_ object, which usually is located inside `TheWorld.PeristentLevel`. After finding it click on it and you'll see something like this:  
 
 ![Figure 13](https://i.imgur.com/4jPfGhF.jpg)  
@@ -195,8 +195,40 @@ Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the
 Now that you know what the _BioStage_ elements look like, in the future, you could look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
 
 ## Choosing a Switch Camera  
-Now that 
+Having learned what a _BioStage_ is, we can talk about how to choose the _switching cameras_ and switch between them.  
 
+Operations on _switch cameras_ are done in the _BioEvtSysTrackSwitchCamera_ track inside the _Conversation InterpGroup_. Expanding one and clicking on the proper track will reveal the following information:  
+
+![Figure 15](https://i.imgur.com/Cy4TL0p.jpg)  
+_Figure 15_
+
+1. **The m_aCameras array:** An array that contains the keys used to select and control a _switch camera_ through time.
+2. **The m_aTrackKeys` array:** An array whose keys control when the Items in the previous array occur in time. The number of items in this array must correspond to the one in the previous one in the same order.3
+3. **nmStageSpecificCam:** Here's where you write which _switch camera_ to use for that item.
+4. **bForceCrossingLineOfAction:** Setting this to true should, in theory, allow the _switch camera_ to cross the action line between the characters, but its exact behavior is unknown to me at the time of writing this guide.
+5. **bUseForNextCamera:** Setting this to true will queue the _switch camera_ to take effect after the _InterpData_ ends. Why would one want to enable this behavior is covered in the [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras) section.  
+
+Now, you may be wondering how can you know which cameras you have available, what do their names mean, and how to know how they look.  
+To know which ones are available you have to check the items in the `m_aCameraList` array, which are part _BioStage_ object. After getting to the object and expanding the list in the **Package Editor**, as seen in the _BioStage_ section, you'll get something like the following:  
+
+![Figure 16](https://i.imgur.com/PjIsaM5.jpg)  
+_Figure 16_
+
+1. **tDOFData:** The DOF values for this camera. It only displays the `fFocusInnerRadius` and `fFocusDistance` values.
+2. **nmCameraTag:** The name tag of the camera. This is what you want to input into the _BioEvtSysTrackSwitchCamera_. Do note that the last number of the tag is set via the index, rather than the name itself.  
+![Figure 16a](https://i.imgur.com/zdkVT8W.jpg)
+3. **fFov:** The FOV value of the camera.
+4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the less objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a high value and it's affecting your scene in undesired ways, there are solutions for it, as explained in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section. By the way, pawns are also affected by this setting, including Shepard.
+5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the pawns, but if you can use this property to disable that setting.
+
+An important note: While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised with the changes affecting other conversations as well, unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.
+
+
+
+
+A very simple way to figure out the angles is to set keys for all the available _switch cameras_ in a single _Conversation_, then run it and take screenshots/videos of how they look.
+
+If you just want to use one _switch camera_, and your _InterpData_ does not have a conversation group and you don't want to bother adding one, you can use the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor** to choose a camera, with a few caveats:
 
 # Matinee Cameras
 ## Position and Rotation
