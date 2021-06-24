@@ -142,10 +142,10 @@ _Figure 9_
 Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
 
 # Switch Cameras
-These are the easiest cameras to use because their information is already set and all you need to choose is to select the proper one. However, their limitation is the same thing, they are already prebuilt in the _BioStage_, so, in order to truly understand what they are, let's first understand what a _BioStage_ is.  
+These are the easiest cameras to use because their information is already set and all you need to choose is to select the proper one. However, their limitation is the same: they are already prebuilt in the _BioStage_ and you can't change their values. But, in order to truly get all of this, let's first understand what a _BioStage_ is.  
 
 ## What is a BioStage?  
-When dialogue occurs between characters, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand and creating automatic _behavior cameras_, or it can have a _BioStage_.  
+When dialogue occurs between characters, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand, and create automatic _behavior cameras_ (in _conversation mode_), or it can have a _BioStage_.  
 This, like the name suggests, is sort of a stage that contains _Nodes_ and _Switch Cameras_. These nodes are predetermined locations where characters can stand and be set at. The _Switch Cameras_ are cameras set at specific angles to focus on the nodes.  
 In-game we do not have a way of visualizing where the nodes or switch _cameras_ are, aside from trial and error, but here is how a _BioStage_ looks like when exported and viewed in a 3D modeling program like Blender:  
 
@@ -154,16 +154,29 @@ _Figure 10_
 
 The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more characters set at specific places or because through an animation you want the characters to reach those nodes and be set in them with _Switch cameras_ ready to focus on them. The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
-To figure out what _BioStage_ your dialogue is using and what nodes your characters are into, start the conversation you want to edit, open the console and enter the `playersonly` command to freeze the game (this is not really required, but it helps to have things not progressing). Then open the console again and enter `profile conversation`. This will display information related to the conversation on-screen like the following:  
+To figure out what _BioStage_ your dialogue is using and what nodes your characters are into, in-game start the conversation you want to edit, open the console and enter the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and enter `profile conversation`. This will display on-screen information related to the conversation like the following:  
 
-![Figure 11](https://i.imgur.com/CD4psmh.jpg)  
+![Figure 11](https://i.imgur.com/WAWY3nd.jpg)  
 _Figure 11_
 
 The information we care about is the one surrounded in colored boxes:  
 1. **Light-blue box:** This is the name of the file that contains the _BioStage_. Most of the time it's the "base" file of the conversation, meaning that if the conversation is in the `BioD_Something_LOC_INT.pcc` file, then the _BioStage_ will be in `BioD_Something.pcc` one.  
-2. **Green box:** The location of the sequence in the file. If you open it with the **Package Editor** tool this is the exact path, but if you open it via the **Sequence Editor** you can ignore the `TheWorld.PersistentLevel` part.  
+2. **Green box:** The location of the sequence in the file. If you open it with the **Package Editor** tool this is the exact package path, but if you open it via the **Sequence Editor** you can ignore the `TheWorld.PersistentLevel` part.  
 3. **Blue box:** The nested sequence has the relevant elements.
-4. **The purple box:**
+4. **The purple box:** The name of the sequence object that starts the conversation.
+5. **The red box:** The nodes in which the pawns are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point. 
+
+Now that you know in what sequence your _BioStage_ is, search for it in the **Package Editor** and then open it in the **Sequence Editor**, or more easily, open the file with it directly and look for the _StartConversation_ object.  
+Once you find it you will have something like the following:  
+
+![Figure 12](https://i.imgur.com/HYUbL98.jpg)  
+_Figure 12_
+
+The colored boxes are referring to the same things as in _Figure 11_. And surrounded by black and numbered are:  
+1. The _BioStage's_ tag name. `ST_citpres_tali_talk1_d` in this case.  
+2. The _BioStage's_ object name (click on the object from 1. to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
+
+
 
 ## Choosing a Switch Camera  
 Now that 
