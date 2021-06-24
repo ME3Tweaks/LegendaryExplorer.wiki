@@ -176,7 +176,23 @@ The colored boxes are referring to the same things as in _Figure 11_. And surrou
 1. The _BioStage's_ tag name. `ST_citpres_tali_talk1_d` in this case.  
 2. The _BioStage's_ object name (click on the object from 1. to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
 
+After getting the previous information, open the file in the **Package Editor** and go into the Tree View tab.  
+Let's first take a look at the _BioStage_ object, which usually is located inside `TheWorld.PeristentLevel`. After finding it click on it and you'll see something like this:  
 
+![Figure 13](https://i.imgur.com/4jPfGhF.jpg)  
+_Figure 13_
+
+On the _Interpreter_, you can see the _BioStage's_ location and rotation. This dictates where it is located in the level. You can also see the tag, which is what was used in the **Sequence Editor**.  
+
+Now let's take a look at the _BioStage_ itself. The easiest way to find it is, from the Tree View, to type the tag's name into the search bar and click "Search". This should directly take you to the _BioStage_.  
+
+![Figure 14](https://i.imgur.com/3oGMCAW.jpg)  
+_Figure 14_
+
+On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _stage cameras_. You can safely ignore the other properties since we won't be messing with them.  
+Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 10_.
+
+Now that you know what the _BioStage_ elements look like, in the future, you could look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
 
 ## Choosing a Switch Camera  
 Now that 
