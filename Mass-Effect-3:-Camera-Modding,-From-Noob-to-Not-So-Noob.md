@@ -7,6 +7,7 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
+    - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
@@ -17,7 +18,6 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
-    - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
     - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
@@ -67,6 +67,24 @@ _Figure 2_
 6. **The InterpData list.** A list of all the _InterpDatas_ contained in the file, which you can use to quickly switch between them if you know their number.  
 
 A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
+
+## Add/Remove/Reorder Key/Items in a Track
+Through this guide, we'll find multiple times arrays that hold the _Items_ that control different stuff. So, in order to not repeat the same thing multiple times, let's learn how to add, remove, and reorder array items. 
+
+![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
+_Figure 19_  
+
+Then click on _Add Array Element_.  
+
+![Figure 20](https://i.imgur.com/K9BiuCf.png)  
+ 
+This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.  
+To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.  
+
+![Figure 21](https://i.imgur.com/YnbJdlX.png)  
+_Figure 21_  
+
+Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
 
 # The InterpGroupDirector
 Here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
@@ -328,24 +346,6 @@ To compare the FOV to real-life lenses, a high FOV value is similar to using a s
 
 # Operating on Existing Cameras
 With your camera chosen, we can finally get to the fun part!
-
-## Add/Remove/Reorder Key/Items in a Track
-To add a new key, click on the desired array (_Points_ for _PosTrack, EulerTrack, LookupTrack,_ and _FloatTrack_; _m_aDOFData_ for _DOF_):  
-
-![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
-_Figure 19_  
-
-Then click on _Add Array Element_.  
-
-![Figure 20](https://i.imgur.com/K9BiuCf.png)  
- 
-This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.  
-To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.  
-
-![Figure 21](https://i.imgur.com/YnbJdlX.png)  
-_Figure 21_  
-
-Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
 
 ## Controlling Interpolation
 The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
