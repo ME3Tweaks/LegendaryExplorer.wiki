@@ -221,14 +221,22 @@ _Figure 16_
 4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the less objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a high value and it's affecting your scene in undesired ways, there are solutions for it, as explained in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section. By the way, pawns are also affected by this setting, including Shepard.
 5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the pawns, but if you can use this property to disable that setting.
 
-An important note: While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised with the changes affecting other conversations as well, unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.
+An important note: While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised with the changes affecting other conversations as well unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.  
 
+Knowing which _switch cameras_ are available, let's proceed to understand what their name means.  
+A _switch camera'_ name follows a name pattern of `camX_Y_Z`, where `X` is the node number from which the camera is looking from, `Y` is the node number of the node the camera is looking at, and `Z` is a number (set by the index) to differentiate between multiple cameras looking at the same node from the same node.  
+To give an example, `cam2_1_4` would be a camera looking from node 2, at node 1, and possibly being the fourth one set with this configuration. We say possibly because sometimes for some reason you'll have `cam2_1_1`, `cam2_1_2`, `cam2_1_3`, and `cam2_1_21`.  
 
+So far we know which _switch cameras_ area available, and how to know which ones you may be interested in based on their name and the nodes your pawns are set into. However, to know how the angles will actually look like there's no other option rather than to try them in-game.  
+A very simple way to do this is to set keys for all the available _switch cameras_ in a single _InterpData_, and then run it in-game and take screenshots/videos of how they look.
 
+Before concluding this section, one last thing that you need to know is that if you just want to use one _switch camera_, your _InterpData_ does not have a `BioEvtSysTrackSwitchCamera` in the conversation group, and you don't want to bother adding one, you can use the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor** to choose a camera:  
 
-A very simple way to figure out the angles is to set keys for all the available _switch cameras_ in a single _Conversation_, then run it and take screenshots/videos of how they look.
+![Figure 17](https://i.imgur.com/nrsjyfS.jpg)  
+_Figure 17_
 
-If you just want to use one _switch camera_, and your _InterpData_ does not have a conversation group and you don't want to bother adding one, you can use the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor** to choose a camera, with a few caveats:
+Here you have to set the last number of the _switch camera_, with the caveat that the node from which it looks from and the one it looks at (the first two numbers in the _switch camera_) will be decided by what node the dialogue bit happens in.  
+Usually, a _Reply Node_ will look from the _BioStage_ node of whoever is the owner of the conversation, to the _BioStage_ node of whoever is the listener (usually the Player); while an _Entry Node_ will usually look from the _BioStage_ node of whoever is the listener (usually the Player), to the _BioStage_ node of whoever is the owner.  
 
 # Matinee Cameras
 ## Position and Rotation
