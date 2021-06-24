@@ -18,7 +18,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
     - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
-    - [Controlling Motion Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-motion-interpolation)
+    - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
@@ -33,9 +33,9 @@ The goal of this guide is to help you understand the basics and not so basics of
 
 # The Basic Concepts
 Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
-In the games, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 
 ## Types of Cameras
+In the games, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
 _Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. Editing these are not covered by this guide.  
 _BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _Ambient conversations_, where no camera work happens, or enter into _Conversation mode_, where camera work does happen.  
 
@@ -239,70 +239,90 @@ Here you have to set the last number of the _switch camera_, with the caveat tha
 Usually, a _Reply Node_ will look from the _BioStage_ node of whoever is the owner of the conversation, to the _BioStage_ node of whoever is the listener (usually the Player); while an _Entry Node_ will usually look from the _BioStage_ node of whoever is the listener (usually the Player), to the _BioStage_ node of whoever is the owner.  
 
 # Matinee Cameras
+This type is the one for which you can control their position, rotation, and FOV.  
+To get a bit more of a technical understanding, _matinee cameras_ are actors, just like the player or any of the pawns that appear in a conversation, but without a mesh. So you can control their position and rotation and then "look through their eyes". What we're gonna explore is how to control them from and during our _InterpDatas_ (their position, rotation, and FOV, get reset after the _InterpData_ ends).  
+While you can switch to different _switch cameras_ (pun intended) from a single track in the Conversation _InterpGroup_, a _matinee camera_ requires a new Camera _InterpGroup_ for each one, so we'll cover how to add new ones in the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section, and right now limit ourselves to work with only existing Camera _InterpGroups_.  
+
+Going into an _InterpDat_ that contains a _matinee camera_ and its group, the following elements will be displayed:
+
+![Figure 18](https://i.imgur.com/ubQEX70.jpg)  
+_Figure 18_
+
+1. **m_nmSFXFindActor:** The _matinee camera_ actor's tag name. In simple words, the name of the _matinee camera_ to control.
+2. **GroupName:** The name of the _InterpGroup_. It's good practice to keep it the same as the _matinee camera_ name to avoid future confusion.
+3. **The InterpTrackMove track:** The track that controls the position and rotation of the camera.
+4. **The FOVAngle track:** The track that controls the Field of View _(FOV)_ of the camera.
+
+Remember that both the `m_nmSFXFindActor` and the `GroupName` can have indexes reflected in the same, so **Cam1** is not the same as **Cam**, with index 2.  
+
 ## Position and Rotation
 Click on the _InterpTrackMove_ track of your chosen camera, and you'll see the following:
 
-![Figure 6](https://i.imgur.com/zlRPmOO.png)  
-_Figure 6_  
+![Figure 19](https://i.imgur.com/zlRPmOO.png)  
+_Figure 19_  
 
-1. **PosTrack.** This track contains the controls for the camera's position.  
+1. **PosTrack:** This track contains the controls for the camera's position.  
 
-![Figure 7](https://i.imgur.com/9ApDo68.png)  
-_Figure 7_  
+![Figure 20](https://i.imgur.com/9ApDo68.png)  
+_Figure 20_  
 
-As with the _InterpGroupDirector_, each key in the timeline maps to an item in the _Points_ array. Expanding an _Item_ reveals the controls for the camera's position:
-- The _InVal_ controls when the _Item_ happens in the timeline.
+As with most other arrays, each key in the timeline maps to an item in the _Points_ array. Expanding an _Item_ reveals the controls for the camera's position:
+- The _InVal_ controls when the item happens on the timeline.
 - The _OutVal_ contains the **X, Y, and Z** positional values. **X** or **Y** control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The **Z** value controls how high or low the camera is.  
-We'll discuss the _ArriveTangent_, _LeaveTangent_, and _InterpMode_ later on, but these control how change between values happens.
+We'll discuss the `ArriveTangent`, `LeaveTangent`, and  `InterpMode` in the [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation) section, but these control how change between values happens.
 
-2. **EulerTrack.** This track controls the camera's rotation.  
+2. **EulerTrack:** This track controls the camera's rotation.  
 
-![Figure 8](https://i.imgur.com/knKY489.png)  
-_Figure 8_  
+![Figure 21](https://i.imgur.com/knKY489.png)  
+_Figure 21_  
 
-- The _InVal_ controls when the _Item_ happens in the timeline.
+- The _InVal_ controls when the Item happens in the timeline.
 - The _Outval_ contains the **X, Y, and Z** positional values. The **X** value is the rotation along the **Roll** axis, the **Y** value is the rotation along the **Pitch** axis, and the **Z** value is the rotation along the **Yaw** axis.  
 
-![Figure 9](https://i.imgur.com/YSLAmAt.png)  
-_Figure 9_  
+![Figure 22](https://i.imgur.com/YSLAmAt.png)  
+_Figure 22_  
 
-3. **LookupTrack**. This track allows you to have a visual key added to the timeline.  
+3. **LookupTrack:** This track allows you to have a visual key added to the timeline.  
 
-![Figure 10](https://i.imgur.com/nWGdESN.png)  
-_Figure 10_  
+![Figure 23](https://i.imgur.com/nWGdESN.png)  
+_Figure 23_  
 
-- _Time_ is where you set at what time to add the key.  
-Without the keys in this track, you won't see any key markers. For every key in the _PosTrack_ or _EulerTrack_ there must be a corresponding one here.  
+- `Time` is where you set at what time to add the key.  
+Without the keys in this track, you won't see any key markers. For every key in the `PosTrack` or `EulerTrack` there must be a corresponding one here. Make sure the number of them and times match with each other.  
 
-
-To change any of the values in these tracks, click on the value to change, then on the top of the **Interpreter** area you can input the new value, and then click _Set_ to set the change.  
-
-![Figure 11](https://i.imgur.com/CLizj36.png)   
-_Figure 11_  
+**IMPORTANT NOTE:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...
 
 ## Field of View
-The Field of View controls the area captured by the camera.  
-From the camera _InterpGroup_ you can also change the field of view of the camera. You can change this in the same way you changed any of the properties seen before:
-1. Click on the track.
-2. Expand the _FloatTrack_.
-3. Expand the _Points_ array and the desired element.
-4. Change the values to what you want.
-Do note that the items in the _FOVAngle_ track don't necessarily need to be the same amount or match those in the _InterpTrackMove_.
+The Field of View controls how much area the camera is able to capture.  
+Clicking on the _FOVAngle_ track reveals the following:  
 
-![Figure 12](https://i.imgur.com/nECAao8.png)  
-_Figure 12_  
+![Figure 24](https://i.imgur.com/cidkcf2.jpg)  
+_Figure 24_
+
+1. **PropertyName:** This tells the game that this track controls the FOV. The name must be `FOVAngle` without typos, or it won't have any effect.
+2. **TrackTitle:** The name displayed for the track, keep it to `FOVAngle` to keep things consistent.
+3. **FloatTrack:** The property containing the array holding the items that control the FOV. Expanding this property you'll see the following:  
+
+![Figure 25](https://i.imgur.com/g2S17Xo.jpg)  
+_Figure 25_
+
+1. **InVal:** The time at which the item takes place.
+2. **OutVal:** The FOV value.
+3. **InterpMode:** The interpolation mode for the item. We'll discuss them in the [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation) section.
+
+Do note that the items in the _FOVAngle_ track don't necessarily need to be the same amount or match those in the _InterpTrackMove_. You can have the same FOV during multiple cameras, or have multiple FOVs keys during the same camera.  
 
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.  
 
-![Figure 13](https://i.imgur.com/IS9w5i0.png)  
-_Figure 13_  
+![Figure 26](https://i.imgur.com/IS9w5i0.png)  
+_Figure 26_  
 
 Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.  
 
-![Figure 14](https://i.imgur.com/kr8ZbIq.png)  
-_Figure 14_  
+![Figure 27](https://i.imgur.com/kr8ZbIq.png)  
+_Figure 27_  
 
-As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 24 to 36 FOV works the best.
+As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 23 to 33 FOV works the best.
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
@@ -327,7 +347,7 @@ _Figure 21_
 
 Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
 
-## Controlling Motion Interpolation
+## Controlling Interpolation
 The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
 
 ![Figure 23](https://i.imgur.com/8ljNvda.png)  
