@@ -8,7 +8,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
     - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
-    - [Changing Value](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#changing-values)
+    - [Changing Values](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#changing-values)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
@@ -17,19 +17,19 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera)
 - [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
+        - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
     - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-matinee-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
-    - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
+    - [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras)
     - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
-    - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
 
 # The Basic Concepts
@@ -216,104 +216,129 @@ Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the
 Now that you know what the _BioStage_ elements look like, in the future, you can look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
 
 ## Choosing a Switch Camera  
-Having learned what a _BioStage_ is, we can talk about how to choose the _switching cameras_ and switch between them.  
+Having learned what a _BioStage_ is, we can talk about how to choose the _switch cameras_ and switch between them.  
 
 Operations on _switch cameras_ are done in the _BioEvtSysTrackSwitchCamera_ track inside the _Conversation InterpGroup_. Expanding one and clicking on the proper track will reveal the following information:  
 
-![Figure 15](https://i.imgur.com/Cy4TL0p.jpg)  
-_Figure 15_
+![Figure 18](https://i.imgur.com/Cy4TL0p.jpg)  
+_Figure 18_
 
-1. **The m_aCameras array:** An array that contains the keys used to select and control a _switch camera_ through time.
-2. **The m_aTrackKeys` array:** An array whose keys control when the Items in the previous array occur in time. The number of items in this array must correspond to the one in the previous one in the same order.3
+1. **The m_aCameras array:** An array that contains the Items that decide which _switch camera_ is used.
+2. **The m_aTrackKeys` array:** An array whose items control when the items in the previous array occur in time. The number of items in this array must correspond to the one in the previous one, in the same order.
 3. **nmStageSpecificCam:** Here's where you write which _switch camera_ to use for that item.
-4. **bForceCrossingLineOfAction:** Setting this to true should, in theory, allow the _switch camera_ to cross the action line between the characters, but its exact behavior is unknown to me at the time of writing this guide.
-5. **bUseForNextCamera:** Setting this to true will queue the _switch camera_ to take effect after the _InterpData_ ends. Why would one want to enable this behavior is covered in the [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras) section.  
+4. **bForceCrossingLineOfAction:** Setting this to true should, in theory, allow the camera to cross the action line between the characters, but its exact behavior is unknown to me at the time of writing this guide.
+5. **bUseForNextCamera:** Setting this to true will queue the _switch camera_ to take effect after the _InterpData_ ends. Why would one want to enable this behavior is covered in the [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras) section.  
 
 Now, you may be wondering how can you know which cameras you have available, what do their names mean, and how to know how they look.  
 To know which ones are available you have to check the items in the `m_aCameraList` array, which are part _BioStage_ object. After getting to the object and expanding the list in the **Package Editor**, as seen in the _BioStage_ section, you'll get something like the following:  
 
-![Figure 16](https://i.imgur.com/PjIsaM5.jpg)  
-_Figure 16_
+![Figure 19](https://i.imgur.com/PjIsaM5.jpg)  
+_Figure 19_
 
 1. **tDOFData:** The DOF values for this camera. It only displays the `fFocusInnerRadius` and `fFocusDistance` values.
 2. **nmCameraTag:** The name tag of the camera. This is what you want to input into the _BioEvtSysTrackSwitchCamera_. Do note that the last number of the tag is set via the index, rather than the name itself.  
-![Figure 16a](https://i.imgur.com/zdkVT8W.jpg)
+![Figure 19a](https://i.imgur.com/zdkVT8W.jpg)
 3. **fFov:** The FOV value of the camera.
-4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the less objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a high value and it's affecting your scene in undesired ways, there are solutions for it, as explained in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section. By the way, pawns are also affected by this setting, including Shepard.
-5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the pawns, but if you can use this property to disable that setting.
+4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the less objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a high value and it's affecting your scene in undesired ways, there are solutions for it, as explained in the [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping) section. By the way, actors are also affected by this setting, including Shepard.
+5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the actors, but if you can use this property to disable that behavior.
 
-An important note: While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised with the changes affecting other conversations as well unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.  
+**An important note:** While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised by the changes affecting other conversations as well unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.  
 
 Knowing which _switch cameras_ are available, let's proceed to understand what their name means.  
 A _switch camera'_ name follows a name pattern of `camX_Y_Z`, where `X` is the node number from which the camera is looking from, `Y` is the node number of the node the camera is looking at, and `Z` is a number (set by the index) to differentiate between multiple cameras looking at the same node from the same node.  
 To give an example, `cam2_1_4` would be a camera looking from node 2, at node 1, and possibly being the fourth one set with this configuration. We say possibly because sometimes for some reason you'll have `cam2_1_1`, `cam2_1_2`, `cam2_1_3`, and `cam2_1_21`.  
 
-So far we know which _switch cameras_ area available, and how to know which ones you may be interested in based on their name and the nodes your pawns are set into. However, to know how the angles will actually look like there's no other option rather than to try them in-game.  
-A very simple way to do this is to set keys for all the available _switch cameras_ in a single _InterpData_, and then run it in-game and take screenshots/videos of how they look.
+So far we know which _switch cameras_ area available, and how to know which ones you may be interested in based on their name and the nodes your actors are set into. However, to know how the angles will actually look like there's no other option rather than to try them in-game.  
+A very simple way to do this is to set keys for all the available _switch cameras_ in a single _InterpData_, and then run it in-game and take screenshots/videos of how they look.  
 
-Before concluding this section, one last thing that you need to know is that if you just want to use one _switch camera_, your _InterpData_ does not have a `BioEvtSysTrackSwitchCamera` in the conversation group, and you don't want to bother adding one, you can use the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor** to choose a camera:  
+Before concluding this section, one last thing that you need to know is that if you just want to use one _switch camera_, your _InterpData_ does not have a `BioEvtSysTrackSwitchCamera` in the conversation group, and you don't want to bother adding one, you can choose a camera by using the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor**:  
 
-![Figure 17](https://i.imgur.com/nrsjyfS.jpg)  
-_Figure 17_
+![Figure 20](https://i.imgur.com/nrsjyfS.jpg)  
+_Figure 20_
 
 Here you have to set the last number of the _switch camera_, with the caveat that the node from which it looks from and the one it looks at (the first two numbers in the _switch camera_) will be decided by what node the dialogue bit happens in.  
 Usually, a _Reply Node_ will look from the _BioStage_ node of whoever is the owner of the conversation, to the _BioStage_ node of whoever is the listener (usually the Player); while an _Entry Node_ will usually look from the _BioStage_ node of whoever is the listener (usually the Player), to the _BioStage_ node of whoever is the owner.  
 
 # Matinee Cameras
 This type is the one for which you can control their position, rotation, and FOV.  
-To get a bit more of a technical understanding, _matinee cameras_ are actors, just like the player or any of the pawns that appear in a conversation, but without a mesh. So you can control their position and rotation and then "look through their eyes". What we're gonna explore is how to control them from and during our _InterpDatas_ (their position, rotation, and FOV, get reset after the _InterpData_ ends).  
-While you can switch to different _switch cameras_ (pun intended) from a single track in the Conversation _InterpGroup_, a _matinee camera_ requires a new Camera _InterpGroup_ for each one, so we'll cover how to add new ones in the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section, and right now limit ourselves to work with only existing Camera _InterpGroups_.  
+To get a bit more of a technical understanding, _matinee cameras_ are actors, just like the player or any of the actors that appear in a conversation, but without a mesh. So, you can control their position and rotation and then "look through their eyes".  
+What we're gonna explore is how to control them from and during our _InterpDatas_ (their position, rotation, and FOV, get reset after the _InterpData_ ends).  
 
-Going into an _InterpDat_ that contains a _matinee camera_ and its group, the following elements will be displayed:
+While you can switch to different _switch cameras_ (pun intended) from a single track in the _Conversation InterpGroup_, for each _matinee camera_ you want to use you'll need a new _Camera InterpGroup_. We'll cover how to add new ones in the [Ading a new Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera) section, and right now will limit ourselves to work with only existing _Camera InterpGroups_.  
 
-![Figure 18](https://i.imgur.com/ubQEX70.jpg)  
-_Figure 18_
+Opening an _InterpData_ that contains a _matinee camera_ and its group, the following elements will be displayed:
+
+![Figure 21](https://i.imgur.com/ubQEX70.jpg)  
+_Figure 21_
 
 1. **m_nmSFXFindActor:** The _matinee camera_ actor's tag name. In simple words, the name of the _matinee camera_ to control.
 2. **GroupName:** The name of the _InterpGroup_. It's good practice to keep it the same as the _matinee camera_ name to avoid future confusion.
 3. **The InterpTrackMove track:** The track that controls the position and rotation of the camera.
 4. **The FOVAngle track:** The track that controls the Field of View _(FOV)_ of the camera.
 
-Remember that both the `m_nmSFXFindActor` and the `GroupName` can have indexes reflected in the same, so **Cam1** is not the same as **Cam**, with index 2.  
+Remember that both the `m_nmSFXFindActor` and the `GroupName` can have indexes reflected in the name, so **Cam1** is not the same as **Cam**, with index 2.  
 
 ## Position and Rotation
 Click on the _InterpTrackMove_ track of your chosen camera, and you'll see the following:
 
-![Figure 19](https://i.imgur.com/zlRPmOO.png)  
-_Figure 19_  
+![Figure 22](https://i.imgur.com/zlRPmOO.png)  
+_Figure 22_  
 
 1. **PosTrack:** This track contains the controls for the camera's position.  
 
-![Figure 20](https://i.imgur.com/9ApDo68.png)  
-_Figure 20_  
+![Figure 23](https://i.imgur.com/9ApDo68.png)  
+_Figure 23_  
 
 As with most other arrays, each key in the timeline maps to an item in the _Points_ array. Expanding an _Item_ reveals the controls for the camera's position:
-- The _InVal_ controls when the item happens on the timeline.
-- The _OutVal_ contains the **X, Y, and Z** positional values. **X** or **Y** control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but a quick change of either value and testing it in-game will give you the answer. The **Z** value controls how high or low the camera is.  
+- The `InVal` controls when the item happens on the timeline.
+- The `OutVal` contains the `X, Y, and Z` positional values. `X` or `Y` control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but using the `profile camera` command (more on that later) and looking at the value changes in-game will give you the answer. The `Z` value controls the vertical position of the camera.  
 We'll discuss the `ArriveTangent`, `LeaveTangent`, and  `InterpMode` in the [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation) section, but these control how change between values happens.
 
 2. **EulerTrack:** This track controls the camera's rotation.  
 
-![Figure 21](https://i.imgur.com/knKY489.png)  
-_Figure 21_  
+![Figure 24](https://i.imgur.com/knKY489.png)  
+_Figure 24_  
 
-- The _InVal_ controls when the Item happens in the timeline.
-- The _Outval_ contains the **X, Y, and Z** positional values. The **X** value is the rotation along the **Roll** axis, the **Y** value is the rotation along the **Pitch** axis, and the **Z** value is the rotation along the **Yaw** axis.  
+- The `InVal` controls when the Item happens in the timeline.
+- The `Outval` contains the `X, Y, and Z` rotational values. The `X` value is the rotation along the **Roll** axis, the `Y` value is the rotation along the **Pitch** axis, and the `Z` value is the rotation along the **Yaw** axis.  
 
-![Figure 22](https://i.imgur.com/YSLAmAt.png)  
-_Figure 22_  
+![Figure 25](https://i.imgur.com/YSLAmAt.png)  
+_Figure 25_  
 
-3. **LookupTrack:** This track allows you to have a visual key added to the timeline.  
+3. **LookupTrack:** This track adds the keys to the timeline.  
 
-![Figure 23](https://i.imgur.com/nWGdESN.png)  
-_Figure 23_  
+![Figure 26](https://i.imgur.com/nWGdESN.png)  
+_Figure 26_  
 
 - `Time` is where you set at what time to add the key.  
-Without the keys in this track, you won't see any key markers. For every key in the `PosTrack` or `EulerTrack` there must be a corresponding one here. Make sure the number of them and times match with each other.  
+Without the keys in this track, you won't see any keys. For every key in the `PosTrack` or `EulerTrack` there must be a corresponding one here. Make sure the number of them and times match with each other.  
 
 **IMPORTANT NOTE:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...  
 
-Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the `InVal` (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+
+If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values.
+
+## Getting Precise Camera Position and Rotation
+After reading how to change the position and rotation of a camera you may be wondering if there is a way to get the exact data without having to go through pure trial and error, and there is indeed. 
+With the following steps, you're gonna be able to get the position and rotation coordinates in-game, allowing you to see how it'll look and be framed.
+
+### Getting the coordinates
+With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
+You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.  
+With the game paused, type `toggledebugcamera` into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
+
+![Figure 26](https://i.imgur.com/NnCTAQw.png)  
+__Figure 26_  
+
+On the top left of your screen, you'll see **CamLoc** and **CamRot**, among other things.  
+- **CamLoc** is the location of the camera in **X, Y, Z** form.  
+- **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
+These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
+If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are higher than 360/-360, take that value, divide it by 360, and your value will be the remainder. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
+
+You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
+Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
 
 ## Field of View
 The Field of View controls how much area the camera is able to capture.  
@@ -406,7 +431,7 @@ Here I'll cover some extra information that is very handy when working with came
 
 ## Adding a New Matinee Camera
 ## Adding the InterpGroupDirector
-## Dialogue Wheel Cameras
+## Controlling Dialogue Wheel Cameras
 ## Dealing with Camera Clipping
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
@@ -438,25 +463,7 @@ To do so:
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
 
-## Getting Precise Camera Position and Rotation
-After reading how to change the position of a camera you may be thinking: "But Exkywor, getting a camera to be in the right position by mere trial and error sounds like hell!", and you are right, but don't worry, there's hope. With the following steps, you're gonna be able to get the position coordinates in-game using the debug camera, allowing you to see how it'll look and be framed.
-
-### Getting the coordinates
-With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
-You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.  
-With the game paused, type `toggledebugcamera` into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
-
-![Figure 26](https://i.imgur.com/NnCTAQw.png)  
-__Figure 26_  
-
-On the top left of your screen, you'll see **CamLoc** and **CamRot**, among other things.  
-- **CamLoc** is the location of the camera in **X, Y, Z** form.  
-- **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
-These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
-If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are higher than 360/-360, take that value, divide it by 360, and your value will be the remainder. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
-
-You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
-Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
+ 
 
 ## Is This a Suitable Camera?
 As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a _BioStage_ and don't have _InterpGroup_ controls. So, how can you know if this is applicable to your camera?
