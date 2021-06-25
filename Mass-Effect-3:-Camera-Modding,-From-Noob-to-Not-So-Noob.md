@@ -21,7 +21,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
-    - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-matinee-cameras)
+    - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-available-matinee-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
     - [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras)
@@ -433,22 +433,40 @@ Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangen
 So, to change the interpolation mode of an item just select the appropriate one from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect the part of the curve after the key.
 
 ## Identifying Available Matinee Cameras
-Now that you know the main elements, you can identify which camera to edit with the following steps:
-1. Expand the _InterpGroupDirector_.
-2. Click on the _InterpTrackDirector_ track.
-3. On the Interpreter area (Figure 2, #5), expand the _CutTrack_ property.
-4. Identify the _Item_ that corresponds to the camera key in the timeline.
+Before being able to add a new _matinee camera_ you need to know which camera actors are available to assume direct control of. The idea is to go through the pcc files that are loaded at the time of the conversation and look for the tags of `CameraActors` that are in them.  
 
-![Figure 4](https://i.imgur.com/UgqFNKh.png)  
-_Figure 4_  
+The easiest way to know which cameras are available is to go check the _InterpDatas_ in the same dialogue and see if any uses a _matinee camera_, then write down the name of the camera actor. Take into account that the group name and the camera actor names may sometimes not be the same.  
 
-Each item in the _CutTrack_ array maps to a key in the timeline, where the first key in the timeline is the first item of the array, and the last key in the timeline is the last item of the array.  
+![Figure 38](https://imgur.com/a/tl0RF3z)  
+_Figure 38_  
 
-5. Expand the desired item, which will display, among other things, which camera is the one being used in that _Item_.
+If there are no _matinee cameras_ in the conversation, or you need to use an extra one, to know which files are loaded you can use the **Streaming Levels HUD** ASI mod, which you can install via the **ASI Manager** tool.
 
-![Figure 5](https://i.imgur.com/g4n2k71.png)  
-_Figure 5_  
-Here I'll cover some extra information that is very handy when working with cameras.
+![Figure 38](https://i.imgur.com/MhU6Hf9.jpg)  
+_Figure 38_  
+_You can toggle this HUD by pressing `Ctrl + T`._  
+
+Camera actors are usually located in the more general files. If your conversation is in `BioD_CitHub_WardsFluxP3_LOC_INT.pcc`, chances are that the cameras will be in either `BioD_CitHub.pcc` or `BioD_CitHubWardsFlux`.  
+
+![Figure 39](https://i.imgur.com/bojkHCb.png)  
+_Figure 39_  
+
+Now, an even easier way once you get the hang of it (although not as easy as the first method) is using the **LiveLevelEditor (LLE)** tool. I won't go into much detail since this is not a guide about it, but the following should get you to what you need:  
+
+![Figure 40](https://i.imgur.com/gjWDg8d.png)  
+_Figure 40_  
+
+1. Open the **LLE** before starting the game. You may be asked to install extra files if it's the first time you use it.
+2. Open the game and load the conversation.
+3. Go back to the **LLE** and click on "Initialize Editor". It will take a couple of seconds for any change to happen, but if it doesn't work repeat steps 1 to 3.
+4. Click on "Regenerate Actors List", this will make the tool display the list of loaded files. This may take a couple of seconds to work, but if it doesn't work click "Cancel" and repeat this step.
+5. Click on a file on the left, then on the right, a list of actors contained in that file and active in-game will be displayed on the right.
+6. Look through the files for any `CameraActor_n`.
+7. Right-click on a camera actor, and then click on "Open in Package Editor".
+8. Now you just need to write down the name tag! Remember to check the index value too.  
+
+And there you have it, now you know how to figure out which camera actors are available to use as a _matinee camera_, all you have left is to test it in-game.  
+Remember that if you load into a different level while the **LLE** is open, you'll need to repeat steps 3 through 8.
 
 ## Adding a New Matinee Camera
 ## Adding the InterpGroupDirector
