@@ -20,13 +20,12 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
     - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
-    - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
+    - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
-    - [Identifying the Camera to Edit](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-the-camera-to-edit)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
@@ -382,15 +381,8 @@ The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the ha
 Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
 # Advanced Topics
-## Dialogue Wheel Cameras
 ## Adding a New Matinee Camera
-Technically we're not really "adding" a new camera, but rather setting an InterpGroup to control a specific camera actor.  
-## Adding the InterpGroupDirector
-## Adding a BioStage
-## Creating Linear Camera Motion Across Multiple InterpDatas
-
-# Miscellaneous
-## Identifying the Camera to Edit
+### Identifying Available Cameras
 Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the _InterpGroupDirector_.
 2. Click on the _InterpTrackDirector_ track.
@@ -407,7 +399,12 @@ Each item in the _CutTrack_ array maps to a key in the timeline, where the first
 ![Figure 5](https://i.imgur.com/g4n2k71.png)  
 _Figure 5_  
 Here I'll cover some extra information that is very handy when working with cameras.
+## Adding the InterpGroupDirector
+## Dialogue Wheel Cameras
+## Adding a BioStage
+## Creating Linear Camera Motion Across Multiple InterpDatas
 
+# Miscellaneous
 ## Setting up the Coalesced for Camera Editing
 Before going in-game, we need to add a couple of keybindings to the _BioInput_ in the game's _Coalesced_.  
 To do so:
