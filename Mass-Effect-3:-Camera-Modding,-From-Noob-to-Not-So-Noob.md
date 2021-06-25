@@ -322,8 +322,7 @@ If you want to have your camera move or rotate from one point to another, simply
 **A small caveat about rotation:** If you're trying to set a small rotation from something like 355° to 5°, which should be a 10° turn, tweak it to be from -5° to 5°. A turn from 355° to 5° will actually translate to a 350° turn, which is probably not what you want.
 
 ## Getting Precise Camera Position and Rotation
-After reading how to change the position and rotation of a camera you may be wondering if there is a way to get the exact data without having to go through pure trial and error, and there is indeed.  
-With the following steps, you're gonna be able to get the position and rotation coordinates in-game, allowing you to see how it'll look.
+You could try moving your camera by trial and error, but there's a better way to get the position and rotation coordinates of the camera in-game, and allowing you to see how your changes will look.
 
 First of all, make sure you have tweaked your _Coalesced_ file to allow for mouse control during _conversation mode_, as explained in the [Setting Up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing) section.  
 
@@ -394,13 +393,13 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
 # Advanced Topics
-Here are some topics that are not necessarily complicated, but just beyond the basics that were covered before.  
+Here are some topics that are not necessarily complicated, but definitely beyond the basics that were covered before.  
 
 ## Controlling Interpolation
-The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
+When you have multiple keys in the _InterpTrackDirector_ or _BioEvtSysTrackDOF_ the game changes to them automatically, without transition, unless you manually set a transition time. However, for the _FOVAngle_ and _InterpTrackMove_ tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled, for each item in them, via the `InterpMode` property (items in the _InterpTrackMove_ also have the `ArriveTangent` and `LeaveTangent` properties).
 
-![Figure 23](https://i.imgur.com/8ljNvda.png)  
-_Figure 23_  
+![Figure 33](https://i.imgur.com/eYIDP1g.png)  
+_Figure 33_  
 
 The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
 The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
