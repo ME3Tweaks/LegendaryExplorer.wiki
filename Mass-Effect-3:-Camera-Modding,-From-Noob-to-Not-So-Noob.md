@@ -6,7 +6,7 @@ The goal of this guide is to help you understand the basics and not so basics of
 ### Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
-    - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
+    - [Opening the InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-interpdata)
     - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
     - [Changing Values](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#changing-values)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
@@ -30,7 +30,6 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
-    - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
 # The Basic Concepts
@@ -552,21 +551,5 @@ To do so:
 
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
-
-## Finding the Right InterpData
-To find which _InterpData_ contains the camera _InterpGroup_ you want to edit, if there's any dialogue in the file, open the file containing the _StarConversation_ object with the **Sequence Editor** tool from ME3Explorer, then right-click it and select "Open in Dialogue Editor".  
-
-![Figure 32](https://i.imgur.com/sa4s1eU.png)  
-_Figure 32_  
-
-In the **Dialogue Editor**, search for the conversation node containing the piece of dialogue that triggers around your camera.  
-Click said node, go into the Matinee tab in the right, and click the icon displayed in _Figure 33_, which will open the _InterpData_ in the **Interp Viewer**.  
-_If the Dialogue Editor does not display the dialogue texts above/beside the nodes, you need to load the TLK for the game into it. How to do so is not covered by this guide._  
-
-![Figure 33](https://i.imgur.com/XVMNU0d.png)  
-_Figure 33_  
-
-Then, it's a matter of checking if the _InterpData_ has a camera _InterpGroup_. If it doesn't, check other InterpDatas/Dialogue Nodes around it, sometimes the camera _InterpGroup_ may happen in a previous _InterpData_.  
-If the Matinee camera happens in a moment that contains no dialogue, you'll need to open the file in the **Interp Viewer*, and manually check by trial and error the _InterpDatas_ in the file, until you find the camera you need to edit.
 
 # Final Words
