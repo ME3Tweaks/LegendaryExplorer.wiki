@@ -357,9 +357,7 @@ This will open the **Sequence Editor** and display the appropriate _Interp_. (Yo
 ![Figure 30](https://i.imgur.com/QZBsDsn.jpg)  
 _Figure 30_
 
-From here you just have to follow the line coming into the **Anchor** link to its source object, which in this case is the `ST_End001_Shuttle_Down_M` _BioStage_.  
-
-From here all that remains is search for the stage, get its position, and add/subtract it to the values displayed by the profiler.  
+Now follow the line coming into the **Anchor** link to its source object, which in this case is the `ST_End001_Shuttle_Down_M` _BioStage_, then search for the object, get its position, and add/subtract it to the values displayed by the profiler.  
 
 ## Field of View
 The Field of View controls how much area the camera is able to capture.  
