@@ -8,6 +8,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
     - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
+    - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
@@ -17,12 +18,12 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
-- [Operating on Existing Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#operating-on-existing-cameras)
-    - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
+    - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-matinee-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
     - [Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-cameras)
+    - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
@@ -84,6 +85,40 @@ To reorder the array elements you can click on the element, and then on the bar 
 _Figure 21_  
 
 Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+
+## Controlling Interpolation
+The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
+
+![Figure 23](https://i.imgur.com/8ljNvda.png)  
+_Figure 23_  
+
+The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
+The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
+To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
+
+![Figure 23](https://i.imgur.com/HDex0rU.png)  
+_Figure 23_  
+
+1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
+2. **The EulterTrack's values.** Similar to the PosTrack's.
+3. **The Interpolation modes.** From here you can change between interpolation modes.
+4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
+
+The available interpolation modes are as follow:  
+
+![Figure 24](https://i.imgur.com/JKwyTEB.png)
+_Figure 24_  
+
+- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
+- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
+- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
+- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
+- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
+- **Break:** Its effects are unknown to me at the moment of writing this guide.  
+
+The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
+
+Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
 
 # The InterpGroupDirector
 Here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
@@ -343,46 +378,8 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
-# Operating on Existing Cameras
-With your camera chosen, we can finally get to the fun part!
-
-## Controlling Interpolation
-The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
-
-![Figure 23](https://i.imgur.com/8ljNvda.png)  
-_Figure 23_  
-
-The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
-The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
-To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
-
-![Figure 23](https://i.imgur.com/HDex0rU.png)  
-_Figure 23_  
-
-1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
-2. **The EulterTrack's values.** Similar to the PosTrack's.
-3. **The Interpolation modes.** From here you can change between interpolation modes.
-4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
-
-The available interpolation modes are as follow:  
-
-![Figure 24](https://i.imgur.com/JKwyTEB.png)
-_Figure 24_  
-
-- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
-- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
-- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
-- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
-- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
-- **Break:** Its effects are unknown to me at the moment of writing this guide.  
-
-The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
-
-Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
-
 # Advanced Topics
-## Adding a New Matinee Camera
-### Identifying Available Cameras
+## Identifying Available Matinee Cameras
 Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the _InterpGroupDirector_.
 2. Click on the _InterpTrackDirector_ track.
@@ -399,8 +396,11 @@ Each item in the _CutTrack_ array maps to a key in the timeline, where the first
 ![Figure 5](https://i.imgur.com/g4n2k71.png)  
 _Figure 5_  
 Here I'll cover some extra information that is very handy when working with cameras.
+
+## Adding a New Matinee Camera
 ## Adding the InterpGroupDirector
 ## Dialogue Wheel Cameras
+## Dealing with Camera Clipping
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
