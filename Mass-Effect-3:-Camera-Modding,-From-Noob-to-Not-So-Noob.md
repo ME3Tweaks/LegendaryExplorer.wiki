@@ -343,7 +343,7 @@ To reset the FOV to be controlled by the game normally, type `fov 0`.
 
 It may be the case that you'll get positional values from the flycam that are much higher than what's displayed by the _InterpTrackMove_, like in this case:  
 
-![Figure 28](https://i.imgur.com/QZBsDsn.jpg)  
+![Figure 28](https://i.imgur.com/n8fYrK2.jpg)  
 _Figure 28_
 
 This happens because the _Interp_ (a sequence object to which the _InterpData_ is connected) has something as its **anchor**. So, the camera profiler displays the absolute values, that is, the anchor's position plus the local value set in the _InterpTrackMove_, while the _Interpreter_ only displays the local values.  
