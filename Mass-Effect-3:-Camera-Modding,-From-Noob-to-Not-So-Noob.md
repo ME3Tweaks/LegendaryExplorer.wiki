@@ -31,6 +31,7 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Finding the Right InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#finding-the-right-interpdata)
+- [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
 # The Basic Concepts
 Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
@@ -517,6 +518,8 @@ And that's it! If you've done everything correctly the result will look like thi
 ![Figure 49](https://i.imgur.com/BODMMg4.png)  
 _Figure 49_  
 
+The _InterpTrackFloatProp_ track will change its name to "FOVAngle" after you save the file.
+
 ## Adding the InterpGroupDirector
 ## Controlling Dialogue Wheel Cameras
 ## Dealing with Camera Clipping
@@ -550,49 +553,6 @@ To do so:
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
 
- 
-
-## Is This a Suitable Camera?
-As mentioned at the beginning, this guide does not cover all the types of cameras in the game, nor cameras that arent's in a _BioStage_ and don't have _InterpGroup_ controls. So, how can you know if this is applicable to your camera?
-
-### Is it in Bio Cinematic Mode?
-If you type `profile conversation` into the console, and all you get in the profiler is _Bio Cinematic Mode ON_, then this guide is not applicable.  (Type `profile none` to disable the conversation profiler)  
-
-![Figure 27](https://i.imgur.com/Tb1Ylcj.png)  
-_Figure 27_  
-
-### Does the conversation have a BioStage?
-To know if it has a _BioStage_, go into the game and type `profile conversation` into the console. This will display new information in the HUD. There take a look at the _Kismet Action_ part, which will give you a path to the conversation's starting object.  
-
-![Figure 28](https://i.imgur.com/CJqzSQh.png)  
-_Figure 28_  
-
-Launch the **Sequence Editor** tool from ME3Explorer, and open the PCC mentioned at the beginning of the _Kismet Action_. Select the described sequence and find the _SFXSeqAct_StartConversation_ object.  
-
-![Figure 29](https://i.imgur.com/duJWjQa.png)  
-_Figure 29_  
-
-If the sequence object has _BioStage_ node attached to it, then it does have a _BioStage_, otherwise... well... it doesn't.  
-If it does not have it then this guide is not suitable for the camera you want to edit.  
-
-### Is the camera a Matinee camera?
-Only _Matinee cameras_ can be controlled manually via _InterpGroups_ in the way described in this guide. To know if it's one, go into `player conversation` mode and check if it says _Matinee Camera_.  
-
-_Figure 30_ IS a _Matinee camera_:  
-
-![Figure 30](https://i.imgur.com/eLKTWxk.png)
-_Figure 30_  
-
-While _Figure 31_ is not a _Matinee Camera_:  
-
-![Figure 31](https://i.imgur.com/ZWpvuLd.png)  
-
-_Figure 31_  
-
-### Does it have an InterpGroup to control it?
-Lastly, if all of the above checks pass but when you check into the corresponding _InterpDatas_ for the conversation there is no _InterpGroup_, this guide does not apply. It is possible to add new _InterpGroups_ to control the _Matinee cameras_, but it's outside the current scope of the guide.  
-Also, check the following part since the camera _InterpGroup_ may or may not be in a different _InterpData_.  
-
 ## Finding the Right InterpData
 To find which _InterpData_ contains the camera _InterpGroup_ you want to edit, if there's any dialogue in the file, open the file containing the _StarConversation_ object with the **Sequence Editor** tool from ME3Explorer, then right-click it and select "Open in Dialogue Editor".  
 
@@ -608,3 +568,5 @@ _Figure 33_
 
 Then, it's a matter of checking if the _InterpData_ has a camera _InterpGroup_. If it doesn't, check other InterpDatas/Dialogue Nodes around it, sometimes the camera _InterpGroup_ may happen in a previous _InterpData_.  
 If the Matinee camera happens in a moment that contains no dialogue, you'll need to open the file in the **Interp Viewer*, and manually check by trial and error the _InterpDatas_ in the file, until you find the camera you need to edit.
+
+# Final Words
