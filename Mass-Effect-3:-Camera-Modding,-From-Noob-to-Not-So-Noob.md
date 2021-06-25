@@ -17,7 +17,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera)
 - [Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#matinee-cameras)
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
-        - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
+    - [Getting Precise Camera Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#getting-precise-camera-position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
     - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
@@ -343,7 +343,7 @@ To reset the FOV to be controlled by the game normally, type `fov 0`.
 
 It may be the case that you'll get positional values from the flycam that are much higher than what's displayed by the _InterpTrackMove_, like in this case:  
 
-![Figure 28](https://imgur.com/a/tl0RF3z)  
+![Figure 28](https://i.imgur.com/QZBsDsn.jpg)  
 _Figure 28_
 
 This happens because the _Interp_ (a sequence object to which the _InterpData_ is connected) has something as its **anchor**. So, the camera profiler displays the absolute values, that is, the anchor's position plus the local value set in the _InterpTrackMove_, while the _Interpreter_ only displays the local values.  
