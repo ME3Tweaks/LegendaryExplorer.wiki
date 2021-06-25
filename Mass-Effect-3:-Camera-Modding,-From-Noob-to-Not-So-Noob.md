@@ -472,32 +472,50 @@ Remember that if you load into a different level while the **LLE** is open, you'
 Technically, "adding" is the wrong word to use here, since what we'll do is just add the _InterpGroup_ and _InterpTrack_ to control a camera actor, but let's roll with "adding".  
 So, to add the controls for a matinee camera, follow these steps:
 
-1. Open the _InterpData_ you want to add the controls to in the **InterpViewer**.  
+1. Open the _InterpData_ you want to add the controls to in the **InterpViewer**.
+2. On the top left click on "Add InterpGroup".
+3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name of the camera actor and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.  
 
 ![Figure 42](https://i.imgur.com/6yIWIWT.jpg)  
 _Figure 42_  
 
-2. On the top left click on "Add InterpGroup".
-3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name of the camera actor and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.
+4. With the new _InterpGroup_ selected, click on "Add Property" from the _Interpreter_ toolbar.
+5. In the new window select the `m_nmSFXFindActor` property and then click "Add Property".  
 
 ![Figure 43](https://i.imgur.com/4OIVT2Q.jpg)  
 _Figure 43_  
 
-4. With the new _InterpGroup_ selected, click on "Add Property" from the _Interpreter_ toolbar.
-5. In the new window select the `m_nmSFXFindActor` property and then click "Add Property".  
+6. Change the added property to be the camera actor you want to target.  
 
 ![Figure 44](https://i.imgur.com/tJ5foha.jpg)  
 _Figure 44_  
 
-6. Change the added property to be the camera actor you want to target.
+7. Right-click on the _InterpGroup_, select "Add New InterpTrack".
+8. Search for "InterpTrackMove" in the window that will pop up, and then click "Add". Don't confuse it with "BioInterpTrackMove".  
 
 ![Figure 45](https://i.imgur.com/kdFC9GZ.png)  
 _Figure 45_  
 
-7. Right click on the _InterpGroup_, select "Add New InterpTrack".
-8. Search for "InterpTrackMove" in the window what will pop up, and then click "Add".
+9. Repeat steps 7 through 8, but this time select "InterpTrackFloatProp".  
 
-9. Repeat steps 7 through 8, but this time select "
+![Figure 46](https://i.imgur.com/sbASs8D.jpg)  
+_Figure 46_  
+
+10. Select the newly added _InterpTrackFloatProp_ track, and add the "PropertyName" property from the "InterpTrackFloatProp" class.
+
+![Figure 47](https://i.imgur.com/LXSxsCt.jpg)  
+_Figure 47_  
+
+11. Set that property to "FOVAngle". Make sure it is exactly that or else the game won't recognize it.  
+12. Now add the "TrackTitle" property from the "InterpTrack" class and set it to "FOVAngle".  
+
+![Figure 48](https://i.imgur.com/WSu7W9r.jpg)  
+_Figure 48_  
+
+And that's it! If you've done everything correctly the result will look like this:
+
+![Figure 49](https://i.imgur.com/BODMMg4.png)  
+_Figure 49_  
 
 ## Adding the InterpGroupDirector
 ## Controlling Dialogue Wheel Cameras
