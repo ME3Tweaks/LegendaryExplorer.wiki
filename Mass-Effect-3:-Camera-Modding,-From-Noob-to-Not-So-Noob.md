@@ -413,7 +413,7 @@ The **x-axis** of this graph corresponds to the time, while the **y-axis** corre
 
 1. **The Tracks' arrays:** Clicking on any of them will display in the graph the keys contained in that array.
 2. **The Interpolation modes:** From here you can change between interpolation modes.
-3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles to control the curve (if any) manually. Moving this element up/down in the viewer will increase/decrease its value while moving it right/left will place it earlier/later in the timeline.  
+3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles that control the arrive and leave tangents of the key. Moving a key up/down in the viewer will increase/decrease its value while moving it right/left will change its placement on the timeline.  
 4. **The Key's Value:** Here you can see and edit the actual value of the key.
 
 The available interpolation modes are:  
@@ -423,12 +423,12 @@ _Figure 37_
 
 - **Constant:** Keep the value constant until it reaches the next key, when it instantly changes the value to the next one.
 - **Linear:** Makes the change between values be linear without any ease-in or ease-out.
-- **Auto:** Makes the key's start and end smoother. Usually, `Auto/Clamped` works better.
-- **Auto/Clamped:** Makes the key smooth by adding ease-in and ease-out.
+- **Auto:** Makes the key's arrive and leave tangents smoother. Usually, `Auto/Clamped` works better.
+- **Auto/Clamped:** Makes the key's arrive and leave tangents smoother.
 - **User:** Allows for a custom-made curve. The mode will automatically switch to this whenever you manually tweak the handles of the key.
-- **Break:** Its effects are unknown to me at the moment of writing this guide.  
+- **Break:** Allows you to control the arrive and leave tangents independently with the handles. Other modes have them linked.
 
-Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangent_ of the Item (for _PosTrack_ and _EulerTracK_ ones) in the **Interpreter**, which gives you finer control over them. However, it's usually easier to modify them from the **Curve Editor**.
+Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangent_ properties of the Item (for _PosTrack_ and _EulerTracK_ ones) in the **Interpreter**, which gives you finer control over them. However, it's usually easier to modify them from the **Curve Editor**.
 
 So, to change the interpolation mode of an item just select the appropriate one from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect the part of the curve after the key.
 
