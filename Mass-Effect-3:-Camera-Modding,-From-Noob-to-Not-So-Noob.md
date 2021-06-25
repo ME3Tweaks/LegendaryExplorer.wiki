@@ -8,7 +8,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the Dialogue Bits](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-dialogue-bits)
     - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
-    - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
+    - [Changing Value](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#changing-values)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
     - [Depth of Field](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#depth-of-field)
@@ -19,6 +19,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Position and Rotation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#position-and-rotation)
     - [Field of View](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#field-of-view)
 - [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics)
+    - [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation)
     - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-matinee-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
@@ -45,8 +46,8 @@ Now, if in a conversation there is no _BioStage_ (more on them later), or no val
 
 Through this guide, we'll be working with _switch_ and _matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#advanced-topics) part at the end.  
 
-## Opening the Dialogue Bits
-To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the specific dialogue segment. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
+## Opening the _InterpData_.
+To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the piece of dialogue. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
 You can learn how to find the appropriate file that has the dialogue and open it in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section, and get a more in-depth explanation of the Dialogue Editor in the [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor) guide, by beccatoria.  
 
 Suffice it to say, after you open your dialogue file in the **Dialogue Editor**, you'll find a screen like the following:  
@@ -54,7 +55,7 @@ Suffice it to say, after you open your dialogue file in the **Dialogue Editor**,
 ![Figure 1](https://i.imgur.com/AD8L6Ln.jpg)
 _Figure 1_
 
-In there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open the _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
+In there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open its associated _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
 
 ![Figure 2](https://i.imgur.com/eGIiNPR.jpg)
 _Figure 2_
@@ -69,64 +70,45 @@ _Figure 2_
 A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#advanced-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
 ## Add/Remove/Reorder Key/Items in a Track
-Through this guide, we'll find multiple times arrays that hold the _Items_ that control different stuff. So, in order to not repeat the same thing multiple times, let's learn how to add, remove, and reorder array items. 
+Through this guide, we'll find multiple times arrays that hold the _Items_ that control things like which camera is active, their position, rotation, and other similar things, like the following:  
 
-![Figure 19](https://i.imgur.com/PtSkgzJ.png)  
-_Figure 19_  
+![Figure 3](https://i.imgur.com/PtSkgzJ.png)  
+_Figure 3_
 
-Then click on _Add Array Element_.  
+In order to not repeat the same concept multiple times, let's learn how to add, remove, and reorder array items. If you don't completely understand this right now don't worry, you can always come back to take another look later.  
 
-![Figure 20](https://i.imgur.com/K9BiuCf.png)  
+To add a key, click on your desired array, and then in the Interpreter's toolbar, you should see an option that says "Add Array Element", click on it.
+
+![Figure 4](https://i.imgur.com/K9BiuCf.png)  
+_Figure 4_
  
 This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.  
-To reorder the array elements you can click on the element, and then on the bar above them click on the arrows. You can also remove an element from the same bar.  
 
-![Figure 21](https://i.imgur.com/YnbJdlX.png)  
-_Figure 21_  
+To reorder the array items you can click on the element, and then on the toolbar click on the arrows.  
+To remove an item just click on the item, and from the toolbar click on "Remove Array Element".  
 
-Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+![Figure 5](https://i.imgur.com/YnbJdlX.png)  
+_Figure 5_  
 
-## Controlling Interpolation
-The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
+## Changing Values
+If you find a value that you want to change, changing it is pretty simple.  
 
-![Figure 23](https://i.imgur.com/8ljNvda.png)  
-_Figure 23_  
+![Figure 6](https://i.imgur.com/VsDBosT.jpg)  
+_Figure 6_
 
-The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
-The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
-To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
+1. Click on the property you want to change.
+2. Input the new value in the toolbar, or select it from the dropdown.
+3. Click on set. (You'll need to save the file for the changes to be final)
 
-![Figure 23](https://i.imgur.com/HDex0rU.png)  
-_Figure 23_  
-
-1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
-2. **The EulterTrack's values.** Similar to the PosTrack's.
-3. **The Interpolation modes.** From here you can change between interpolation modes.
-4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
-
-The available interpolation modes are as follow:  
-
-![Figure 24](https://i.imgur.com/JKwyTEB.png)
-_Figure 24_  
-
-- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
-- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
-- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
-- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
-- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
-- **Break:** Its effects are unknown to me at the moment of writing this guide.  
-
-The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
-
-Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.
+Pay special attention to the Index. In this example, a camera group named `Cam1` is not the same as `Cam`, with index 2, which is displayed as `Cam_1` (the index is 0-based).
 
 # The InterpGroupDirector
 Here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
 
 If you expand this group, the following _Tracks_ will be displayed:
 
-![Figure 3](https://i.imgur.com/ecJY2IR.png)  
-_Figure 3_
+![Figure 7](https://i.imgur.com/ecJY2IR.png)  
+_Figure 7_
 
 1. **The InterpTrackDirector track.** This is where you control which camera is active and when.
 2. **The BioEvtSysTrackDOF track.** Here is where the Depth of Field (DOF) is controlled.
@@ -136,115 +118,102 @@ _Figure 3_
 ## Camera Switching
 Clicking on the _InterpTrackDirector_ track will reveal the following properties in the interpreter area:  
 
-![Figure 4](https://i.imgur.com/49ggVWo.png)  
-_Figure 4_  
+![Figure 8](https://i.imgur.com/49ggVWo.png)  
+_Figure 8_  
 
 The important part here the `CutTrack` array, which is where you can set the keys to control the camera switching. Inside an `Item` of the `CutTrack` you'll find:
-1. **TargetCamGroup.** Here you can input the exact name of the _matinee camera_ group that you want the key to change to. Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
-what camera the game will switch to at the given time. Make sure to select the exact camera InterpGroup name.
-2. **Time.** Controls when the game is gonna switch to the given camera.
-3. **TransitionTime.** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
-4. **bSkipcameraReset.** Setting this property to true makes it so that the camera actor won't return to its default position once the _InterpData_ is over. Most of the time it's better to leave this as false to avoid weird bugs or not knowing why the camera is in X or Y position.  
+1. **TargetCamGroup:** Here you can input the exact name of the _matinee camera_ group (from the current _InterpData_)that you want to be active at that key in time. Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
+2. **Time:** Controls when the game is gonna switch to the given camera.
+3. **TransitionTime:** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
+4. **bSkipcameraReset:** Setting this property to true makes it so that the camera actor won't return to its default position once the _InterpData_ is over. Most of the time it's better to leave this as false to avoid weird bugs or not knowing why the camera is in X or Y position.  
 
-If you want to change any of these properties, follow the following steps:
-
-![Figure 5](https://i.imgur.com/VsDBosT.jpg)  
-_Figure 5_
-
-1. Click on the property you want to change.
-2. Input the new value, or select it from the dropdown.
-3. Click on set. (You'll need to save the file for the changes to be final)  
-
-Pay special attention to the `Index` for camera groups. A camera group named **Cam1** is not the same as **Cam**, with index 2, which is displayed as **Cam_1** (the index is 0-based).  
-
-Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
+So, you can change or add new items and the game will activate those cameras at the appropriate times.
 
 ## Depth of Field
 The Depth of Field controls the area in focus and the area out of focus.  
 This can be edited from the _BioEvtSysTrackDOF_ track.  
 
-![Figure 6](https://i.imgur.com/W0XwaR4.png)  
-_Figure 6_
+![Figure 9](https://i.imgur.com/W0XwaR4.png)  
+_Figure 9_
 
-From here you can edit any of the DOF items inside the `m_aDOFData` array.  
-The properties you can edit are the following:  
+From here you can add and edit any of the DOF items inside the `m_aDOFData` array.  
+The properties you can control are the following:  
 
-![Figure 7](https://i.imgur.com/4qAojBQ.png)  
-_Figure 7_  
+![Figure 10](https://i.imgur.com/4qAojBQ.png)  
+_Figure 10_  
 
-1. **fFocusDistance.** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
-2. **fFocusInnerRadius.** The radius of the area in focus. A higher value makes the area bigger.
-3. **fFallofExponent.** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are either not entirely clear or a bit too subtle, but lower values seem to reduce the focused area.
-4. **fMaxNearBlurAmount.** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
-5. **fMaxFarBlurAmount.** Similar to `fMaxNearBlurAmount`, but it affects the area from the center of the focused area and away from the camera.
-6. **fBlurKernelSize.** Controls how strong the blur is in the affected areas.
-7. **fInterpolateSeconds.** Controls how long it takes for the values to be at full effect. It serves as a transition from the previous DOF values to the current ones. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for having a smoother transition.
-8. **bEnableDOF.** Enables/disables the DOF for that key.
-9. **vFocusPosition.** In theory it should control the position, in the X, Y, and Z-axis, of the focused area from the center of it. However, changes to these don't seem to show any noticeable change.
-10. **cModulateBlurColor.** Its effects are unknown.  
+1. **fFocusDistance:** The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.
+2. **fFocusInnerRadius:** The radius of the area in focus. A higher value makes the area bigger.
+3. **fFallofExponent:** In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are either not entirely clear or a bit too subtle, but lower values seem to reduce the focused area.
+4. **fMaxNearBlurAmount:** The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.
+5. **fMaxFarBlurAmount:** Similar to `fMaxNearBlurAmount`, but it affects the area from the center of the focused area and away from the camera.
+6. **fBlurKernelSize:** Controls how strong the blur is in the affected areas.
+7. **fInterpolateSeconds:** Controls how long it takes for the item's values to be at full effect. It serves as a transition from the previous DOF item to the current one. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for a transition. Keep in mind that the transition will begin before the item, and end at the item's time. So a value of 2 seconds will start transitioning 2 seconds before the item.
+8. **bEnableDOF:** Enables/disables the DOF for that key.
+9. **vFocusPosition:** In theory it should control the position, in the `X`, `Y`, and `Z-axis`, of the focused area from the center of it. However, changes to these don't seem to show any change.
+10. **cModulateBlurColor:** Its effects are unknown.  
 
 Here's a visual help for the effects of these values:  
 
-![Figure 8](https://i.imgur.com/ATVkrqF.png)  
-_Figure 8_  
+![Figure 11](https://i.imgur.com/ATVkrqF.png)  
+_Figure 11_  
 
-![Figure 9](https://i.imgur.com/YaG1Htm.jpg)  
-_Figure 9_  
-
-Adding, removing, and reordering key/items is discussed in [this section](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-the-tracks).  
+![Figure 12](https://i.imgur.com/YaG1Htm.jpg)  
+_Figure 12_  
 
 # Switch Cameras
-These are the easiest cameras to use because their information is already set and all you need to choose is to select the proper one. However, their limitation is the same: they are already prebuilt in the _BioStage_ and you can't change their values. But, in order to truly get all of this, let's first understand what a _BioStage_ is.  
+These are the easiest cameras to use because their information is already set and all you need to do is select the proper one. However, their limitation is the same: they are already prebuilt in the _BioStage_ and you can't change their values. But, in order to truly get all of this, let's first understand what a _BioStage_ is.  
 
 ## What is a BioStage?  
-When dialogue occurs between characters, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand, and create automatic _behavior cameras_ (in _conversation mode_), or it can have a _BioStage_.  
-This, like the name suggests, is sort of a stage that contains _Nodes_ and _switch cameras_. These nodes are predetermined locations where characters can stand and be set at. The _switch cameras_ are cameras set at specific angles to focus on the nodes.  
+When dialogue occurs between actors, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand, and create automatic _behavior cameras_ (in _conversation mode_), or it can have a _BioStage_.  
+This, like the name suggests, is a sort of stage that contains _Nodes_ and _switch cameras_. These nodes are predetermined locations where actors can stand and be set at. The _switch cameras_ are cameras set at specific angles to focus on the nodes.  
 In-game we do not have a way of visualizing where the nodes or _switch cameras_ are, aside from trial and error, but here is how a _BioStage_ looks like when exported and viewed in a 3D modeling program like Blender:  
 
-![Figure 10](https://i.imgur.com/c1hmuKM.jpg)  
-_Figure 10_
+![Figure 13](https://i.imgur.com/c1hmuKM.jpg)  
+_Figure 13_
 
-The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more characters set at specific places or because through an animation you want the characters to reach those nodes and be set in them with _switch cameras_ ready to focus on them. The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
+The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with _switch cameras_ ready to focus on them.  
+The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
-To figure out what _BioStage_ your dialogue is using and what nodes your characters are into, in-game start the conversation you want to edit, open the console and enter the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and enter `profile conversation`. This will display on-screen information related to the conversation like the following:  
+To figure out what _BioStage_ your dialogue is using and what nodes your actors are into, in-game start the conversation you want to edit, open the console and input the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and input `profile conversation`. This will display on-screen information related to the conversation like the following:  
 
-![Figure 11](https://i.imgur.com/WAWY3nd.jpg)  
-_Figure 11_
+![Figure 14](https://i.imgur.com/WAWY3nd.jpg)  
+_Figure 14_
 
 The information we care about is the one surrounded in colored boxes:  
 1. **Light-blue box:** This is the name of the file that contains the _BioStage_. Most of the time it's the "base" file of the conversation, meaning that if the conversation is in the `BioD_Something_LOC_INT.pcc` file, then the _BioStage_ will be in `BioD_Something.pcc` one.  
 2. **Green box:** The location of the sequence in the file. If you open it with the **Package Editor** tool this is the exact package path, but if you open it via the **Sequence Editor** you can ignore the `TheWorld.PersistentLevel` part.  
 3. **Blue box:** The nested sequence has the relevant elements.
 4. **The purple box:** The name of the sequence object that starts the conversation.
-5. **The red box:** The nodes in which the pawns are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point. 
+5. **The red box:** The nodes in which the actors are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point. 
 
 Now that you know in what sequence your _BioStage_ is, search for it in the **Package Editor** and then open it in the **Sequence Editor**, or more easily, open the file with it directly and look for the _StartConversation_ object.  
 Once you find it you will have something like the following:  
 
-![Figure 12](https://i.imgur.com/HYUbL98.jpg)  
-_Figure 12_
+![Figure 15](https://i.imgur.com/HYUbL98.jpg)  
+_Figure 15_
 
-The colored boxes are referring to the same things as in _Figure 11_. And surrounded by black and numbered are:  
+The colored boxes are referring to the same things as in _Figure 14_. And surrounded by black and numbered are:  
 1. The _BioStage's_ tag name. `ST_citpres_tali_talk1_d` in this case.  
-2. The _BioStage's_ object name (click on the object from 1. to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
+2. The _BioStage's_ object name (click on the object from point 1 to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
 
 After getting the previous information, open the file in the **Package Editor** and go into the `Tree View` tab.  
-Let's first take a look at the _BioStage_ object, which usually is located inside `TheWorld.PeristentLevel`. After finding it click on it and you'll see something like this:  
+Let's first take a look at the _BioStage_ object, which is located inside `TheWorld.PeristentLevel`. After finding it click on it and you'll see something like this:  
 
-![Figure 13](https://i.imgur.com/4jPfGhF.jpg)  
-_Figure 13_
+![Figure 16](https://i.imgur.com/4jPfGhF.jpg)  
+_Figure 16_
 
 On the _Interpreter_, you can see the _BioStage's_ location and rotation. This dictates where it is located in the level. You can also see the tag, which is what was used in the **Sequence Editor**.  
 
-Now let's take a look at the _BioStage_ itself. The easiest way to find it is, from the Tree View, to type the tag's name into the search bar and click "Search". This should directly take you to the _BioStage_.  
+Now let's take a look at the _BioStage_ itself. The easiest way to find it is, from the Tree View, to type the tag's name into the search box and click "Search". This should directly take you to the _BioStage_.  
 
-![Figure 14](https://i.imgur.com/3oGMCAW.jpg)  
-_Figure 14_
+![Figure 17](https://i.imgur.com/3oGMCAW.jpg)  
+_Figure 17_
 
-On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _stage cameras_. You can safely ignore the other properties since we won't be messing with them.  
-Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 10_.
+On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _switch cameras_. You can safely ignore the other properties since we won't be messing with them.  
+Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 13_.
 
-Now that you know what the _BioStage_ elements look like, in the future, you could look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
+Now that you know what the _BioStage_ elements look like, in the future, you can look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
 
 ## Choosing a Switch Camera  
 Having learned what a _BioStage_ is, we can talk about how to choose the _switching cameras_ and switch between them.  
@@ -342,7 +311,9 @@ _Figure 23_
 - `Time` is where you set at what time to add the key.  
 Without the keys in this track, you won't see any key markers. For every key in the `PosTrack` or `EulerTrack` there must be a corresponding one here. Make sure the number of them and times match with each other.  
 
-**IMPORTANT NOTE:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...
+**IMPORTANT NOTE:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...  
+
+Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the _InVal_ (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
 
 ## Field of View
 The Field of View controls how much area the camera is able to capture.  
@@ -379,6 +350,42 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
 # Advanced Topics
+Here are some topics that are not necessarily complicated, but just beyond the basics that were covered before.  
+
+## Controlling Interpolation
+The way the game changes between the position/rotation of two elements is controlled with the _InterpMode, ArriveTangent,_ and _LeaveTangent_, inside any _Item_ of the _InterpTrackMove_ elements.  
+
+![Figure 23](https://i.imgur.com/8ljNvda.png)  
+_Figure 23_  
+
+The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
+The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
+To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
+
+![Figure 23](https://i.imgur.com/HDex0rU.png)  
+_Figure 23_  
+
+1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
+2. **The EulterTrack's values.** Similar to the PosTrack's.
+3. **The Interpolation modes.** From here you can change between interpolation modes.
+4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
+
+The available interpolation modes are as follow:  
+
+![Figure 24](https://i.imgur.com/JKwyTEB.png)
+_Figure 24_  
+
+- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
+- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
+- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
+- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
+- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
+- **Break:** Its effects are unknown to me at the moment of writing this guide.  
+
+The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
+
+Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.  
+
 ## Identifying Available Matinee Cameras
 Now that you know the main elements, you can identify which camera to edit with the following steps:
 1. Expand the _InterpGroupDirector_.
