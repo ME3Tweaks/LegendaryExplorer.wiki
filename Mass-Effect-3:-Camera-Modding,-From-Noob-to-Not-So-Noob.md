@@ -416,7 +416,7 @@ The **x-axis** of this graph corresponds to the time, while the **y-axis** corre
 3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles to control the curve (if any) manually. Moving this element up/down in the viewer will increase/decrease its value while moving it right/left will place it earlier/later in the timeline.  
 4. **The Key's Value:** Here you can see and edit the actual value of the key.
 
-The available interpolation modes behave as follow:  
+The available interpolation modes are:  
 
 ![Figure 37](https://i.imgur.com/JKwyTEB.png)
 _Figure 37_  
@@ -430,7 +430,7 @@ _Figure 37_
 
 Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangent_ of the Item (for _PosTrack_ and _EulerTracK_ ones) in the **Interpreter**, which gives you finer control over them. However, it's usually easier to modify them from the **Curve Editor**.
 
-So, to change the interpolation mode of an item just select the appropriate on from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect part of the curve after the key.
+So, to change the interpolation mode of an item just select the appropriate one from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect the part of the curve after the key.
 
 ## Identifying Available Matinee Cameras
 Now that you know the main elements, you can identify which camera to edit with the following steps:
