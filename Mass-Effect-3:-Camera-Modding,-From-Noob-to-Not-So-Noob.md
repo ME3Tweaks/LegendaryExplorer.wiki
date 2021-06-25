@@ -322,7 +322,7 @@ If you want to have your camera move or rotate from one point to another, simply
 **A small caveat about rotation:** If you're trying to set a small rotation from something like 355° to 5°, which should be a 10° turn, tweak it to be from -5° to 5°. A turn from 355° to 5° will actually translate to a 350° turn, which is probably not what you want.
 
 ## Getting Precise Camera Position and Rotation
-You could try moving your camera by trial and error, but there's a better way to get the position and rotation coordinates of the camera in-game, and allowing you to see how your changes will look.
+When editing the _matinee camera's_ position and rotation, you could try setting it by trial and error, but there's a better way to get the position and rotation coordinates in-game that also allows you to see how your changes will look.
 
 First of all, make sure you have tweaked your _Coalesced_ file to allow for mouse control during _conversation mode_, as explained in the [Setting Up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing) section.  
 
@@ -362,15 +362,15 @@ Now follow the line coming into the **Anchor** link to its source object, which 
 The Field of View controls how much area the camera is able to capture.  
 Clicking on the _FOVAngle_ track reveals the following:  
 
-![Figure 30](https://i.imgur.com/cidkcf2.jpg)  
-_Figure 30_
+![Figure 31](https://i.imgur.com/cidkcf2.jpg)  
+_Figure 31_
 
 1. **PropertyName:** This tells the game that this track controls the FOV. The name must be `FOVAngle` without typos, or it won't have any effect.
 2. **TrackTitle:** The name displayed for the track, keep it to `FOVAngle` to keep things consistent.
 3. **FloatTrack:** The property containing the array holding the items that control the FOV. Expanding this property you'll see the following:  
 
-![Figure 31](https://i.imgur.com/g2S17Xo.jpg)  
-_Figure 31_
+![Figure 32](https://i.imgur.com/g2S17Xo.jpg)  
+_Figure 32_
 
 1. **InVal:** The time at which the item takes place.
 2. **OutVal:** The FOV value.
@@ -380,13 +380,13 @@ Do note that the items in the _FOVAngle_ track don't necessarily need to be the 
 
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.  
 
-![Figure 32](https://i.imgur.com/IS9w5i0.png)  
-_Figure 32_  
+![Figure 33](https://i.imgur.com/IS9w5i0.png)  
+_Figure 33_  
 
 Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.  
 
-![Figure 33](https://i.imgur.com/kr8ZbIq.png)  
-_Figure 33_  
+![Figure 34](https://i.imgur.com/kr8ZbIq.png)  
+_Figure 34_  
 
 As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 23 to 33 FOV works the best.
 
@@ -396,38 +396,41 @@ To compare the FOV to real-life lenses, a high FOV value is similar to using a s
 Here are some topics that are not necessarily complicated, but definitely beyond the basics that were covered before.  
 
 ## Controlling Interpolation
-When you have multiple keys in the _InterpTrackDirector_ or _BioEvtSysTrackDOF_ the game changes to them automatically, without transition, unless you manually set a transition time. However, for the _FOVAngle_ and _InterpTrackMove_ tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled, for each item in them, via the `InterpMode` property (items in the _InterpTrackMove_ also have the `ArriveTangent` and `LeaveTangent` properties).
+When you have multiple keys in the _InterpTrackDirector_ or _BioEvtSysTrackDOF_ the game changes to them automatically, without transition, unless you manually set a transition time. However, for the _FOVAngle_ and _InterpTrackMove_ tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled, for each item in them, via the `InterpMode` property. Pay attention to the fact that items in the _InterpTrackMove_ also have the `ArriveTangent` and `LeaveTangent` properties.
 
-![Figure 33](https://i.imgur.com/eYIDP1g.png)  
-_Figure 33_  
+![Figure 35](https://i.imgur.com/eYIDP1g.png)  
+_Figure 35_  
 
-The _InterpMode_ is generally set to **CIM_CurveAutoClamped**, which is the interpolation mode that most of the time gives the best results since it sets a smooth transition between the two elements. We'll talk about the _Arrive_ and _Leave Tangents_ controls a bit later.    
-The real power of these elements lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
+Items of the _PosTrack_ and _EulerTrack_ of the _InterpTrackMove_ track by default have their `InterpMode` set to either `CIM_CurveAutoClamped` or `CIM_Linear`, meaning they'll progressively change from one item to another in a linear fashion, while items of the _FloatTrack_ of the _FOVAngle_ track are set to `CIM_Constant`, meaning changes will occur only once the key is reached, and then remain until the next one.
+ 
+The real power of these interpolation modes lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
 To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
 
-![Figure 23](https://i.imgur.com/HDex0rU.png)  
-_Figure 23_  
+![Figure 36](https://i.imgur.com/84xBs0b.jpg)  
+_Figure 36_  
 
-1. **The PosTrack's values.** Clicking on any of them will change the curve display to visualize the elements that are in there.
-2. **The EulterTrack's values.** Similar to the PosTrack's.
-3. **The Interpolation modes.** From here you can change between interpolation modes.
-4. **The track key.** These are the same ones as in the Interpreter tracks, with the added bonus of having handles to control the curve manually. Moving this element up/down in the viewer will increase/decrease its value, while moving it right/left will place it earlier/later in the timeline.  
+The **x-axis** of this graph corresponds to the time, while the **y-axis** corresponds to the value of the keys. Numbered in _Figure 36_ we have:
 
-The available interpolation modes are as follow:  
+1. **The Tracks' arrays:** Clicking on any of them will display in the graph the keys contained in that array.
+2. **The Interpolation modes:** From here you can change between interpolation modes.
+3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles to control the curve (if any) manually. Moving this element up/down in the viewer will increase/decrease its value while moving it right/left will place it earlier/later in the timeline.  
+4. **The Key's Value:** Here you can see and edit the actual value of the key.
 
-![Figure 24](https://i.imgur.com/JKwyTEB.png)
-_Figure 24_  
+The available interpolation modes behave as follow:  
 
-- **Constant:** Makes the current element's position/rotation not change, and then instantly switches values to the next element.
-- **Linear:** Makes the change between elements be linear without smoothening at the start or end.
-- **Auto:** Smooths the curve by making the start and end smoother. Usually, Auto/Clamped works better.
-- **Auto/Clamped:** Makes the curve smooth by tweaking the start and end of the elements.
-- **User:** Allows for a custom-made curve. It's switched to whenever you manually tweak the handles of the track element.
+![Figure 37](https://i.imgur.com/JKwyTEB.png)
+_Figure 37_  
+
+- **Constant:** Keep the value constant until it reaches the next key, when it instantly changes the value to the next one.
+- **Linear:** Makes the change between values be linear without any ease-in or ease-out.
+- **Auto:** Makes the key's start and end smoother. Usually, `Auto/Clamped` works better.
+- **Auto/Clamped:** Makes the key smooth by adding ease-in and ease-out.
+- **User:** Allows for a custom-made curve. The mode will automatically switch to this whenever you manually tweak the handles of the key.
 - **Break:** Its effects are unknown to me at the moment of writing this guide.  
 
-The _ArriveTangent_ and _LeaveTangent_ in the **Interpreter** tab control the handles of the points in the curve. It's usually easier to modify them from the **Curve Editor**, but precisely inputting values into them can give some extra finer control.
+Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangent_ of the Item (for _PosTrack_ and _EulerTracK_ ones) in the **Interpreter**, which gives you finer control over them. However, it's usually easier to modify them from the **Curve Editor**.
 
-Adding new camera _InterpGroups_ is something a bit more involved with its own twists and complications, and as such won't be covered by this guide, at least by the time being. However, the knowledge found in this guide should be more than enough to cover the basics so you can start editing existing cameras and creating good and interesting results.  
+So, to change the interpolation mode of an item just select the appropriate on from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect part of the curve after the key.
 
 ## Identifying Available Matinee Cameras
 Now that you know the main elements, you can identify which camera to edit with the following steps:
