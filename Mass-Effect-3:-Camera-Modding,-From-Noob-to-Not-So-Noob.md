@@ -469,6 +469,36 @@ And there you have it, now you know how to figure out which camera actors are av
 Remember that if you load into a different level while the **LLE** is open, you'll need to repeat steps 3 through 8.
 
 ## Adding a New Matinee Camera
+Technically, "adding" is the wrong word to use here, since what we'll do is just add the _InterpGroup_ and _InterpTrack_ to control a camera actor, but let's roll with "adding".  
+So, to add the controls for a matinee camera, follow these steps:
+
+1. Open the _InterpData_ you want to add the controls to in the **InterpViewer**.  
+
+![Figure 42](https://i.imgur.com/6yIWIWT.jpg)  
+_Figure 42_  
+
+2. On the top left click on "Add InterpGroup".
+3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name of the camera actor and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.
+
+![Figure 43](https://i.imgur.com/4OIVT2Q.jpg)  
+_Figure 43_  
+
+4. With the new _InterpGroup_ selected, click on "Add Property" from the _Interpreter_ toolbar.
+5. In the new window select the `m_nmSFXFindActor` property and then click "Add Property".  
+
+![Figure 44](https://i.imgur.com/tJ5foha.jpg)  
+_Figure 44_  
+
+6. Change the added property to be the camera actor you want to target.
+
+![Figure 45](https://i.imgur.com/kdFC9GZ.png)  
+_Figure 45_  
+
+7. Right click on the _InterpGroup_, select "Add New InterpTrack".
+8. Search for "InterpTrackMove" in the window what will pop up, and then click "Add".
+
+9. Repeat steps 7 through 8, but this time select "
+
 ## Adding the InterpGroupDirector
 ## Controlling Dialogue Wheel Cameras
 ## Dealing with Camera Clipping
