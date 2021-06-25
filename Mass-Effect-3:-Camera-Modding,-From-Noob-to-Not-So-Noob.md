@@ -317,42 +317,63 @@ Without the keys in this track, you won't see any keys. For every key in the `Po
 
 Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the `InVal` (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
 
-If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values.
+If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values.  
+
+**A small caveat about rotation:** If you're trying to set a small rotation from something like 355° to 5°, which should be a 10° turn, tweak it to be from -5° to 5°. A turn from 355° to 5° will actually translate to a 350° turn, which is probably not what you want.
 
 ## Getting Precise Camera Position and Rotation
-After reading how to change the position and rotation of a camera you may be wondering if there is a way to get the exact data without having to go through pure trial and error, and there is indeed. 
-With the following steps, you're gonna be able to get the position and rotation coordinates in-game, allowing you to see how it'll look and be framed.
+After reading how to change the position and rotation of a camera you may be wondering if there is a way to get the exact data without having to go through pure trial and error, and there is indeed.  
+With the following steps, you're gonna be able to get the position and rotation coordinates in-game, allowing you to see how it'll look.
 
-### Getting the coordinates
+First of all, make sure you have tweaked your _Coalesced_ file to allow for mouse control during _conversation mode_, as explained in the [Setting Up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing) section.  
+
 With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
-You'd probably want to slow the conversation with the `slomo [0-n]` console command and then pause it with `playersonly` when the camera you want to edit is active.  
-With the game paused, type `toggledebugcamera` into the console. Now the game is paused AND you have control of the debug camera, which allows you to move around and see the camera position and rotation in the HUD.  
+You'd probably want to pause the conversation with `playersonly` when the camera you want to edit is active.  
+With the game paused, type `toggleflycam` into the console, and then `profile camera`. Now the game is paused, you have control of the fly camera, and you are able to see the camera's position and rotation in the HUD:
 
-![Figure 26](https://i.imgur.com/NnCTAQw.png)  
-__Figure 26_  
+![Figure 27](https://i.imgur.com/qxV9XMq.jpg)  
+_Figure 27_  
 
-On the top left of your screen, you'll see **CamLoc** and **CamRot**, among other things.  
-- **CamLoc** is the location of the camera in **X, Y, Z** form.  
-- **CamRot** is the rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**.  
-These values are in unreal degrees. _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest ME3Explorer build, which has a built-in converter between degrees and unreal degrees.  
-If when trying to find the current rotation of a camera, you convert the unreal degrees to normal degrees and find that the values are higher than 360/-360, take that value, divide it by 360, and your value will be the remainder. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated more than once or things like that.
+Surrounded by colored boxes, you have the following information:  
+- **Rotation:** The rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**. These values are in unreal degrees, where _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest **ME3Explorer** build, which has a built-in converter between degrees and unreal degrees.  
+If when trying to find the rotation of a camera, you convert the unreal degrees to normal degrees and find that the values go outside the 360/-360 range, take that value, divide it by 360, and use the remainder as the value. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated the camera more than once and leads to crazy spinning, which in this case is not a good trick.  
+- **Position**: The position of the camera in **X, Y, Z** form.  
+- **FOV**: The current FOV. You can change the camera's FOV by typing `fov [0-n]` into the console. Sadly, this does not display the proper value when in flycam mode, so you need to write down which value you changed the FOV to.  
+To reset the FOV to be controlled by the game normally, type `fov 0`.  
 
-You can change the camera's FOV by typing `fov [0-n]` into the console. On the debug camera mode you can't see the effects of the DOF though.  
-Do keep in mind that if you use `toggledebugcamera`, you'll need to restart the game if you want to load a save because the game will crash otherwise.  
+It may be the case that you'll get positional values from the flycam that are much higher than what's displayed by the _InterpTrackMove_, like in this case:  
+
+![Figure 28](https://imgur.com/a/tl0RF3z)  
+_Figure 28_
+
+This happens because the _Interp_ (a sequence object to which the _InterpData_ is connected) has something as its **anchor**. So, the camera profiler displays the absolute values, that is, the anchor's position plus the local value set in the _InterpTrackMove_, while the _Interpreter_ only displays the local values.  
+To figure out what the anchor is, from the **Dialogue Editor** click on the dialogue node and then on the marked icon:  
+
+![Figure 29](https://i.imgur.com/O3lTK8K.jpg)  
+_Figure 29_
+
+This will open the **Sequence Editor** and display the appropriate _Interp_. (You could skip the previous step by opening the file in the **Sequence Editor**, but you then have to figure out which _Interp_ is the relevant one).  
+
+![Figure 30](https://i.imgur.com/QZBsDsn.jpg)  
+_Figure 30_
+
+From here you just have to follow the line coming into the **Anchor** link to its source object, which in this case is the `ST_End001_Shuttle_Down_M` _BioStage_.  
+
+From here all that remains is search for the stage, get its position, and add/subtract it to the values displayed by the profiler.  
 
 ## Field of View
 The Field of View controls how much area the camera is able to capture.  
 Clicking on the _FOVAngle_ track reveals the following:  
 
-![Figure 24](https://i.imgur.com/cidkcf2.jpg)  
-_Figure 24_
+![Figure 30](https://i.imgur.com/cidkcf2.jpg)  
+_Figure 30_
 
 1. **PropertyName:** This tells the game that this track controls the FOV. The name must be `FOVAngle` without typos, or it won't have any effect.
 2. **TrackTitle:** The name displayed for the track, keep it to `FOVAngle` to keep things consistent.
 3. **FloatTrack:** The property containing the array holding the items that control the FOV. Expanding this property you'll see the following:  
 
-![Figure 25](https://i.imgur.com/g2S17Xo.jpg)  
-_Figure 25_
+![Figure 31](https://i.imgur.com/g2S17Xo.jpg)  
+_Figure 31_
 
 1. **InVal:** The time at which the item takes place.
 2. **OutVal:** The FOV value.
@@ -362,13 +383,13 @@ Do note that the items in the _FOVAngle_ track don't necessarily need to be the 
 
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.  
 
-![Figure 26](https://i.imgur.com/IS9w5i0.png)  
-_Figure 26_  
+![Figure 32](https://i.imgur.com/IS9w5i0.png)  
+_Figure 32_  
 
 Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.  
 
-![Figure 27](https://i.imgur.com/kr8ZbIq.png)  
-_Figure 27_  
+![Figure 33](https://i.imgur.com/kr8ZbIq.png)  
+_Figure 33_  
 
 As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 23 to 33 FOV works the best.
 
