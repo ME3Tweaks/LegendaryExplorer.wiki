@@ -437,24 +437,24 @@ Before being able to add a new _matinee camera_ you need to know which camera ac
 
 The easiest way to know which cameras are available is to go check the _InterpDatas_ in the same dialogue and see if any uses a _matinee camera_, then write down the name of the camera actor. Take into account that the group name and the camera actor names may sometimes not be the same.  
 
-![Figure 38](https://imgur.com/a/tl0RF3z)  
+![Figure 38](https://i.imgur.com/NkaV4SV.jpg)  
 _Figure 38_  
 
 If there are no _matinee cameras_ in the conversation, or you need to use an extra one, to know which files are loaded you can use the **Streaming Levels HUD** ASI mod, which you can install via the **ASI Manager** tool.
 
-![Figure 38](https://i.imgur.com/MhU6Hf9.jpg)  
-_Figure 38_  
+![Figure 39](https://i.imgur.com/MhU6Hf9.jpg)  
+_Figure 39_  
 _You can toggle this HUD by pressing `Ctrl + T`._  
 
 Camera actors are usually located in the more general files. If your conversation is in `BioD_CitHub_WardsFluxP3_LOC_INT.pcc`, chances are that the cameras will be in either `BioD_CitHub.pcc` or `BioD_CitHubWardsFlux`.  
 
-![Figure 39](https://i.imgur.com/bojkHCb.png)  
-_Figure 39_  
+![Figure 40](https://i.imgur.com/bojkHCb.png)  
+_Figure 40_  
 
 Now, an even easier way once you get the hang of it (although not as easy as the first method) is using the **LiveLevelEditor (LLE)** tool. I won't go into much detail since this is not a guide about it, but the following should get you to what you need:  
 
-![Figure 40](https://i.imgur.com/gjWDg8d.png)  
-_Figure 40_  
+![Figure 41](https://i.imgur.com/gjWDg8d.png)  
+_Figure 41_  
 
 1. Open the **LLE** before starting the game. You may be asked to install extra files if it's the first time you use it.
 2. Open the game and load the conversation.
