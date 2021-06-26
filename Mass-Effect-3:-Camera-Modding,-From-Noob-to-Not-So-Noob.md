@@ -690,6 +690,34 @@ If the clipping happens during a normal _InterpData_ or the dialogue wheel, and 
 _Figure 70_  
 
 ## Adding a BioStage
+If you've found out that your conversation lacks a _BioStage_, follow these steps to add one:
+
+1. First you gotta figure out which stage to use, so open the **Asset Database**. You may need to generate the database if this is your first time using the tool.
+2. Go to the "Meshes" tab, and look into the meshes that begin with "ST_", these are the _BioStages_. Make sure to toggle on `Wireframe` and `Toggle Mesh Rendering`.
+3. Once you've found a _BioStage_ you think will work, right-click any of the files listed on the "Usages" column on the right, and select "Open Usage".  This will open a pcc file that contains the _BioStage_.  
+
+![Figure 71](https://i.imgur.com/stX3pj6.jpg)  
+_Figure 71_  
+
+4. In the opened filed, look for the _BioStage_ object inside `TheWorld.PersistentLevel`.
+5. Open the pcc file that contains the `StartConversation` object that triggers the dialogue, and expand its `PersistentLevel`.  
+
+![Figure 72](https://i.imgur.com/mwdASBq.png)  
+_Figure 72_  
+
+6. Drag and drop the _BioStage_ object from one file into the `PersistenLevel` of the file you want to add it to.
+7. In the "Package porting options" window that will pop up, click "Clone All References (Experimental)".  
+
+![Figure 73](https://i.imgur.com/CBY4hac.jpg)  
+_Figure 73_  
+
+If everything went well, your file should look something like this:  
+
+![Figure 74](https://i.imgur.com/tOteRxB.jpg)  
+_Figure 74_  
+
+
+
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
 # Miscellaneous
