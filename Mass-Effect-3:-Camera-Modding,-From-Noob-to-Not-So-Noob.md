@@ -24,6 +24,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Identifying Available Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#identifying-available-matinee-cameras)
     - [Adding a New Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera)
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
+    - [Adding the Conversation InterpGroup](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-conversation-interpgroup)
     - [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras)
     - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
@@ -473,7 +474,7 @@ Technically, "adding" is the wrong word to use here, since what we'll do is just
 So, to add the controls for a matinee camera, follow these steps:
 
 1. Open the _InterpData_ you want to add the controls to in the **InterpViewer**.
-2. On the top left click on "Add InterpGroup".
+2. On the top left, click on "Add InterpGroup".
 3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name of the camera actor and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.  
 
 ![Figure 42](https://i.imgur.com/6yIWIWT.jpg)  
@@ -490,7 +491,7 @@ _Figure 43_
 ![Figure 44](https://i.imgur.com/tJ5foha.jpg)  
 _Figure 44_  
 
-7. Right-click on the _InterpGroup_, select "Add New InterpTrack".
+7. Right-click on the newly created camera _InterpGroup_, select "Add New InterpTrack".
 8. Search for "InterpTrackMove" in the window that will pop up, and then click "Add". Don't confuse it with "BioInterpTrackMove".  
 
 ![Figure 45](https://i.imgur.com/kdFC9GZ.png)  
@@ -520,6 +521,33 @@ _Figure 49_
 The _InterpTrackFloatProp_ track will change its name to "FOVAngle" after you save the file.
 
 ## Adding the InterpGroupDirector
+If your _InterpData_ does not have an _InterpGroupDirector_ (I don't know what happens if you have more than one xD), follow these steps to add one:
+
+1. Open the _InterpData_ you want to add the director to in the **InterpViewer**.
+2. On the top left, click on the "Add InterpGroupDirector".  
+
+![Figure 50](https://i.imgur.com/ThJUzHx.jpg)  
+_Figure 50_  
+
+3. Right-click on the newly created _InterpGroupDirector interpgroup_, then click on "Add New InterpTrack".
+4. From the pop-up window select the "InterpTrackDirector" track, then click "Add".
+
+![Figure 51](https://i.imgur.com/QXG5pkx.png)  
+_Figure 51_  
+
+5. Repeat steps 3 and 4, but this time add the "BioEvtSysTrackDOF" track.  
+
+![Figure 52](https://i.imgur.com/SKePSW0.jpg)  
+_Figure 52_  
+
+And there you go, it's that easy! The end result should look like this:  
+
+![Figure 53](https://i.imgur.com/xviSyGT.jpg)  
+_Figure 53_  
+
+## Adding a Conversation InterpGroup
+
+
 ## Controlling Dialogue Wheel Cameras
 ## Dealing with Camera Clipping
 ## Adding a BioStage
