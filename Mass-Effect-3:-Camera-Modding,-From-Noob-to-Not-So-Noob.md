@@ -645,15 +645,28 @@ When a dialogue node in the conversation (as seen in the **Dialogue Editor**) is
 
 What we are going to do to control tell the game to use our _matinee camera_ for the wheel is to start playing the _Interps_ we set before right after the _InterpData_ that triggers the wheel ends, and then stop them whenever a branch starts.
 
-19. 
+19. Select the `EndCurrentConvNode` of the _Interp_ that triggers the branches (not the one from the branches themselves), and add the `OutputLinks` property from the `SequenceOp` class.  
 
-To answer why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_ is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
-The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step [     ], as long as it has the camera group.  
-Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.
+![Figure 66](https://i.imgur.com/2qVNin0.jpg)  
+_Figure 66_  
 
-Remember, you need to start them by the end of the branching _Interp_, and you need to end them by each start of the different branches.
+20. Add a new array element to the `OutputLinks` property, and connect it to the "Play" input of both the "WheelDirector" and "WheelCam1".  
 
-ADD A SWITCH CAMERA FOR CLIPPING
+![Figure 67](https://i.imgur.com/Ee77i9q.jpg)  
+_Figure 67_
+
+21. Now you need to look for the _Interps_ that correspond to each of the branches that occur from the dialogue wheel, and then connect the output of their _ConvNode_ to the "Stop" input of both the "WheelDirector" and "WheelCam1". While on the following image I placed them close to each other for visual purposes, most of the time they will be far from each other, so you'll have to play a bit with the zoom.
+
+![Figure 68](https://i.imgur.com/urHkL3T.jpg)  
+_Figure 68_  
+
+And that's it! Now your dialogue wheel will use your _matinee camera_. This does look like quite a lot of steps, but once you get the hang of it it's not too difficult.
+
+
+Going back to answering why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_, it is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
+The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step 20, as long as it has the camera group.  
+Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.  
+And remember, you need to start them by the end of the branching _Interp_, and you need to stop them by each start of the different branches.
 
 ## Dealing with Camera Clipping
 ## Adding a BioStage
