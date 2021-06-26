@@ -676,15 +676,18 @@ _Figure 69_
 This happens because of the `NearPlane` property of _switch cameras_. As explained in the section related to them, they have a radius that erode/clip what's inside in order to clear any obstacles, which is the `NearPlane` value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.  
 This problem can happen with a _matinee camera_ during the dialogue wheel, or during a _switch camera_ at any point.
 
-### Clipping in Matinee Cameras
-If clipping happens with a _matinee camera_ during the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true. You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
+### Clipping during Matinee Cameras
+If clipping happens during a _matinee camera_ at the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true. You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
 You don't need to switch to the _Conversation_ group in the _InterpGroupDirector_, this will not change your camera but will take care of the clipping.  
 
-### Clipping in Switch Cameras
+### Clipping during Switch Cameras
+If the clipping happens during a normal _InterpData_ or the dialogue wheel, and the camera you have set is a _switch camera_, the solution is to:
 
+1. Add a _SFXInterpTrackSetPlayerNearClipPlane_ track into the _Conversation InterpGroup_.
+2. Add an array element to the `m_aNearClipKeyData`. Its `m_fValue` default value will be 0, which is what we want to override the _switch camera's_ `NearPlane` property. Don't forget to also add an array element to the `m_aTrackKeys` array.  
 
-
-
+![Figure 70](https://i.imgur.com/Muktp3Y.jpg)  
+_Figure 70_  
 
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
