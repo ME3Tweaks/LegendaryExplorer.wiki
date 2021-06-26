@@ -31,6 +31,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
+    - [Doing Edits While Game is Active](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-active)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
 # The Basic Concepts
@@ -724,7 +725,21 @@ _Figure 74_
 13. Make sure that the `Player` and your other actors are connected to nodes. If you need more nodes or want to change the name of one so it matches the proper node in the _BioStage_ (you'll probably figure this after trial and error), go to the `VarLinks` property of the `StartConversation` object.  
 
 ![Figure 75](https://i.imgur.com/MExw9PY.jpg)  
+_Figure 75_  
+
+At this point, we've added the _BioStage_ to the file and added it to the sequence so it gets used by the conversation. We still need to place it in the correct location, and make sure it doesn't clash with any _Blocking Volumes_.  
+
+18. Open the game, go where the conversation takes place, then type `showlocation` into the console. This will display the player coordinates, which is where we'll place the _BioStage_, so write down the coordinates. If you can't physically go to where you'll place the _BioStage_, use the flycam with `profile camera` and use the camera position values.  
+
+![Figure 76](https://i.imgur.com/skDZWVy.jpg)  
 _Figure 76_  
+
+19. Go back to the newly added _BioStage_ object in the **Package Editor**, and change the values inside its `Location` property to match the coordinates you got. If it doesn't have a `Rotation` you may want to add it to change its orientation if needs be. Note that this time the rotation values are inputted in normal degrees.  
+
+![Figure 77](https://i.imgur.com/ZuU72Ru.jpg)  
+_Figure 77_  
+
+20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation.
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
@@ -754,5 +769,7 @@ To do so:
 
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
+
+## Editing While Game is Active
 
 # Final Words
