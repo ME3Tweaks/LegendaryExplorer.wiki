@@ -565,7 +565,7 @@ _Figure 55_
 ## Controlling Dialogue Wheel Cameras
 You've set your beautiful _matinee camera_ shots, used the right _switch cameras_, and created a nice flow and pacing of the shots. However, as soon as your conversation hits a dialogue wheel everything goes down the drain with an ugly camera angle. How can you fix this? This is the question we'll be answering in this section.  
 
-The basic gist of how dialogue wheels work is that you have **dialogue node A (DNA)**, which references **_InterpData A_**. This **DNA** then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of _InterpData A_ and will be in this state until you select a dialogue choice, in which case it will proceed to play the _InterpData_ associated with your dialogue choice.  
+The basic gist of how dialogue wheels work is that you have **Dialogue Node A (DNA)**, which plays **_InterpData A_**. This **DNA** then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of _InterpData A_ and will be in this state until you select a dialogue choice, in which case it will proceed to play the _InterpData_ associated with your dialogue choice.  
 So, while it's waiting for you to choose, the game will automatically select an available _switch camera_ that it thinks will work the best.  
 Here's a visual explanation viewed in the **Dialogue Editor**:  
 
@@ -577,8 +577,17 @@ Now, to control the camera that plays during the dialogue wheel limbo there are 
 - Use a _matinee camera_, which is a bit more involved, but gives you the most control.
 
 ### Dialogue Wheel with Switch Camera
+This method is very simple: Go to **_InterpData A_**, add a _switch camera_ right at the end of it, and then set its `bUseForNextCamera` property to true.  
+
+![Figure 57](https://i.imgur.com/1sFoc6y.jpg)  
+_Figure 57_
+
+This tells the game to use that camera for whatever it does next, which in our case is the dialogue wheel. Setting the `bUseForNextCamera` to true also makes it so the game ignores the key for the _InterpData_ it's inside of. If you placed it a bit before the ending of it or earlier, the game would not switch to that camera, but setting it at the end makes it easier to know what it's for just by looking at the timeline.  
+
+If you want to use a custom angle though, or for some reason this method is not taking effect (which happens sometimes for some reason, and the solution is to create a whole new _InterpData_), you can use a _matinee camera_ for the dialogue wheel.
 
 ### Dialogue Wheel with Matinee Camera
+
 
 ## Dealing with Camera Clipping
 ## Adding a BioStage
