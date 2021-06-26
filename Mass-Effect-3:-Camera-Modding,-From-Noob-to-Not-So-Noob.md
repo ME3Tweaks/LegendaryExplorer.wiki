@@ -711,12 +711,20 @@ _Figure 72_
 ![Figure 73](https://i.imgur.com/CBY4hac.jpg)  
 _Figure 73_  
 
-If everything went well, your file should look something like this:  
+If everything went well, your file should look something like this (remember the export number of the _BioStage_ object:  
 
-![Figure 74](https://i.imgur.com/tOteRxB.jpg)  
+![Figure 74](https://i.imgur.com/j0vLqjK.jpg)  
 _Figure 74_  
 
+8. Open the file's sequence in the **Sequence Editor**, and look for the `StartConversation` object that triggers the dialogue.
+9. From the "Sequence Object Toolbox" add a `SeqVar_Object`.
+10. Add an `ObjValue` property to it from the `SeqVar_Object` class.
+11. Set the value of this property to the export number of the added _BioStage_ object.
+12. Connect the `SeqVar_Object` to the `Stage`varlink of the `StartConversation` object.
+13. Make sure that the `Player` and your other actors are connected to nodes. If you need more nodes or want to change the name of one so it matches the proper node in the _BioStage_ (you'll probably figure this after trial and error), go to the `VarLinks` property of the `StartConversation` object.  
 
+![Figure 75](https://i.imgur.com/MExw9PY.jpg)  
+_Figure 76_  
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
