@@ -47,7 +47,7 @@ Now, if in a conversation there is no _BioStage_ (more on them later), or no val
 
 Through this guide, we'll be working with _switch_ and _matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Advanced Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#advanced-topics) part at the end.  
 
-## Opening the _InterpData_.
+## Opening the _InterpData_
 To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the piece of dialogue. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
 You can learn how to find the appropriate file that has the dialogue and open it in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section, and get a more in-depth explanation of the Dialogue Editor in the [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor) guide, by beccatoria.  
 
@@ -592,10 +592,58 @@ Since this method is a bit more involved, let's put hands to work and the explan
 1. From the **Dialogue Editor** open in the **Sequence Editor** the dialogue node that triggers the wheel or just open the file directly in the **Sequence Editor** and look for the appropriate _Interp_.  
 2. From the **Sequence Object Toolbox** add 2 `SeqAct_Interp` and 2 `InterpData` objects (double click on them in the toolbox).  
 
-![Figure 58](https://i.imgur.com/p7jatQJ.jpg)  
+![Figure 58](https://i.imgur.com/fY9JX1q.jpg)  
 _Figure 58_  
 
+3. Connect the created `InterpData` objects into the `Data` **Variable Links** of the `SeqAct_Interps`.
+4. Click on one of the `SeqAct_Interps, then on _Interpreter_ add a new array element to the `VariableLinks` array.
+5. Go to the newly added array element, and set its `LinkDesc` to the name of the _matinee camera_ you're gonna use.  
 
+![Figure 59](https://i.imgur.com/enrRVNr.png)  
+_Figure 59_  
+
+6. In the same `SeqAct_Interp`, add the `bClientSideOnly, bLooping,` and `bRewindOnPlay` properties from the `SeqAct_Interp` class.  
+
+![Figure 60](https://i.imgur.com/hzLapFX.png)  
+_Figure 60_  
+
+7. Set the newly added properties to true.
+
+![Figure 61](https://i.imgur.com/yIOwUMy.jpg)  
+_Figure 61_  
+
+8. This step is optional, but you can remove the `OutputLinks` property to get a neater look since we won't need it.
+9. Repeat steps 4 to 8 for the other `SeqAct_Interp`.
+10. Add to both `SeqAct_Interps` a `m_aObjComment` property from the `SequenceObject` class. And add a new array element to the property of both after you add it.
+11. Set the comment of one of the `SeqAct_Interps` to something like "WheelDirector", and set the other one to "WheelCam" or something more distinctive if you plan to use different cameras for different wheels. This is merely for visual purposes.  
+
+![Figure 62](https://i.imgur.com/1w0zoIQ.png)  
+_Figure 62_  
+
+12. Right-click the _InterpData_ linked to the "WheelDirector" and select "Open in InterpViewer".
+13. Inside the _InterpData_ add an `InterpGroupDirector` with its respective tracks.
+14. Add a new _Camera InterpGroup_, using the same camera name as in step 5. DO NOT add any track to this. This group will be empty.
+15. Add a key in the _InterpTrackDirector_ to target the _Camera InterpGroup` you created. You can also add and set the DOF.  
+
+![Figure 63](https://i.imgur.com/TBPIQfe.jpg)  
+_Figure 63_
+
+16. Close the **InterpViewer**. Right-click on the _InterData_ linked to the "WheelCam" and open it with the **InterpViewer**.
+17. Add a new _Camera InterpGroup_, using the same camera name as in steps 5 and 14. This time do add all its required _InterpTracks_ and properties.  
+
+![Figure 64](https://i.imgur.com/jd3GyB8.jpg)  
+
+18. Set any of the position and rotation values you want, but make sure that if you add movement, said movement ends in the same position it began, or else the camera is gonna jump since this movement will be looping.  
+
+Alright, time for a small break to explain what we've done so far:  
+We've set an _InterpData_ that 
+The explanation of why they're separated into different _InterpDatas_ will have to wait until the end.
+
+The reason we've separated them into different _InterpDatas_ is so that if later you want to use a different camera for another wheel you can reuse the same director, and just , as long as you use the same _matinee camera_.
+
+Remember, you need to start them by the end of the branching _Interp_, and you need to end them by each start of the different branches.
+
+ADD A SWITCH CAMERA FOR CLIPPING
 
 ## Dealing with Camera Clipping
 ## Adding a BioStage
