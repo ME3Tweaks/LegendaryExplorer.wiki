@@ -660,8 +660,7 @@ _Figure 67_
 ![Figure 68](https://i.imgur.com/urHkL3T.jpg)  
 _Figure 68_  
 
-And that's it! Now your dialogue wheel will use your _matinee camera_. This does look like quite a lot of steps, but once you get the hang of it it's not too difficult.
-
+And that's it! Now your dialogue wheel will use your _matinee camera_. This does look like quite a lot of steps, but once you get the hang of it it's not too difficult.  
 
 Going back to answering why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_, it is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
 The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step 20, as long as it has the camera group.  
@@ -669,6 +668,24 @@ Basically, you get a universal director, and multiple separate "remote" cameras 
 And remember, you need to start them by the end of the branching _Interp_, and you need to stop them by each start of the different branches.
 
 ## Dealing with Camera Clipping
+You are casually going through your conversation and then you get scared the heck out of by this:  
+
+![Figure 69](https://i.imgur.com/X1NFzX1.jpg)  
+_Figure 69_  
+
+This happens because of the `NearPlane` property of _switch cameras_. As explained in the section related to them, they have a radius that erode/clip what's inside in order to clear any obstacles, which is the `NearPlane` value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.  
+This problem can happen with a _matinee camera_ during the dialogue wheel, or during a _switch camera_ at any point.
+
+### Clipping in Matinee Cameras
+If clipping happens with a _matinee camera_ during the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true. You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
+You don't need to switch to the _Conversation_ group in the _InterpGroupDirector_, this will not change your camera but will take care of the clipping.  
+
+### Clipping in Switch Cameras
+
+
+
+
+
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
