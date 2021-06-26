@@ -636,10 +636,18 @@ _Figure 63_
 18. Set any of the position and rotation values you want, but make sure that if you add movement, said movement ends in the same position it began, or else the camera is gonna jump since this movement will be looping.  
 
 Alright, we're almost done and so far so good. Why we've placed the _InterpGroupDirector_ and the camera _InterpGroup_ in separate places will come at the end.  
+Before we proceed to the next steps, allow me to explain what the sequence for a conversation _Interp_ is:  
+
+![Figure 65](https://i.imgur.com/LTvKzvP.png)  
+_Figure 65_  
+
+When a dialogue node in the conversation (as seen in the **Dialogue Editor**) is reached, it triggers the `BioSeqEvt_ConvNode` that references it in the sequence, this is marked by "Start" in _Figure 65_. This in turn triggers the `Play` input of an _Interp_, which starts playing whatever is in its related _InterpData_. Then, when the _InterpData_ ends, the _BioSeqAct_EndCurrentConvNode_ is triggered, marked by "End" in _Figure 65_, which ends the dialogue node so the game can proceed to the next thing, in our case the dialogue wheel.  
+
+What we are going to do to control tell the game to use our _matinee camera_ for the wheel is to start playing the _Interps_ we set before right after the _InterpData_ that triggers the wheel ends, and then stop them whenever a branch starts.
 
 19. 
 
-To answer why the _InterpGroupDirecto_ and the actual camera _InterpGroup_ are in separate _InterpDatas_ is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
+To answer why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_ is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
 The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step [     ], as long as it has the camera group.  
 Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.
 
