@@ -546,7 +546,21 @@ And there you go, it's that easy! The end result should look like this:
 _Figure 53_  
 
 ## Adding a Conversation InterpGroup
+If your _InterpData_ does not have a _Conversation InterpGroup_, follow these steps. If you just want to add the track that controls the _switch cameras_, jump to step 4.
 
+1. Open the _InterpData_ you want to add the director to in the **InterpViewer**.
+2. On the top left, click on "Add InterpGroup".
+3. A prompt will be launched asking you for a name for the _InterpGroup_. Input "Conversation" as the name.   
+4. Right-click the newly created _Conversation InterpGroup_, select "Add New InterpTrack".  
+5. Search for "BioEvtSysTrackSwitchCamera" in the window that will pop up, and then click "Add".  
+
+![Figure 54](https://i.imgur.com/uQcgylP.png)  
+_Figure 54_  
+
+And we're done! The result will look like this:  
+
+![Figure 55](https://i.imgur.com/CUVOyDT.jpg)  
+_Figure 55_
 
 ## Controlling Dialogue Wheel Cameras
 ## Dealing with Camera Clipping
