@@ -545,7 +545,7 @@ And there you go, it's that easy! The end result should look like this:
 ![Figure 53](https://i.imgur.com/xviSyGT.jpg)  
 _Figure 53_  
 
-## Adding a Conversation InterpGroup
+## Adding the Conversation InterpGroup
 If your _InterpData_ does not have a _Conversation InterpGroup_, follow these steps. If you just want to add the track that controls the _switch cameras_, jump to step 4.
 
 1. Open the _InterpData_ you want to add the director to in the **InterpViewer**.
@@ -563,6 +563,23 @@ And we're done! The result will look like this:
 _Figure 55_
 
 ## Controlling Dialogue Wheel Cameras
+You've set your beautiful _matinee camera_ shots, used the right _switch cameras_, and created a nice flow and pacing of the shots. However, as soon as your conversation hits a dialogue wheel everything goes down the drain with an ugly camera angle. How can you fix this? This is the question we'll be answering in this section.  
+
+The basic gist of how dialogue wheels work is that you have **dialogue node A (DNA)**, which references **_InterpData A_**. This **DNA** then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of _InterpData A_ and will be in this state until you select a dialogue choice, in which case it will proceed to play the _InterpData_ associated with your dialogue choice.  
+So, while it's waiting for you to choose, the game will automatically select an available _switch camera_ that it thinks will work the best.  
+Here's a visual explanation viewed in the **Dialogue Editor**:  
+
+![Figure 56](https://i.imgur.com/LDlDXeO.jpg)  
+_Figure 56_
+
+Now, to control the camera that plays during the dialogue wheel limbo there are two options:
+- Use _switch cameras_, which is the simplest method, but again, you're limited by the preset cameras.
+- Use a _matinee camera_, which is a bit more involved, but gives you the most control.
+
+### Dialogue Wheel with Switch Camera
+
+### Dialogue Wheel with Matinee Camera
+
 ## Dealing with Camera Clipping
 ## Adding a BioStage
 ## Creating Linear Camera Motion Across Multiple InterpDatas
