@@ -635,11 +635,13 @@ _Figure 63_
 
 18. Set any of the position and rotation values you want, but make sure that if you add movement, said movement ends in the same position it began, or else the camera is gonna jump since this movement will be looping.  
 
-Alright, time for a small break to explain what we've done so far:  
-We've set an _InterpData_ that 
-The explanation of why they're separated into different _InterpDatas_ will have to wait until the end.
+Alright, we're almost done and so far so good. Why we've placed the _InterpGroupDirector_ and the camera _InterpGroup_ in separate places will come at the end.  
 
-The reason we've separated them into different _InterpDatas_ is so that if later you want to use a different camera for another wheel you can reuse the same director, and just , as long as you use the same _matinee camera_.
+19. 
+
+To answer why the _InterpGroupDirecto_ and the actual camera _InterpGroup_ are in separate _InterpDatas_ is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
+The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step [     ], as long as it has the camera group.  
+Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.
 
 Remember, you need to start them by the end of the branching _Interp_, and you need to end them by each start of the different branches.
 
