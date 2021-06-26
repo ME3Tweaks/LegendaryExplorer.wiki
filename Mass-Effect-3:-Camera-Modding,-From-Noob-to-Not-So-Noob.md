@@ -587,6 +587,14 @@ This tells the game to use that camera for whatever it does next, which in our c
 If you want to use a custom angle though, or for some reason this method is not taking effect (which happens sometimes for some reason, and the solution is to create a whole new _InterpData_), you can use a _matinee camera_ for the dialogue wheel.
 
 ### Dialogue Wheel with Matinee Camera
+Since this method is a bit more involved, let's put hands to work and the explanation of what exactly it is doing will come a bit later.  
+
+1. From the **Dialogue Editor** open in the **Sequence Editor** the dialogue node that triggers the wheel or just open the file directly in the **Sequence Editor** and look for the appropriate _Interp_.  
+2. From the **Sequence Object Toolbox** add 2 `SeqAct_Interp` and 2 `InterpData` objects (double click on them in the toolbox).  
+
+![Figure 58](https://i.imgur.com/p7jatQJ.jpg)  
+_Figure 58_  
+
 
 
 ## Dealing with Camera Clipping
