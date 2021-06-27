@@ -31,7 +31,7 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
-    - [Doing Edits While Game is Active](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-active)
+    - [Editing While Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-running)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
 # The Basic Concepts
@@ -798,6 +798,74 @@ This process may require a bit of trial and error. Sometimes the mesh/volume wil
 **Small note:** Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
+During your camera modding journey you may come across a situation where you'll want a linear camera movement to span multiple _InterpDatas_. There are two solutions to have it be precise and smooth.
+
+### Linear Camera Motion with Dedicated Tool
+The first method is through the **Mass Effect Camera Motion Calculator** tool. It is a small external tool I built that asks you for information regarding what you want to do, and then calculates and tells you where and what values to set.  
+You can download it from the GitHub repo: [https://github.com/Exkywor/MECamMotionCalc/releases](https://github.com/Exkywor/MECamMotionCalc/releases).  
+
+After downloading it, double-click _MECamCalc.exe_ and a terminal window will launch. There you'll be prompted to input the required information to calculate the values.  
+This is what a normal example usage will look like:
+
+```
+How many InterpDatas does the camera movement span? 4
+InterpData 1 length in seconds: 5 
+At what time in InterpData 1 does the movement begin? 3.75
+InterpData 2 length in seconds: 4.16 
+InterpData 3 length in seconds: 2.1 
+InterpData 4 length in seconds: 7.212 
+At what time in InterpData 4 does the movement end? 4.4
+Starting position as comma separated values (x,y,z): -2391.71, -51000.11, 1431.7
+Starting rotation as comma separated values (x,y,z): 0, 19.1693, -117.4392
+Ending position as comma separated values (x,y,z): -2408.41, -51032.3, 1444.4
+Ending rotation as comma separated values (x,y,z): 0, 25.35, -113.74
+For how many time points do you want to calculate values? 3
+In which InterpData (1 to n) does time point 1 happen? 1
+At what time of it does time point 1 happen? 5
+In which InterpData (1 to n) does time point 2 happen? 3
+At what time of it does time point 2 happen? 0.75
+In which InterpData (1 to n) does time point 3 happen? 4
+At what time of it does time point 3 happen? 0
+```
+After this, the results will be:
+
+```
+STARTING POINT
+InterpData 1, at time 3.75
+----------------------------
+Position: -2391.71 -51000.11 1431.70
+Rotation: 0.00 19.17 -117.44
+
+TIME POINT 1:
+InterpData 1, at time 5.00
+----------------------------
+Position: -2393.46 -51003.49 1433.03
+Rotation: 0.00 19.82 -117.05
+
+TIME POINT 2:
+InterpData 3, at time 0.75
+----------------------------
+Position: -2400.35 -51016.76 1438.27
+Rotation: 0.00 22.37 -115.53
+
+TIME POINT 3:
+InterpData 4, at time 0.00
+----------------------------
+Position: -2402.24 -51020.41 1439.71
+Rotation: 0.00 23.07 -115.11
+
+ENDING POINT
+InterpData 4, at time 4.40
+----------------------------
+Position: -2408.41 -51032.30 1444.40
+Rotation: 0.00 25.35 -113.74
+
+Press Enter to exit the program
+```  
+
+Then it is just a matter of adding the resulting values in the indicated places.  
+
+**Important note:** As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.
 
 # Miscellaneous
 ## Setting up the Coalesced for Camera Editing
@@ -826,7 +894,7 @@ To do so:
 ![Figure 25](https://i.imgur.com/fT2pS6G.png)  
 _Figure 25_  
 
-## Editing While Game is Active
+## Editing While Game is Running
 
 # Final Words
 First of all, congratulations if you managed to read this far! Unless you skipped to the end, in which case... I'll be taking those back xD.
