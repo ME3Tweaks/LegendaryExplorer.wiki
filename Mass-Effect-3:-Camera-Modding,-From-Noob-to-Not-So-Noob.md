@@ -897,6 +897,9 @@ _Figure 88_
 
 The last thing to do is to connect the `ConvNode` of the first _Interp_ of the motion to the `Play` input of the custom _Interp_, and the `Completed` and `Reversed` outputs of the last _Interp_ of the motion to the `Stop` input of the custom _Interp_. This sets the remote camera to start playing at the first _Interp_, continue playing, and only stop once you reach the end of the last _Interp_ that you want the motion to span.  
 
+![Figure 89](https://i.imgur.com/QTvZLFI.jpg)  
+_Figure 89_  
+
 This method is more flexible and elegant but a bit more complicated to set up, while the previous method is simpler but less flexible and elegant.
 
 # Miscellaneous
