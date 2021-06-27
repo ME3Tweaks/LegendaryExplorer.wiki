@@ -878,7 +878,26 @@ Then it is just a matter of adding the resulting values in the indicated places.
 **Important note:** As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.  
 
 ### Linear Camera Motion with Remote Camera
-The second method is with the technique used in the [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera) section.
+The other method is doing something similar to the technique used in the [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera) section, so this section will assume you're familiar with it.
+
+First, create empty camera groups in all the _InterpDatas_ the motion will span, and then target them with their _InterpTrackDirectors_.  
+
+![Figure 86](https://i.imgur.com/oaZMtDE.jpg)  
+_Figure 86_  
+
+Then, open the sequence containing the _InterpData_, and add a new _SeqAct_Interp_ and _InterpData_ objects. Add the appropriate properties, minus `bLooping`. The `InterpLength` should that of the sum of the lengths of all the _InterpDatas_ you want the movement to span.  
+
+![Figure 87](https://i.imgur.com/q8dTRLF.jpg)  
+_Figure 87_  
+
+Now open the newly created _InterpData_, add a new camera group with the same name as the one you're targeting inside your normal _InterpDatas_, and then add the appropriate tracks and the motion you want it to do.  
+
+![Figure 88](https://i.imgur.com/oZX84Fb.jpg)  
+_Figure 88_  
+
+The last thing to do is to connect the `ConvNode` of the first _Interp_ of the motion to the `Play` input of the custom _Interp_, and the `Completed` and `Reversed` outputs of the last _Interp_ of the motion to the `Stop` input of the custom _Interp_. This sets the remote camera to start playing at the first _Interp_, continue playing, and only stop once you reach the end of the last _Interp_ that you want the motion to span.  
+
+This method is more flexible and elegant but a bit more complicated to set up, while the previous method is simpler but less flexible and elegant.
 
 # Miscellaneous
 ## Setting up the Coalesced for Camera Editing
