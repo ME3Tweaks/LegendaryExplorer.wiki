@@ -30,6 +30,7 @@ The goal of this guide is to help you understand the basics and not so basics of
         - [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera)
     - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
+        - [Disabling Blocking Volumes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#disabling-blocking-volumes)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
         - [Linear Camera Motion with Dedicated Tool](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-dedicated-tool)
         - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
@@ -756,8 +757,10 @@ _Figure 77_
 
 20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation. You may also try placing the actors in different nodes, as mentioned in step 13.
 
-Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes. The steps to identify the involved meshes/volumes and disable them is as follows: 
+Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes, which is in the next section.  
 
+### Disabling Blocking Volumes
+The steps to identify the involved meshes/volumes and disable them is as follows: 
 1. Go right beside the mesh/are that's causing trouble, then type `profile pawn self` into the console. This will display information related to the player pawn, but most importantly, what you are standing on. If it says anything besides "BlockingVolume..." you can ignore it, but if it is a _blocking volume_ write down its name. 
 
 ![Figure 78](https://i.imgur.com/0tEX4Ne.jpg)  
