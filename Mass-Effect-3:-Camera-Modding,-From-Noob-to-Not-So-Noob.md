@@ -748,13 +748,13 @@ _Figure 77_
 
 Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes. The steps to identify the involved meshes/volumes and disable them is as follows: 
 
-1. Go near the mesh/area you want to disable collisions for. Then type `toggledebugcamera` into the console. This will display information related to the camera, but most importantly, it will tell you what actor/mesh actor you are looking at. Take note of that name. For _blocking volmumes_ you'll have to find it through step 2.  
+1. Go near the mesh/area you want to disable collisions for. Then type `toggledebugcamera` into the console. This will display information related to the camera, but most importantly, it will tell you what actor/mesh actor you are looking at. Take note of that name. For _blocking volumes_ you'll have to find them through step 2.  
 
 ![Figure 78](https://i.imgur.com/4KRfVfF.jpg)  
 _Figure 78_  
 
 2. Finding which file contains the mesh/blocking volume takes a little bit of patience. However, they are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `StaticMeshCollectionActor_954` happens to be inside `BioA_End001_460Command.pcc`. The same logic can be applied for _blocking volumes_.
-3. With your target found, add a `UniqueTag` property from the `Actor` class, and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
+3. With your target found, add a `UniqueTag` property from the `Actor` class and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
 
 ![Figure 80](https://i.imgur.com/VyB1S0l.png)  
 _Figure 80_
@@ -768,18 +768,34 @@ _Figure 80_
 ![Figure 81](https://i.imgur.com/ryMbNgp.jpg)  
 _Figure 81_  
 
-Right now we've prepared 2 toggles that are going to disable and then reenable the collisions we need.  
+Right now we've prepared 2 toggles that are going to disable and then reenable the collisions we need. You can toggle as many elements as you need to from the same toggle object, so if you need it, you can add more `BioSeqVar_ObjectFindByTag` objects.
 
-9. 
+9. Connect the `Out` link of the `StartConversation` object to the `Turn on` input of one of the toggles. 
 
-N. Repeat these steps for as many meshes/blocking volumes you need to disable. Do take into account that you can toggle as many elements as you need to from the same toggle object, so you only need to add more `BioSeqVar_ObjectFindByTag` objects.
+![Figure 82](https://i.imgur.com/yD5M2Lv.jpg)  
+_Figure 82_  
 
-This process may require a bit of trial and error. Sometimes the mesh/volume will have the same in another file, sometimes there may be another mesh involved, and so on.
+In the next steps, we're gonna reroute whatever objects trigger the conversation.  
 
+10. Break the `Output` links of all the nodes that hit the `Play` input of the `StartConversation` object.  
+
+![Figure 83](https://i.imgur.com/iK5cpeJ.jpg)  
+_Figure 83_  
+
+11. Link the `Ouput` links of the nodes you just modified to the `Turn off` input of the free toggle.  
+
+![Figure 84](https://i.imgur.com/27LDvst.jpg)  
+_Figure 84_  
+
+12. Link the `Out` link of the toggle to the `Play` input link of the `StartConversation` object.
+
+![Figure 85](https://i.imgur.com/d3DU9gI.png)  
+_Figure 85_  
+
+And there you go! You can test if you had success by trying to go through the meshes with the debug camera. If it goes right through them it means you had success.  
+This process may require a bit of trial and error. Sometimes the mesh/volume will have the same in another file, sometimes there may be another mesh involved, and so on, but with a bit of patience, it's doable.
 
 **Small note:** Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
-
-
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
