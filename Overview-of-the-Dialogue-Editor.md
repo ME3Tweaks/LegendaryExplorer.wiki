@@ -256,5 +256,5 @@ This process involves using a hack to pipe dialogue from Conversation A into Con
 Here are a few other tutorials that might help you with dialogue editing. 
 
 * [Introduction to Plot Management](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
-* [Operating Matinee Cameras through Existing InterpGroups](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3:-Operating-Matinee-Cameras-through-Existing-InterpGroups)
+* [Camera Modding, From Noob to Not So Noob](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob)
 * [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations)
