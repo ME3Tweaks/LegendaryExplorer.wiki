@@ -749,14 +749,18 @@ Many times this will be the end of the story. Things should be in place and work
 _Figure 78_  
 
 2. Finding which file contains the blocking volume takes a little bit of patience. Usually, they are located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, _BlockingVolume_0` that is present at `BioD_End001_481HubQuarians.pcc`, which takes place in the command room, is inside `BioA_End001_460Command.pcc`.
-3. With the volume found, add a `tag` property to it and give it a unique name.
+3. With the volume found, add a `tag` property from the `Actor` class, and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
 
 ![Figure 80](https://i.imgur.com/n4ptYob.jpg)  
 _Figure 80_
 
-If you were unable to identify the _BlockingVolume_ through this method, an alternative is to use the `toggledebugcamera` command, which will give you access to the debug camera. You'll be able to see the name of the meshes you look at, which you can use to find them in the **LLE**, and then find in the package they are in which _BlockingVolume_ references them. If you use the debug camera you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
-
 4. Go to the sequence that triggers the _StartConversation_ of your dialogue.
+
+Sometimes you may be unable to identify the _BlockingVolume_ through the previous method, or the mesh will still not be disabled. In this case, you need to use the `toggledebugcamera` command, which will give you access to the debug camera. Then point to the problematic mesh and write down the `HitActor` shown in the HUD. Now look for this actor, which most likely will be in the same place as step 2. Finally, do steps 3 through XXXXX, but with the mesh found through the debug camera.
+
+**Small note:** If you use the debug camera you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
+
+
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
