@@ -622,8 +622,14 @@ _Figure 60_
 ![Figure 61](https://i.imgur.com/yIOwUMy.jpg)  
 _Figure 61_  
 
-8. This step is optional, but you can remove the `OutputLinks` property to get a neater look since we won't need it.
-9. Repeat steps 4 to 8 for the other `SeqAct_Interp`.
+- OPTIONAL:  Remove the `OutputLinks` property to get a neater look since we won't need it.
+
+8. Repeat steps 4 to 7 for the other `SeqAct_Interp`.
+9. Add the `InterpLength` property from the `InterpData` class to both _InterpDatas_, and then set said properties to how long you want them to last. They will loop and restart after the end.  
+
+![Figure 61.5](https://i.imgur.com/Uj4S0vW.png)  
+_Figure 61.5_  
+
 10. Add to both `SeqAct_Interps` a `m_aObjComment` property from the `SequenceObject` class. And add a new array element to the property of both after you add it.
 11. Set the comment of one of the `SeqAct_Interps` to something like "WheelDirector", and set the other one to "WheelCam" or something more distinctive if you plan to use different cameras for different wheels. This is merely for visual purposes.  
 
