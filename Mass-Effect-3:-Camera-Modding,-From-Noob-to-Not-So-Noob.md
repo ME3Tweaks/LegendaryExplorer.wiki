@@ -175,7 +175,7 @@ In-game we do not have a way of visualizing where the nodes or _switch cameras_ 
 _Figure 13_
 
 The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with _switch cameras_ ready to focus on them.  
-The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
+The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a mesh or _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
 To figure out what _BioStage_ your dialogue is using and what nodes your actors are into, in-game start the conversation you want to edit, open the console and input the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and input `profile conversation`. This will display on-screen information related to the conversation like the following:  
 
@@ -212,8 +212,13 @@ Now let's take a look at the _BioStage_ itself. The easiest way to find it is, f
 ![Figure 17](https://i.imgur.com/3oGMCAW.jpg)  
 _Figure 17_
 
-On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _switch cameras_. You can safely ignore the other properties since we won't be messing with them.  
-Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 13_.
+On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _switch cameras_ and their properties. You can safely ignore the other properties since we won't be messing with them.  
+Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 13_.  
+
+If you click on the _SkeletalMesh_, go to the _Binary Interpreter_ tab, and expand its `RefSkeleton` part, you can see the name of the nodes and cameras it contains.  
+
+![Figure 17.5](https://i.imgur.com/X7QTIYv.jpg)  
+_Figure 17.5_  
 
 Now that you know what the _BioStage_ elements look like, in the future, you can look for it directly in the **Package Editor** without having to go into the **Sequence Editor**, but we've gone through the longer route to show all the basics.  
 
@@ -741,24 +746,38 @@ _Figure 77_
 
 20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation. You may also try placing the actors in different nodes, as mentioned in step 13.
 
-Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their _BlockingVolumes_, which a sort of boundary that contains a collection of meshes, and prevents other meshes from colliding with them. The steps to identify the involved _BlockingVolumes_ and disable them is as follows: 
+Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes. The steps to identify the involved meshes/volumes and disable them is as follows: 
 
-1. Go right beside the mesh you want to disable the volume for. Then type `profile pawn self` into the console. This will display information related to the player pawn, but most importantly, it will tell what _BlockingVolume_ you are on. Take note of that name.  
+1. Go near the mesh/area you want to disable collisions for. Then type `toggledebugcamera` into the console. This will display information related to the camera, but most importantly, it will tell you what actor/mesh actor you are looking at. Take note of that name. For _blocking volmumes_ you'll have to find it through step 2.  
 
-![Figure 78](https://i.imgur.com/0tEX4Ne.jpg)  
+![Figure 78](https://i.imgur.com/4KRfVfF.jpg)  
 _Figure 78_  
 
-2. Finding which file contains the blocking volume takes a little bit of patience. Usually, they are located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, _BlockingVolume_0` that is present at `BioD_End001_481HubQuarians.pcc`, which takes place in the command room, is inside `BioA_End001_460Command.pcc`.
-3. With the volume found, add a `tag` property from the `Actor` class, and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
+2. Finding which file contains the mesh/blocking volume takes a little bit of patience. However, they are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `StaticMeshCollectionActor_954` happens to be inside `BioA_End001_460Command.pcc`. The same logic can be applied for _blocking volumes_.
+3. With your target found, add a `UniqueTag` property from the `Actor` class, and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
 
-![Figure 80](https://i.imgur.com/n4ptYob.jpg)  
+![Figure 80](https://i.imgur.com/VyB1S0l.png)  
 _Figure 80_
 
 4. Go to the sequence that triggers the _StartConversation_ of your dialogue.
+5. Add 2 `SeqAct_Toggle` objects (from the "Actions" tab), and 2 `BioSeqVar_ObjectFindByTag` objects (from the "Variables" tab).
+6. Connect one `ObjectFindByTag` object to one `Toggle`, and the other one to the other one.
+7. Add the `m_bSearchUniqueTag` and `m_sObjectTagToFind` properties from the `BioSeqVar_ObjectFindByTag` class to both `ObjectFindByTag` objects.
+8. Set the `m_bSearchUniqueTag` properties to true, and put the name of the tag you assigned to your mesh in the `m_sObjectTagToFind` properties. You'll be asked if you want to add the new name, click "Yes".  
 
-Sometimes you may be unable to identify the _BlockingVolume_ through the previous method, or the mesh will still not be disabled. In this case, you need to use the `toggledebugcamera` command, which will give you access to the debug camera. Then point to the problematic mesh and write down the `HitActor` shown in the HUD. Now look for this actor, which most likely will be in the same place as step 2. Finally, do steps 3 through XXXXX, but with the mesh found through the debug camera.
+![Figure 81](https://i.imgur.com/ryMbNgp.jpg)  
+_Figure 81_  
 
-**Small note:** If you use the debug camera you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
+Right now we've prepared 2 toggles that are going to disable and then reenable the collisions we need.  
+
+9. 
+
+N. Repeat these steps for as many meshes/blocking volumes you need to disable. Do take into account that you can toggle as many elements as you need to from the same toggle object, so you only need to add more `BioSeqVar_ObjectFindByTag` objects.
+
+This process may require a bit of trial and error. Sometimes the mesh/volume will have the same in another file, sometimes there may be another mesh involved, and so on.
+
+
+**Small note:** Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
 
 
 
