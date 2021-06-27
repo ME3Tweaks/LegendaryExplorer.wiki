@@ -739,7 +739,24 @@ _Figure 76_
 ![Figure 77](https://i.imgur.com/ZuU72Ru.jpg)  
 _Figure 77_  
 
-20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation.
+20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation. You may also try placing the actors in different nodes, as mentioned in step 13.
+
+Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their _BlockingVolumes_, which a sort of boundary that contains a collection of meshes, and prevents other meshes from colliding with them. The steps to identify the involved _BlockingVolumes_ and disable them is as follows: 
+
+1. Go right beside the mesh you want to disable the volume for. Then type `profile pawn self` into the console. This will display information related to the player pawn, but most importantly, it will tell what _BlockingVolume_ you are on. Take note of that name.  
+
+![Figure 78](https://i.imgur.com/0tEX4Ne.jpg)  
+_Figure 78_  
+
+2. Finding which file contains the blocking volume takes a little bit of patience. Usually, they are located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, _BlockingVolume_0` that is present at `BioD_End001_481HubQuarians.pcc`, which takes place in the command room, is inside `BioA_End001_460Command.pcc`.
+3. With the volume found, add a `tag` property to it and give it a unique name.
+
+![Figure 80](https://i.imgur.com/n4ptYob.jpg)  
+_Figure 80_
+
+If you were unable to identify the _BlockingVolume_ through this method, an alternative is to use the `toggledebugcamera` command, which will give you access to the debug camera. You'll be able to see the name of the meshes you look at, which you can use to find them in the **LLE**, and then find in the package they are in which _BlockingVolume_ references them. If you use the debug camera you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
+
+4. Go to the sequence that triggers the _StartConversation_ of your dialogue.
 
 ## Creating Linear Camera Motion Across Multiple InterpDatas
 
@@ -773,3 +790,4 @@ _Figure 25_
 ## Editing While Game is Active
 
 # Final Words
+First of all, congratulations if you managed to read this far! Unless you skipped to the end, in which case... I'll be taking those back xD.
