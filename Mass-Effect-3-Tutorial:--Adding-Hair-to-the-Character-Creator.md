@@ -100,6 +100,11 @@ Now that the new name has been added to the package, you can enter it as the Obj
 
 						Figure 10
 
+
+***
+> TIP: The CTRL+SHIFT+A shortcut will open the "Add New Name" dialogue box. Alternately, if you enter a new name directly into the Object name field and hit enter, the Package Editor should offer to add the name to the package for you.
+***
+
 You must add the name to the package, then change the Object Name, then save changes, for each entry. Yes, this is boring and fiddly. Turn Figure 11 into Figure 12.  
 
 ![](https://i.imgur.com/YZMKZWt.png)
