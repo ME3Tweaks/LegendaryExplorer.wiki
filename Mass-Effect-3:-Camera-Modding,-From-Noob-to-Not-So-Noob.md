@@ -179,7 +179,7 @@ In-game we do not have a way of visualizing where the nodes or _switch cameras_ 
 _Figure 13_
 
 The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with _switch cameras_ ready to focus on them.  
-The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a mesh or _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
+The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
 To figure out what _BioStage_ your dialogue is using and what nodes your actors are into, in-game start the conversation you want to edit, open the console and input the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and input `profile conversation`. This will display on-screen information related to the conversation like the following:  
 
@@ -758,52 +758,56 @@ _Figure 77_
 
 Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes. The steps to identify the involved meshes/volumes and disable them is as follows: 
 
-1. Go near the mesh/area you want to disable collisions for. Then type `toggledebugcamera` into the console. This will display information related to the camera, but most importantly, it will tell you what actor/mesh actor you are looking at. Take note of that name. For _blocking volumes_ you'll have to find them through step 2.  
+1. Go right beside the mesh/are that's causing trouble, then type `profile pawn self` into the console. This will display information related to the player pawn, but most importantly, what you are standing on. If it says anything besides "BlockingVolume..." you can ignore it, but if it is a _blocking volume_ write down its name. 
 
-![Figure 78](https://i.imgur.com/4KRfVfF.jpg)  
+![Figure 78](https://i.imgur.com/0tEX4Ne.jpg)  
 _Figure 78_  
 
-2. Finding which file contains the mesh/blocking volume takes a little bit of patience. However, they are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `StaticMeshCollectionActor_954` happens to be inside `BioA_End001_460Command.pcc`. The same logic can be applied for _blocking volumes_.
-3. With your target found, add a `UniqueTag` property from the `Actor` class and give it a unique name. You'll be asked if you want to add the new name, click "Yes".
+2. Finding which file contains the _blocking volume_ takes a little bit of patience. However, they are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `BlockingVolume_0` happens to be inside `BioA_End001_460Command.pcc`.
+3. With your target found, add a `UniqueTag` property from the `Actor` class and give it a unique name to ALL the _blocking volumes_ present in the file, EXCEPT the one you found in step 1. You'll be asked if you want to add the new name, click "Yes".
 
-![Figure 80](https://i.imgur.com/VyB1S0l.png)  
-_Figure 80_
+![Figure 80](https://i.imgur.com/eVAxoxm.png)  
+_Figure 80_  
 
 4. Go to the sequence that triggers the _StartConversation_ of your dialogue.
-5. Add 2 `SeqAct_Toggle` objects (from the "Actions" tab), and 2 `BioSeqVar_ObjectFindByTag` objects (from the "Variables" tab).
-6. Connect one `ObjectFindByTag` object to one `Toggle`, and the other one to the other one.
-7. Add the `m_bSearchUniqueTag` and `m_sObjectTagToFind` properties from the `BioSeqVar_ObjectFindByTag` class to both `ObjectFindByTag` objects.
-8. Set the `m_bSearchUniqueTag` properties to true, and put the name of the tag you assigned to your mesh in the `m_sObjectTagToFind` properties. You'll be asked if you want to add the new name, click "Yes".  
+5. Add 2 `SeqAct_Toggle` objects (from the "Actions" tab), and a `BioSeqVar_ObjectFindByTag` object (from the "Variables" tab). as _blocking volumes_ to which you added unique tags.
+6. Connect the `ObjectFindByTag` object (same number as unique tags) to one the `Toggles`.
+7. Add the `m_bSearchUniqueTag` and `m_sObjectTagToFind` properties from the `BioSeqVar_ObjectFindByTag` class to the `ObjectFindByTag` object. Set the `m_bSearchUniqueTag` property to true.
+8. Clone the `ObjectFindByTag` objects to have one per _blocking volume_ to disable.
+9. Set the `m_sObjectTagToFind` properties to the unique tags you've added to the _blocking volumes_. You'll be asked if you want to add the new names, click "Yes". 
+10. Clone all of the `ObjectFindByTag` objects once more to have two sets.
+11. Connect one set to one of the `Toggles` and the other set to the other one.
 
-![Figure 81](https://i.imgur.com/ryMbNgp.jpg)  
+![Figure 81](https://i.imgur.com/e5bugBI.jpg)  
 _Figure 81_  
 
-Right now we've prepared 2 toggles that are going to disable and then reenable the collisions we need. You can toggle as many elements as you need to from the same toggle object, so if you need it, you can add more `BioSeqVar_ObjectFindByTag` objects.
+Right now what we've done is prepare 2 toggles that are going to disable and then reenable all the _blocking volumes_ we need.  
 
-9. Connect the `Out` link of the `StartConversation` object to the `Turn on` input of one of the toggles. 
+12. Connect the `Out` link of the `StartConversation` object to the `Turn on` input of one of the toggles. 
 
-![Figure 82](https://i.imgur.com/yD5M2Lv.jpg)  
+![Figure 82](https://i.imgur.com/oO4JUeL.jpg)  
 _Figure 82_  
 
 In the next steps, we're gonna reroute whatever objects trigger the conversation.  
 
-10. Break the `Output` links of all the nodes that hit the `Play` input of the `StartConversation` object.  
+13. Break the `Output` links of all the nodes that hit the `Play` input of the `StartConversation` object.  
 
-![Figure 83](https://i.imgur.com/iK5cpeJ.jpg)  
+![Figure 83](https://i.imgur.com/qJUQ3ev.jpg)  
 _Figure 83_  
 
-11. Link the `Ouput` links of the nodes you just modified to the `Turn off` input of the free toggle.  
+14. Link the `Ouput` links of the nodes you just modified to the `Turn off` input of the free toggle.  
 
-![Figure 84](https://i.imgur.com/27LDvst.jpg)  
+![Figure 84](https://i.imgur.com/7nXJzlf.jpg)  
 _Figure 84_  
 
-12. Link the `Out` link of the toggle to the `Play` input link of the `StartConversation` object.
+15. Finally, link the `Out` link of the toggle to the `Play` input link of the `StartConversation` object.
 
-![Figure 85](https://i.imgur.com/d3DU9gI.png)  
+![Figure 85](https://i.imgur.com/S5HpPz4.png)  
 _Figure 85_  
 
-And there you go! You can test if you had success by trying to go through the meshes with the debug camera. If it goes right through them it means you had success.  
-This process may require a bit of trial and error. Sometimes the mesh/volume will have the same in another file, sometimes there may be another mesh involved, and so on, but with a bit of patience, it's doable.
+And there you go! You can test if you had success with `toggledebugcamera` command during the conversation and then trying to go through the areas. If it goes right through them it means you had success.  
+The reason we are disabling almost all the _blocking volumes_ is because aside from trial and error, we have no reliable way to know which _blocking volumes_ are the ones that do the trick, so we just do them all.
+This process may require a bit of trial and error. Sometimes the problematic volumes may be in a different file than what you thought, so you may need to repeat some of the steps, but with patience, blood, and tears, it is doable and worth it.
 
 **Small note:** Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
 
