@@ -404,7 +404,7 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
-# Advanced Topics
+# Other Topics
 Here are some topics that are not necessarily complicated, but definitely beyond the basics that were covered before.  
 
 ## Controlling Interpolation
