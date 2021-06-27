@@ -26,9 +26,13 @@ The goal of this guide is to help you understand the basics and not so basics of
     - [Adding the InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-InterpGroupDirector)
     - [Adding the Conversation InterpGroup](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-the-conversation-interpgroup)
     - [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras)
+        - [Dialogue Wheel with Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-switch-camera)
+        - [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera)
     - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
+        - [Linear Camera Motion with Dedicated Tool](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-dedicated-tool)
+        - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Editing While Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-running)
@@ -801,7 +805,7 @@ This process may require a bit of trial and error. Sometimes the mesh/volume wil
 During your camera modding journey you may come across a situation where you'll want a linear camera movement to span multiple _InterpDatas_. There are two solutions to have it be precise and smooth.
 
 ### Linear Camera Motion with Dedicated Tool
-The first method is through the **Mass Effect Camera Motion Calculator** tool. It is a small external tool I built that asks you for information regarding what you want to do, and then calculates and tells you where and what values to set.  
+One method is to use the **Mass Effect Camera Motion Calculator** tool. It is a small external tool I built that asks you for information regarding what you want to do, and then calculates and tells you where and what values to set.  
 You can download it from the GitHub repo: [https://github.com/Exkywor/MECamMotionCalc/releases](https://github.com/Exkywor/MECamMotionCalc/releases).  
 
 After downloading it, double-click _MECamCalc.exe_ and a terminal window will launch. There you'll be prompted to input the required information to calculate the values.  
@@ -865,7 +869,10 @@ Press Enter to exit the program
 
 Then it is just a matter of adding the resulting values in the indicated places.  
 
-**Important note:** As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.
+**Important note:** As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.  
+
+### Linear Camera Motion with Remote Camera
+The second method is with the technique used in the [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera) section.
 
 # Miscellaneous
 ## Setting up the Coalesced for Camera Editing
