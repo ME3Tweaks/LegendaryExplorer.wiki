@@ -18,4 +18,4 @@ LE = Legendary Edition (LE1/LE2/LE3)
 MEM = Mass Effect Modder (texture installer)
   - MEM has two versions: < 500 and >= 500
       - < 500: Original Trilogy
-      - >= 500: Legendary Edition
+      - \>= 500: Legendary Edition
