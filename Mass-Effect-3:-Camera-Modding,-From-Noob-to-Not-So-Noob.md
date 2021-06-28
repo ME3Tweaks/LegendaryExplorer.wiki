@@ -51,8 +51,8 @@ _Animcutscenes_ are cinematic situations, done in-game, where the player has no 
 _BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _Ambient conversations_, where no camera work happens, or enter into _Conversation mode_, where camera work does happen.  
 
 In _BioConversations_ there are three types of cameras:
-1. _Switch Cameras_: These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be directly manipulated, but you can select which "angles" to use, so they provide a quick and simple solution for camera work.  
-2. _Matinee Cameras_: These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
+1. **Switch Cameras:** These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be directly manipulated, but you can select which "angles" to use, so they provide a quick and simple solution for camera work.  
+2. **Matinee Cameras:** These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
 3. **Behavior cameras:** If in a conversation there is no _BioStage_ (more on them later), or the _BioStage_ has no valid _Switch Camera_, or there is no _BioStage_ nor _Matinee Camera_, _Behavior cameras_ will be used. These are cameras automatically created by the game to show the appropriate things. We have no control over them at all. 
 
 ## Opening the _InterpData_
@@ -282,8 +282,8 @@ Here you have to set the last number of the _switch camera_ name, with the cavea
 Usually, a _Reply Node_ will look from the _BioStage_ node of whoever is the owner of the conversation, to the _BioStage_ node of whoever is the listener (usually the Player); while an _Entry Node_ will usually look from the _BioStage_ node of whoever is the listener (usually the Player), to the _BioStage_ node of whoever is the owner.  
 
 # Matinee Cameras
-This type is the one for which you can control their position, rotation, and FOV.  
-To get a bit more of a technical understanding, _matinee cameras_ are actors, just like the player or any of the actors that appear in a conversation, but without a mesh. So, you can control their position and rotation and then "look through their eyes".  
+This type of camera is the one for which you can control their position, rotation, and FOV.  
+To get a bit more of a technical understanding, _matinee cameras_ are actors, just like the player or any of the actors that appear in a conversation, but without a visible mesh. So, you can control their position and rotation and then "look through their eyes".  
 What we're gonna explore is how to control them from and during our _InterpDatas_ (their position, rotation, and FOV, get reset after the _InterpData_ ends).  
 
 While you can switch to different _switch cameras_ (pun intended) from a single track in the _Conversation InterpGroup_, for each _matinee camera_ you want to use you'll need a new _Camera InterpGroup_. We'll cover how to add new ones in the [Ading a new Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-new-matinee-camera) section, and right now will limit ourselves to work with only existing _Camera InterpGroups_.  
@@ -294,7 +294,7 @@ Opening an _InterpData_ that contains a _matinee camera_ and its group, the foll
 _Figure 21_
 
 1. **m_nmSFXFindActor:** The _matinee camera_ actor's tag name. In simple words, the name of the _matinee camera_ to control.
-2. **GroupName:** The name of the _InterpGroup_. It's good practice to keep it the same as the _matinee camera_ name to avoid future confusion.
+2. **GroupName:** The name of the _InterpGroup_. It's good practice to keep it the same as the _matinee camera_ name to avoid future confusion, but it can be different from the actor.
 3. **The InterpTrackMove track:** The track that controls the position and rotation of the camera.
 4. **The FOVAngle track:** The track that controls the Field of View _(FOV)_ of the camera.
 
@@ -324,7 +324,7 @@ _Figure 24_
 - The `InVal` controls when the Item happens in the timeline.
 - The `Outval` contains the `X, Y, and Z` rotational values. The `X` value is the rotation along the **Roll** axis, the `Y` value is the rotation along the **Pitch** axis, and the `Z` value is the rotation along the **Yaw** axis.  
 
-![Figure 25](https://i.imgur.com/YSLAmAt.png)  
+![Figure 25](https://i.imgur.com/RAahi1T.png)  
 _Figure 25_  
 
 3. **LookupTrack:** This track adds the keys to the timeline.  
@@ -335,11 +335,11 @@ _Figure 26_
 - `Time` is where you set at what time to add the key.  
 Without the keys in this track, you won't see any keys. For every key in the `PosTrack` or `EulerTrack` there must be a corresponding one here. Make sure the number of them and times match with each other.  
 
-**IMPORTANT NOTE:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...  
+**Important note:** DO NOT, I repeat, DO NOT add a name in the `GroupName` property of an Item in the `LookupTrack`. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...  
 
-Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the `InVal` (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are independent and not subject to these observations.  
+Make sure that if you add a new array key in the _InterpTrackMove_, that is, to either the _PosTrack, EulerTrack,_ or _LookupTrack,_ you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the `InVal` (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The _FOV, DoF,_ and _InterpTrackDirector_ tracks are not subject to these observations.  
 
-If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values.  
+If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values. The game will then move the camera from one position to the other one.  
 
 **A small caveat about rotation:** If you're trying to set a small rotation from something like 355° to 5°, which should be a 10° turn, tweak it to be from -5° to 5°. A turn from 355° to 5° will actually translate to a 350° turn, which is probably not what you want.
 
@@ -348,19 +348,19 @@ When editing the _matinee camera's_ position and rotation, you could try setting
 
 First of all, make sure you have tweaked your _Coalesced_ file to allow for mouse control during _conversation mode_, as explained in the [Setting Up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing) section.  
 
-With that set-up, launch Mass Effect 3 and get into the conversation you want to edit.  
+With that set-up, go into the conversation you want to edit.  
 You'd probably want to pause the conversation with `playersonly` when the camera you want to edit is active.  
-With the game paused, type `toggleflycam` into the console, and then `profile camera`. Now the game is paused, you have control of the fly camera, and you are able to see the camera's position and rotation in the HUD:
+With the game paused, type `toggleflycam` into the console, and then `profile camera`. Now the game is paused, you have control of the flycam, and you are able to see the camera's position and rotation in the HUD:
 
 ![Figure 27](https://i.imgur.com/qxV9XMq.jpg)  
 _Figure 27_  
 
 Surrounded by colored boxes, you have the following information:  
-- **Rotation:** The rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**. These values are in unreal degrees, where _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool in the latest **ME3Explorer** build, which has a built-in converter between degrees and unreal degrees.  
+- **Rotation:** The rotation of the camera in **Y, Z, X** form. The first value is the **Y** value, the second the **Z**, and the third the **X**. These values are in unreal degrees, where _1_ degree equals _182.04_ unreal degrees, so it's easy to convert them back and forth. You can also use the **Hex Converter** tool, which has a built-in converter between degrees and unreal degrees.  
 If when trying to find the rotation of a camera, you convert the unreal degrees to normal degrees and find that the values go outside the 360/-360 range, take that value, divide it by 360, and use the remainder as the value. This is the same as doing `yourVal modulo 360`. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated the camera more than once and leads to crazy spinning, which in this case is not a good trick.  
 - **Position**: The position of the camera in **X, Y, Z** form.  
 - **FOV**: The current FOV. You can change the camera's FOV by typing `fov [0-n]` into the console. Sadly, this does not display the proper value when in flycam mode, so you need to write down which value you changed the FOV to.  
-To reset the FOV to be controlled by the game normally, type `fov 0`.  
+To reset the FOV to be controlled by the game, type `fov 0`.  
 
 It may be the case that you'll get positional values from the flycam that are much higher than what's displayed by the _InterpTrackMove_, like in this case:  
 
@@ -378,7 +378,7 @@ This will open the **Sequence Editor** and display the appropriate _Interp_. (Yo
 ![Figure 30](https://i.imgur.com/QZBsDsn.jpg)  
 _Figure 30_
 
-Now follow the line coming into the **Anchor** link to its source object, which in this case is the `ST_End001_Shuttle_Down_M` _BioStage_, then search for the object, get its position, and add/subtract it to the values displayed by the profiler.  
+Now follow the line coming into the **Anchor** link to its source object, which in this case is the `ST_End001_Shuttle_Down_M` _BioStage_, then search for the object in the pcc file, get its position, and add/subtract it to the values displayed by the profiler. You could also just unlink the anchor and the _Interp_, but keep an eye out for unintended results.  
 
 ## Field of View
 The Field of View controls how much area the camera is able to capture.  
@@ -398,7 +398,7 @@ _Figure 32_
 2. **OutVal:** The FOV value.
 3. **InterpMode:** The interpolation mode for the item. We'll discuss them in the [Controlling Interpolation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-interpolation) section.
 
-Do note that the items in the _FOVAngle_ track don't necessarily need to be the same amount or match those in the _InterpTrackMove_. You can have the same FOV during multiple cameras, or have multiple FOVs keys during the same camera.  
+Do note that the number of items in the _FOVAngle_ track don't necessarily need to match those in the _InterpTrackMove_, neither do they need to occur at the same time. You can have the same FOV through multiple cameras, or have multiple FOVs through the same camera.  
 
 A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.  
 
