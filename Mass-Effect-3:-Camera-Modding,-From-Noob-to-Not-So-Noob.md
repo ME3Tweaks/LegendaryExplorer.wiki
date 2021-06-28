@@ -939,8 +939,8 @@ Alright, so, the basic QoL we're gonna add in step 5 is this:
 <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>
 <Value type="2">( Name="MouseX", Command="PC_LookX" )</Value>
 <Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>
-<Value type="2">(Name="E", Command="MoveDown")</Value>
-<Value type="2">(Name="Q", Command="MoveUp")</Value>
+<Value type="2">( Name="E", Command="MoveDown" )</Value>
+<Value type="2">( Name="Q", Command="MoveUp" )</Value>
 ```
 
 - In `<Section name="sfxgame.sfxgamemodebase">` paste the following:
@@ -951,8 +951,8 @@ Alright, so, the basic QoL we're gonna add in step 5 is this:
 
 - In `<Section name="sfxgame.sfxgamemodeflycam">` paste the following:
 ```
-<Value type="2">(Name="Q", Command="MoveDown")</Value>
-<Value type="2">(Name="E", Command="MoveUp")</Value>
+<Value type="2">( Name="Q", Command="MoveDown" )</Value>
+<Value type="2">( Name="E", Command="MoveUp" )</Value>
 ```
 
 In the end, it should look like this:  
