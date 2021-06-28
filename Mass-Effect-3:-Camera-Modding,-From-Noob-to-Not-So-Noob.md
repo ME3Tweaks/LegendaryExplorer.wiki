@@ -1,13 +1,12 @@
-### THIS GUIDE IS CURRENTLY UNDERGOING A MAJOR UPDATE
-
 Hello there,  
-The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3. The concepts of this guide are probably applicable to Mass Effect 3 in the Legendary Edition, and for the other games as well, but more testing is required.
+The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3.  
+This guide has been written and tested with Mass Effect 3, but its probably applicable to the Legendary Edition version, and for the other games as well. However, more testing is required.
 
 ## Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-interpdata)
-    - [Add/Remove/Reorder Key/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
+    - [Add/Remove/Reorder Keys/Items in a Track](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#addremovereorder-keysitems-in-a-track)
     - [Changing Values](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#changing-values)
 - [The InterpGroupDirector](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-interpgroupdirector)
     - [Camera Switching](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#camera-switching)
@@ -38,7 +37,7 @@ The goal of this guide is to help you understand the basics and not so basics of
         - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
-    - [Editing While Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-running)
+    - [Editing While the Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#editing-while-the-game-is-running)
 - [Related Guides](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#related-guides)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
@@ -80,7 +79,7 @@ _Figure 2_
 
 A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Other Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#other-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
-## Add/Remove/Reorder Key/Items in a Track
+## Add/Remove/Reorder Keys/Items in a Track
 Through this guide, we'll find multiple times arrays that hold the _Items_ that control things like which camera is active, their position, rotation, and other similar things, like the following:  
 
 ![Figure 3](https://i.imgur.com/PtSkgzJ.png)  
@@ -697,11 +696,11 @@ _Figure 69_
 This happens because of the `NearPlane` property of _switch cameras_. As explained in the section related to them, they have a radius that erode/clip what's inside in order to clear any obstacles, which is the `NearPlane` value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.  
 This problem can happen with a _matinee camera_ during the dialogue wheel, or during a _switch camera_ at any point.
 
-### Clipping during Matinee Cameras
+### Clipping During Matinee Cameras
 If clipping happens during a _matinee camera_ at the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true. You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
 You don't need to switch to the _Conversation_ group in the _InterpGroupDirector_, this will not change your camera but will take care of the clipping.  
 
-### Clipping during Switch Cameras
+### Clipping During Switch Cameras
 If the clipping happens during a normal _InterpData_ or the dialogue wheel, and the camera you have set is a _switch camera_, the solution is to:
 
 1. Add a _SFXInterpTrackSetPlayerNearClipPlane_ track into the _Conversation InterpGroup_.
@@ -1007,7 +1006,7 @@ I also like to add the following key bindings for my most used commands in `<Sec
 <Value type="2">( Name="Zero",Command="slomo 10", Alt=True )</Value>
 ```
 
-## Editing While Game is Running
+## Editing While the Game is Running
 Camera modding is a process that requires a lot of trial and error. If you had to close and reopen the game every time you did an edit, that would be horrible, but thanks to the amazing developers of these tools, that's not the case!  
 All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Manager*. Then, as long as you are directly editing **PCC files** inside the game installation folder, you can save the files and you'll see the changes after you load a save.    
 
