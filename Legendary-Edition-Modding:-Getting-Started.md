@@ -22,3 +22,5 @@ In order to make effective communication about games, ensure you use the correct
 - M3 = ME3Tweaks Mod Manager
 - LEX = Legendary Explorer
 - LEC = Legendary Explorer Core (backend library used by many tools, including LEX)
+- ME3X = ME3Explorer (what LEX as based on)
+- ME3C = ME3ExplorerCore (backend library that LEC was based on)
