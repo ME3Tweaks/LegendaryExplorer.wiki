@@ -24,3 +24,12 @@ In order to make effective communication about games, ensure you use the correct
 - LEC = Legendary Explorer Core (backend library used by many tools, including LEX)
 - ME3X = ME3Explorer (what LEX as based on)
 - ME3C = ME3ExplorerCore (backend library that LEC was based on)
+- Toolset = Legendary Explorer
+
+## Groups
+ - ME3Tweaks
+    - Development group led by Mgamerz
+ - Public Modding Discord
+    - Public discord for developers and users
+ - Workshop
+    - Private discord for modding for vetted developers 
