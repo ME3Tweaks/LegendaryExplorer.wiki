@@ -3,7 +3,7 @@
 Hello there,  
 The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3. The concepts of this guide are probably applicable to Mass Effect 3 in the Legendary Edition, and for the other games as well, but more testing is required.
 
-### Content
+## Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
     - [Types of Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#types-of-cameras)
     - [Opening the InterpData](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#opening-the-interpdata)
@@ -29,6 +29,8 @@ The goal of this guide is to help you understand the basics and not so basics of
         - [Dialogue Wheel with Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-switch-camera)
         - [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera)
     - [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping)
+        - [Clipping During Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#clipping-during-matinee-cameras)
+        - [Clipping During Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#clipping-during-switch-cameras)
     - [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage)
         - [Disabling Blocking Volumes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#disabling-blocking-volumes)
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
@@ -37,7 +39,9 @@ The goal of this guide is to help you understand the basics and not so basics of
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Editing While Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#doing-edits-while-game-is-running)
+- [Related Guides](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#related-guides)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
+
 
 # The Basic Concepts
 Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
@@ -929,7 +933,7 @@ If you've never edited the _Coalesced_ files, you can do so with the **Coalesced
 
 You can leave the coalesced folder that was created at the beginning, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
 
-Alright, so, the basic QoL we're gonna add in step 5 is this:
+The basic QoL lines we're gonna add in step 5 are these:
 
 - In `<Section name="sfxgame.sfxgamemodeconversation">` paste the following:  
 ```
@@ -1004,6 +1008,21 @@ I also like to add the following key bindings for my most used commands in `<Sec
 ```
 
 ## Editing While Game is Running
+Camera modding is a process that requires a lot of trial and error. If you had to close and reopen the game every time you did an edit, that would be horrible, but thanks to the amazing developers of these tools, that's not the case!  
+All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Manager*. Then, as long as you are directly editing **PCC files** inside the game installation folder, you can save the files and you'll see the changes after you load a save.    
+
+![Figure 91](https://i.imgur.com/rjEFkJR.jpg)  
+_Figure 91_  
+
+# Related Guides
+These are some guides that you'll probably be interested in for conversation and camera modding:
+- [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor)
+- [Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management)
+- [Mass Effect 3: Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations)
+- [Creating Custom FaceFX using FaceFX Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
 
 # Final Words
-First of all, congratulations if you managed to read this far! Unless you skipped to the end, in which case... I'll be taking those back xD.
+Before ending this guide, I wanted to give special thanks to Lunk/Lunkensko/Linkenski for teaching me pretty much all I know about camera modding. All this knowledge I've shared is just what I've been able to learn from him through what have probably been too many questions. I'm extremely thankful for his help and patience in getting me this far.  
+
+Camera editing is a process that can be frustrating and requires a lot of patience at times, but the results are worth it. My only hope is that this guide helps you accomplish whatever vision you've set for your mod.  
+Happy modding!  
