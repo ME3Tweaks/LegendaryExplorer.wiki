@@ -587,14 +587,14 @@ _Figure 55_
 ## Controlling Dialogue Wheel Cameras
 You've set your beautiful _matinee camera_ shots, used the right _switch cameras_, and created a nice flow and pacing of the shots. However, as soon as your conversation hits a dialogue wheel everything goes down the drain with an ugly camera angle. How can you fix this? This is the question we'll be answering in this section.  
 
-The basic gist of how dialogue wheels work is that you have **Dialogue Node A (DNA)**, which plays **_InterpData A_**. This **DNA** then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of _InterpData A_ and will be in this state until you select a dialogue choice, in which case it will proceed to play the _InterpData_ associated with your dialogue choice.  
-So, while it's waiting for you to choose, the game will automatically select an available _switch camera_ that it thinks will work the best.  
+The basic gist of how dialogue wheels work is that, for example, you have **Dialogue Node A (DNA)**, which plays **_InterpData A_**. This **DNA** then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of _InterpData A_ and will be in this state until you select a dialogue choice, in which case it will proceed to play the _InterpData_ associated with your dialogue choice.  
+While it's waiting for you to choose, the game will automatically select an available _switch camera_ that it thinks will work the best.  
 Here's a visual explanation viewed in the **Dialogue Editor**:  
 
 ![Figure 56](https://i.imgur.com/LDlDXeO.jpg)  
 _Figure 56_
 
-Now, to control the camera that plays during the dialogue wheel limbo there are two options:
+To control the camera that plays during the dialogue wheel limbo there are two options:
 - Use _switch cameras_, which is the simplest method, but again, you're limited by the preset cameras.
 - Use a _matinee camera_, which is a bit more involved, but gives you the most control.
 
@@ -604,7 +604,7 @@ This method is very simple: Go to **_InterpData A_**, add a _switch camera_ righ
 ![Figure 57](https://i.imgur.com/1sFoc6y.jpg)  
 _Figure 57_
 
-This tells the game to use that camera for whatever it does next, which in our case is the dialogue wheel. Setting the `bUseForNextCamera` to true also makes it so the game ignores the key for the _InterpData_ it's inside of. If you placed it a bit before the ending of it or earlier, the game would not switch to that camera, but setting it at the end makes it easier to know what it's for just by looking at the timeline.  
+This tells the game to use that camera for whatever it does next, which in our case is the dialogue wheel. Setting the `bUseForNextCamera` to true also makes it so the game ignores that key for the _InterpData_ it's inside of. So if you placed it a bit before the ending of it or earlier, the game will not switch to it. However, setting it at the end makes it easier to know what it's for just by looking at the timeline.  
 
 If you want to use a custom angle though, or for some reason this method is not taking effect (which happens sometimes for some reason, and the solution is to create a whole new _InterpData_), you can use a _matinee camera_ for the dialogue wheel.
 
@@ -612,19 +612,19 @@ If you want to use a custom angle though, or for some reason this method is not 
 Since this method is a bit more involved, let's put hands to work and the explanation of what exactly it is doing will come a bit later.  
 
 1. From the **Dialogue Editor** open in the **Sequence Editor** the dialogue node that triggers the wheel or just open the file directly in the **Sequence Editor** and look for the appropriate _Interp_.  
-2. From the **Sequence Object Toolbox** add 2 `SeqAct_Interp` and 2 `InterpData` objects (double click on them in the toolbox).  
+2. From the **Sequence Object Toolbox** add 2 `SeqAct_Interp` and 2 `InterpData` objects _(double click on them in the toolbox)_.  
 
 ![Figure 58](https://i.imgur.com/fY9JX1q.jpg)  
 _Figure 58_  
 
-3. Connect the created `InterpData` objects into the `Data` **Variable Links** of the `SeqAct_Interps`.
-4. Click on one of the `SeqAct_Interps, then on _Interpreter_ add a new array element to the `VariableLinks` array.
+3. Connect the created `InterpData` objects into the `Data` **Variable Links** of the `Interps`.
+4. Click on one of the `Interps`, then on _Interpreter_ add a new array element to the `VariableLinks` array.
 5. Go to the newly added array element, and set its `LinkDesc` to the name of the _matinee camera_ you're gonna use.  
 
 ![Figure 59](https://i.imgur.com/enrRVNr.png)  
 _Figure 59_  
 
-6. In the same `SeqAct_Interp`, add the `bClientSideOnly, bLooping,` and `bRewindOnPlay` properties from the `SeqAct_Interp` class.  
+6. In the same `Interp`, add the `bClientSideOnly, bLooping,` and `bRewindOnPlay` properties from the `SeqAct_Interp` class.  
 
 ![Figure 60](https://i.imgur.com/hzLapFX.png)  
 _Figure 60_  
@@ -636,42 +636,43 @@ _Figure 61_
 
 - OPTIONAL:  Remove the `OutputLinks` property to get a neater look since we won't need it.
 
-8. Repeat steps 4 to 7 for the other `SeqAct_Interp`.
+8. Repeat **steps 4** to **7** for the other `Interp`.
 9. Add the `InterpLength` property from the `InterpData` class to both _InterpDatas_, and then set said properties to how long you want them to last. They will loop and restart after the end.  
 
 ![Figure 61.5](https://i.imgur.com/Uj4S0vW.png)  
 _Figure 61.5_  
 
-10. Add to both `SeqAct_Interps` a `m_aObjComment` property from the `SequenceObject` class. And add a new array element to the property of both after you add it.
-11. Set the comment of one of the `SeqAct_Interps` to something like "WheelDirector", and set the other one to "WheelCam" or something more distinctive if you plan to use different cameras for different wheels. This is merely for visual purposes.  
+10. Add to both `Interps` a `m_aObjComment` property from the `SequenceObject` class, and add a new array element to the property of both afterward.
+11. Set the comment of one of the `Interps` to something like "WheelDirector", and set the other one to "WheelCam" or something more distinctive, if you plan to use different cameras for different wheels. This is merely for visual purposes.  
 
 ![Figure 62](https://i.imgur.com/1w0zoIQ.png)  
 _Figure 62_  
 
 12. Right-click the _InterpData_ linked to the "WheelDirector" and select "Open in InterpViewer".
 13. Inside the _InterpData_ add an `InterpGroupDirector` with its respective tracks.
-14. Add a new _Camera InterpGroup_, using the same camera name as in step 5. DO NOT add any track to this. This group will be empty.
+14. Add a new _Camera InterpGroup_, using the same camera name as in **step 5**. DO NOT add any track to it. This group will be empty.
 15. Add a key in the _InterpTrackDirector_ to target the _Camera InterpGroup` you created. You can also add and set the DOF.  
 
 ![Figure 63](https://i.imgur.com/TBPIQfe.jpg)  
 _Figure 63_
 
-16. Close the **InterpViewer**. Right-click on the _InterData_ linked to the "WheelCam" and open it with the **InterpViewer**.
-17. Add a new _Camera InterpGroup_, using the same camera name as in steps 5 and 14. This time do add all its required _InterpTracks_ and properties.  
+16. Right-click on the _InterData_ linked to the "WheelCam" and open it with the **InterpViewer**.
+17. Add a new _Camera InterpGroup_, using the same camera name as in **steps 5** and **14**. This time do add all its required _InterpTracks_ and properties.  
 
 ![Figure 64](https://i.imgur.com/jd3GyB8.jpg)  
 
 18. Set any of the position and rotation values you want, but make sure that if you add movement, said movement ends in the same position it began, or else the camera is gonna jump since this movement will be looping.  
 
 Alright, we're almost done and so far so good. Why we've placed the _InterpGroupDirector_ and the camera _InterpGroup_ in separate places will come at the end.  
+
 Before we proceed to the next steps, allow me to explain what the sequence for a conversation _Interp_ is:  
 
 ![Figure 65](https://i.imgur.com/LTvKzvP.png)  
 _Figure 65_  
 
-When a dialogue node in the conversation (as seen in the **Dialogue Editor**) is reached, it triggers the `BioSeqEvt_ConvNode` that references it in the sequence, this is marked by "Start" in _Figure 65_. This in turn triggers the `Play` input of an _Interp_, which starts playing whatever is in its related _InterpData_. Then, when the _InterpData_ ends, the _BioSeqAct_EndCurrentConvNode_ is triggered, marked by "End" in _Figure 65_, which ends the dialogue node so the game can proceed to the next thing, in our case the dialogue wheel.  
+When a dialogue node in the conversation (as seen in the **Dialogue Editor**) is reached, it triggers the `BioSeqEvt_ConvNode` that references it in the sequence, this is marked by "Start" in _Figure 65_. This in turn triggers the `Play` input of an _Interp_, which starts playing whatever is in its related _InterpData_. Then, when the _InterpData_ ends, the _BioSeqAct_EndCurrentConvNode_ is triggered, marked by "End" in _Figure 65_, which ends the dialogue node so the game can proceed to the next thing, which in our case is the dialogue wheel.  
 
-What we are going to do to control tell the game to use our _matinee camera_ for the wheel is to start playing the _Interps_ we set before right after the _InterpData_ that triggers the wheel ends, and then stop them whenever a branch starts.
+What we are going to do to tell the game to use our _matinee camera_ for the wheel is to start playing the _Interps_ we set before right after the _InterpData_ that triggers the wheel ends, and then stop them whenever a branch starts:
 
 19. Select the `EndCurrentConvNode` of the _Interp_ that triggers the branches (not the one from the branches themselves), and add the `OutputLinks` property from the `SequenceOp` class.  
 
@@ -690,10 +691,11 @@ _Figure 68_
 
 And that's it! Now your dialogue wheel will use your _matinee camera_. This does look like quite a lot of steps, but once you get the hang of it it's not too difficult.  
 
-Going back to answering why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_, it is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in steps 4-8 and 17, while reusing the same director _InterpData_.  
-The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in step 20, as long as it has the camera group.  
+Going back to answering why the _InterpGroupDirector_ and the actual camera _InterpGroup_ are in separate _InterpDatas_, it is so that if later you want to have a different camera angle for another wheel, you can create a new _InterpData_ as in **steps 4-8** and **17**, while reusing the same director _InterpData_.  
+The director is always targeting the same camera group, in our example `Cam1`, but the actual values of that camera are in a "remote" _InterpData_. So which values get used just depends on which camera _InterpData_ you trigger in **step 20**, as long as it has the camera group name.  
 Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.  
-And remember, you need to start them by the end of the branching _Interp_, and you need to stop them by each start of the different branches.
+
+Remember, you need to start them by with the end of the branching _Interp_, and you need to stop them with each start of the different branches.
 
 ## Dealing with Camera Clipping
 You are casually going through your conversation and then you get scared the heck out of by this:  
@@ -701,18 +703,20 @@ You are casually going through your conversation and then you get scared the hec
 ![Figure 69](https://i.imgur.com/X1NFzX1.jpg)  
 _Figure 69_  
 
-This happens because of the `NearPlane` property of _switch cameras_. As explained in the section related to them, they have a radius that erode/clip what's inside in order to clear any obstacles, which is the `NearPlane` value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.  
-This problem can happen with a _matinee camera_ during the dialogue wheel, or during a _switch camera_ at any point.
+This happens because of the `NearPlane` property of _switch cameras_. As explained in the section related to them, they have a radius that erodes/clips what's inside in order to clear any obstacles, which is the `NearPlane` value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.  
+This can happen with a _matinee camera_ during the dialogue wheel, or during a _switch camera_ at any point.
 
 ### Clipping During Matinee Cameras
-If clipping happens during a _matinee camera_ at the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true. You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
+If clipping happens during a _matinee camera_ at the dialogue wheel, the solution is to go to the _InterpData_ that triggers the dialogue wheel and add a _switch camera_ that has a low `NearPlane` to it, with the `bUseForNextCamera` property set to true.  
+You can go to the [Choosing a Switch Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#choosing-a-switch-camera) section to learn how to know the `NearPlane` values of the cameras.  
+
 You don't need to switch to the _Conversation_ group in the _InterpGroupDirector_, this will not change your camera but will take care of the clipping.  
 
 ### Clipping During Switch Cameras
 If the clipping happens during a normal _InterpData_ or the dialogue wheel, and the camera you have set is a _switch camera_, the solution is to:
 
 1. Add a _SFXInterpTrackSetPlayerNearClipPlane_ track into the _Conversation InterpGroup_.
-2. Add an array element to the `m_aNearClipKeyData`. Its `m_fValue` default value will be 0, which is what we want to override the _switch camera's_ `NearPlane` property. Don't forget to also add an array element to the `m_aTrackKeys` array.  
+2. Add an element to the `m_aNearClipKeyData` array. Its `m_fValue` default value will be 0, which is what we want in order to override the _switch camera's_ `NearPlane` property. Don't forget to also add an array element to the `m_aTrackKeys` array.  
 
 ![Figure 70](https://i.imgur.com/Muktp3Y.jpg)  
 _Figure 70_  
@@ -720,26 +724,26 @@ _Figure 70_
 ## Adding a BioStage
 If you've found out that your conversation lacks a _BioStage_, follow these steps to add one:
 
-1. First you gotta figure out which stage to use, so open the **Asset Database**. You may need to generate the database if this is your first time using the tool.
+1. First you gotta figure out which stage to use, so open the **Asset Database**. You may need to generate a new database if this is your first time using the tool.
 2. Go to the "Meshes" tab, and look into the meshes that begin with "ST_", these are the _BioStages_. Make sure to toggle on `Wireframe` and `Toggle Mesh Rendering`.
-3. Once you've found a _BioStage_ you think will work, right-click any of the files listed on the "Usages" column on the right, and select "Open Usage".  This will open a pcc file that contains the _BioStage_.  
+3. Once you've found a _BioStage_ you think will work, right-click any of the files listed on the "Usages" column on the right, and select "Open Usage".  This will open the pcc file that contains the _BioStage_ in the **Package Editor**.  
 
 ![Figure 71](https://i.imgur.com/stX3pj6.jpg)  
 _Figure 71_  
 
 4. In the opened filed, look for the _BioStage_ object inside `TheWorld.PersistentLevel`.
-5. Open the pcc file that contains the `StartConversation` object that triggers the dialogue, and expand its `PersistentLevel`.  
+5. Open the pcc file that contains the `StartConversation` object that triggers the dialogue in the **Package Editor*, and go to its `PersistentLevel`.  
 
 ![Figure 72](https://i.imgur.com/mwdASBq.png)  
 _Figure 72_  
 
-6. Drag and drop the _BioStage_ object from one file into the `PersistenLevel` of the file you want to add it to.
+6. Drag and drop the _BioStage_ object from the "donor" file into the `PersistenLevel` of the file you want to add it to.
 7. In the "Package porting options" window that will pop up, click "Clone All References (Experimental)".  
 
 ![Figure 73](https://i.imgur.com/CBY4hac.jpg)  
 _Figure 73_  
 
-If everything went well, your file should look something like this (remember the export number of the _BioStage_ object:  
+If everything went well, your file should look something like this (remember the export number of the _BioStage_ object):  
 
 ![Figure 74](https://i.imgur.com/j0vLqjK.jpg)  
 _Figure 74_  
@@ -748,48 +752,48 @@ _Figure 74_
 9. From the "Sequence Object Toolbox" add a `SeqVar_Object`.
 10. Add an `ObjValue` property to it from the `SeqVar_Object` class.
 11. Set the value of this property to the export number of the added _BioStage_ object.
-12. Connect the `SeqVar_Object` to the `Stage`varlink of the `StartConversation` object.
-13. Make sure that the `Player` and your other actors are connected to nodes. If you need more nodes or want to change the name of one so it matches the proper node in the _BioStage_ (you'll probably figure this after trial and error), go to the `VarLinks` property of the `StartConversation` object.  
+12. Connect the `SeqVar_Object` to the `Stage` link of the `StartConversation` object.
+13. Make sure that the `Player` and your other actors are connected to nodes. If you need more nodes or want to change the name of one so it matches the ones in the _BioStage_ (you'll probably figure this after trial and error), go to the `VarLinks` property of the `StartConversation` object.  
 
 ![Figure 75](https://i.imgur.com/MExw9PY.jpg)  
 _Figure 75_  
 
 At this point, we've added the _BioStage_ to the file and added it to the sequence so it gets used by the conversation. We still need to place it in the correct location, and make sure it doesn't clash with any _Blocking Volumes_.  
 
-18. Open the game, go where the conversation takes place, then type `showlocation` into the console. This will display the player coordinates, which is where we'll place the _BioStage_, so write down the coordinates. If you can't physically go to where you'll place the _BioStage_, use the flycam with `profile camera` and use the camera position values.  
+14. Open the game, go where the conversation takes place, then type `showlocation` into the console. This will display the player coordinates, which is where we'll place the _BioStage_, so write down the coordinates. If you can't physically go to where you'll place the _BioStage_, use the flycam with `profile camera` and use the camera position values.  
 
 ![Figure 76](https://i.imgur.com/skDZWVy.jpg)  
 _Figure 76_  
 
-19. Go back to the newly added _BioStage_ object in the **Package Editor**, and change the values inside its `Location` property to match the coordinates you got. If it doesn't have a `Rotation` you may want to add it to change its orientation if needs be. Note that this time the rotation values are inputted in normal degrees.  
+15. Go back to the newly added _BioStage_ object in the **Package Editor**, and change the values inside its `Location` property to match the coordinates you got. If it doesn't have a `Rotation` you may want to add it to change its orientation if needs be. Note that this time the rotation values are inputted in normal degrees.  
 
-![Figure 77](https://i.imgur.com/ZuU72Ru.jpg)  
+![Figure 77](https://i.imgur.com/NAIwMu4.jpg)  
 _Figure 77_  
 
-20. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation. You may also try placing the actors in different nodes, as mentioned in step 13.
+16. Load the conversation and make any necessary adjustments to the _BioStage's_ location and rotation. You may also try placing the actors in different nodes, as mentioned in **step 13**.
 
-Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes, which is in the next section.  
+Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or having weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes, which is discussed in the next section.  
 
 ### Disabling Blocking Volumes
-The steps to identify the involved meshes/volumes and disable them is as follows: 
+The steps to identify the involved meshes/volumes and disable them is as follow: 
 1. Go right beside the mesh/are that's causing trouble, then type `profile pawn self` into the console. This will display information related to the player pawn, but most importantly, what you are standing on. If it says anything besides "BlockingVolume..." you can ignore it, but if it is a _blocking volume_ write down its name. 
 
 ![Figure 78](https://i.imgur.com/0tEX4Ne.jpg)  
 _Figure 78_  
 
-2. Finding which file contains the _blocking volume_ takes a little bit of patience. However, they are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `BlockingVolume_0` happens to be inside `BioA_End001_460Command.pcc`.
-3. With your target found, add a `UniqueTag` property from the `Actor` class and give it a unique name to ALL the _blocking volumes_ present in the file, EXCEPT the one you found in step 1. You'll be asked if you want to add the new name, click "Yes".
+2. Finding which file contains the _blocking volume_ takes a little bit of patience. They are usually located under `TheWorld.PersistentLevel` in `BioA` files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in `BioD_End001_481HubQuarians.pcc` in the command room, and `BlockingVolume_0` happens to be inside `BioA_End001_460Command.pcc`.
+3. With your target found, add a `UniqueTag` property from the `Actor` class to ALL the _blocking volumes_ present in the file, EXCEPT the one you found in **step 1**, then give them unique names.  You'll be asked if you want to add the new names, click "Yes".
 
 ![Figure 80](https://i.imgur.com/eVAxoxm.png)  
 _Figure 80_  
 
 4. Go to the sequence that triggers the _StartConversation_ of your dialogue.
-5. Add 2 `SeqAct_Toggle` objects (from the "Actions" tab), and a `BioSeqVar_ObjectFindByTag` object (from the "Variables" tab). as _blocking volumes_ to which you added unique tags.
+5. Add 2 `SeqAct_Toggle` objects (from the "Actions" tab), and a `BioSeqVar_ObjectFindByTag` object (from the "Variables" tab).
 6. Connect the `ObjectFindByTag` object (same number as unique tags) to one the `Toggles`.
 7. Add the `m_bSearchUniqueTag` and `m_sObjectTagToFind` properties from the `BioSeqVar_ObjectFindByTag` class to the `ObjectFindByTag` object. Set the `m_bSearchUniqueTag` property to true.
 8. Clone the `ObjectFindByTag` objects to have one per _blocking volume_ to disable.
-9. Set the `m_sObjectTagToFind` properties to the unique tags you've added to the _blocking volumes_. You'll be asked if you want to add the new names, click "Yes". 
-10. Clone all of the `ObjectFindByTag` objects once more to have two sets.
+9. Set the `m_sObjectTagToFind` properties to the unique tags you added to the _blocking volumes_. You'll be asked if you want to add the new names, click "Yes". 
+10. Clone each of all the `ObjectFindByTag` objects once, resulting in having two sets.
 11. Connect one set to one of the `Toggles` and the other set to the other one.
 
 ![Figure 81](https://i.imgur.com/e5bugBI.jpg)  
@@ -819,9 +823,9 @@ _Figure 84_
 ![Figure 85](https://i.imgur.com/S5HpPz4.png)  
 _Figure 85_  
 
-And there you go! You can test if you had success with `toggledebugcamera` command during the conversation and then trying to go through the areas. If it goes right through them it means you had success.  
-The reason we are disabling almost all the _blocking volumes_ is because aside from trial and error, we have no reliable way to know which _blocking volumes_ are the ones that do the trick, so we just do them all.
-This process may require a bit of trial and error. Sometimes the problematic volumes may be in a different file than what you thought, so you may need to repeat some of the steps, but with patience, blood, and tears, it is doable and worth it.
+You can now test if you had success with the `toggledebugcamera` command during the conversation, and then trying to go through the areas. If it goes right through them it means you had success.  
+The reason we are disabling almost all the _blocking volumes_ is because aside from trial and error, we have no reliable way to know which _blocking volumes_ are the ones that do the trick, so we just do disable almost all of them.
+Sometimes the problematic volumes may be in a different file than what you thought, so you may need to repeat some of the steps. With patience, blood, and tears, this is doable and worth it.
 
 **Small note:** Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.  
 
@@ -896,7 +900,7 @@ Then it is just a matter of adding the resulting values in the indicated places.
 **Important note:** As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.  
 
 ### Linear Camera Motion with Remote Camera
-The other method is doing something similar to the technique used in the [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera) section, so this section will assume you're familiar with it.
+The other method is doing something similar to the technique used in the [Dialogue Wheel with Matinee Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dialogue-wheel-with-matinee-camera) section, so we'll assume you're familiar with it.
 
 First, create empty camera groups in all the _InterpDatas_ the motion will span, and then target them with their _InterpTrackDirectors_.  
 
@@ -908,39 +912,37 @@ Then, open the sequence containing the _InterpData_, and add a new _SeqAct_Inter
 ![Figure 87](https://i.imgur.com/q8dTRLF.jpg)  
 _Figure 87_  
 
-Now open the newly created _InterpData_, add a new camera group with the same name as the one you're targeting inside your normal _InterpDatas_, and then add the appropriate tracks and the motion you want it to do.  
+Open the newly created _InterpData_, add a new camera group with the same name as the one you're targeting inside your normal _InterpDatas_, and then add the appropriate tracks and the motion you want it to do.  
 
 ![Figure 88](https://i.imgur.com/oZX84Fb.jpg)  
 _Figure 88_  
 
-The last thing to do is to connect the `ConvNode` of the first _Interp_ of the motion to the `Play` input of the custom _Interp_, and the `Completed` and `Reversed` outputs of the last _Interp_ of the motion to the `Stop` input of the custom _Interp_. This sets the remote camera to start playing at the first _Interp_, continue playing, and only stop once you reach the end of the last _Interp_ that you want the motion to span.  
+The last thing to do is to connect the `ConvNode` of the first _Interp_ of the motion to the `Play` input of the remote camera _Interp_, and the `Completed` and `Reversed` outputs of the last _Interp_ of the motion to the `Stop` input of the remote camera _Interp_. This sets the remote camera to start playing at the first _Interp_, continue playing, and only stop once you reach the end of the last _Interp_ that you want the motion to span.  
 
 ![Figure 89](https://i.imgur.com/QTvZLFI.jpg)  
 _Figure 89_  
 
-This method is more flexible and elegant but a bit more complicated to set up, while the previous method is simpler but less flexible and elegant.
-
 # Miscellaneous  
-Here are some topics that are useful for the camera modding process, but are definitely tangential to the main ones.
+Here are some topics that are useful for the camera modding process, but are definitely tangential.
 
 ## Setting up the Coalesced for Camera Editing  
-By default, the game lacks certain QoL features for camera modding, like moving the up or down or move the view with the mouse with the flycamera. We'll add the needed functionality via editing the _BioInput_ of the _Coalesced_ file, and then I'll suggest some very useful keybindings to add.  
+By default, the game lacks certain QoL features for camera modding, like moving the flycam up or down or controlling its view with the mouse. We'll add the needed functionality via editing the _BioInput_ of the _Coalesced_ file, and then I'll suggest some keybindings I also find useful to add.  
 
 If you've never edited the _Coalesced_ files, you can do so with the **Coalesced Editor** tool from ME3Explorer. The basic process is as follows:  
 
 1. Launch the tool.
-2. Next to Source, click "Browse", and navigate to and select your game's **Coalesced.bin**. It should be under `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin`
+2. Next to "Source", click "Browse", and navigate to and select your game's **Coalesced.bin**. It should be under `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin`
 3. Click on "Convert".
 4. Go to the folder where the Coalesced was converted, if you didn't change anything it should be `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced`, and open the _BioInput.xml_ file.  
 5. **HERE'S WHERE YOU ADD THE THINGS WE'LL SEE IN A BIT.**
 6. Save the file.
-7. Go back to the **Coalesced Editor**, click "Browse" next to Source again and navigate to and select _Coalesced.xml_. It's inside the same folder as the _BioInput.xml_.
-8. For Destination, choose the path where the original `Coalesced.bin` was. `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\`.
+7. Go back to the **Coalesced Editor**, click "Browse" next to Source again and navigate to and select _Coalesced.xml_. It's inside the same folder as _BioInput.xml_.
+8. For "Destination", choose the path where the original `Coalesced.bin` was. `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\`.
 9. Click "Convert".
 
-You can leave the coalesced folder that was created at the beginning, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
+You can leave the coalesced folder that was created, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
 
-The basic QoL lines we're gonna add in step 5 are these:
+The basic QoL lines we're gonna add in **step 5** are these:
 
 - In `<Section name="sfxgame.sfxgamemodeconversation">` paste the following:  
 ```
@@ -956,8 +958,8 @@ The basic QoL lines we're gonna add in step 5 are these:
 
 - In `<Section name="sfxgame.sfxgamemodebase">` paste the following:
 ```
-<Value type="2">( Name="MoveUp",Command="Axis aUp Speed=0.75" )</Value>
-<Value type="2">( Name="MoveDown",Command="Axis aUp Speed=-0.75" )</Value>
+<Value type="2">( Name="MoveUp", Command="Axis aUp Speed=0.75" )</Value>
+<Value type="2">( Name="MoveDown", Command="Axis aUp Speed=-0.75" )</Value>
 ```
 
 - In `<Section name="sfxgame.sfxgamemodeflycam">` paste the following:
@@ -1016,6 +1018,7 @@ I also like to add the following key bindings for my most used commands in `<Sec
 
 ## Editing While the Game is Running
 Camera modding is a process that requires a lot of trial and error. If you had to close and reopen the game every time you did an edit, that would be horrible, but thanks to the amazing developers of these tools, that's not the case!  
+
 All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Manager*. Then, as long as you are directly editing **PCC files** inside the game installation folder, you can save the files and you'll see the changes after you load a save.    
 
 ![Figure 91](https://i.imgur.com/rjEFkJR.jpg)  
@@ -1029,7 +1032,7 @@ These are some guides that you'll probably be interested in for conversation and
 - [Creating Custom FaceFX using FaceFX Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
 
 # Final Words
-Before ending this guide, I wanted to give special thanks to Lunk/Lunkensko/Linkenski for teaching me pretty much all I know about camera modding. All this knowledge I've shared is just what I've been able to learn from him through what have probably been too many questions. I'm extremely thankful for his help and patience in getting me this far.  
+Before ending this, I want to give special thanks to Lunk/Lunkensko/Linkenski for teaching me pretty much all I know about camera modding. All this knowledge I've shared is just what I've been able to learn from him through what have probably been too many questions. I'm extremely thankful for his help and patience in getting me this far.  
 
 Camera editing is a process that can be frustrating and requires a lot of patience at times, but the results are worth it. My only hope is that this guide helps you accomplish whatever vision you've set for your mod.  
 Happy modding!  
