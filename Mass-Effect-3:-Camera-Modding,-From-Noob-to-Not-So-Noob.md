@@ -909,32 +909,56 @@ _Figure 89_
 
 This method is more flexible and elegant but a bit more complicated to set up, while the previous method is simpler but less flexible and elegant.
 
-# Miscellaneous
-## Setting up the Coalesced for Camera Editing
-Before going in-game, we need to add a couple of keybindings to the _BioInput_ in the game's _Coalesced_.  
-To do so:
-1. Open the **Coalesced Editor** tool from ME3Explorer.
-2. Next to Source, click "Browse".
-3. Navigate to and select your game's **Coalesced.bin**. It should be under `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin`
-4. Click on "Convert".
-5. Go to the folder where the Coalesced was converted. If you didn't change anything it should be `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced`.
-6. Open the _BioInput.xml_ file.
-7. Look for `<Section name="sfxgame.sfxgamemodeconversation">` and paste the following text under `<Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>`. (it'll end up looking as _Figure 25_, down below):  
-```
-    <Value type="2">( Name="A", Command="PC_StrafeLeft" )\</Value>  
-    <Value type="2">( Name="D", Command="PC_StrafeRight" )</Value>  
-    <Value type="2">( Name="W", Command="PC_MoveForward" )</Value>  
-    <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>    
-```
-8. Save the file.
-9. Go back to the **Coalesced Editor**, click "Browse" next to Source again.
-10. Navigate to and select _Coalesced.xml_. It's inside the same folder as the _BioInput.xml_.
-11. For Destination, choose the path where the original Coalesced.bin was. `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\`.
-12. Click "Convert".
-13. You can leave the coalesced folder that was created at the beginning, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
+# Miscellaneous  
+Here are some topics that are useful for the camera modding process, but are definitely tangential to the main ones.
 
-![Figure 25](https://i.imgur.com/fT2pS6G.png)  
-_Figure 25_  
+## Setting up the Coalesced for Camera Editing  
+By default, the game lacks certain QoL features for camera modding, like moving the up or down or move the view with the mouse with the flycamera. We'll add the needed functionality via editing the _BioInput_ of the _Coalesced_ file, and then I'll suggest some very useful keybindings to add.  
+
+If you've never edited the _Coalesced_ files, you can do so with the **Coalesced Editor** tool from ME3Explorer. The basic process is as follows:  
+
+1. Launch the tool.
+2. Next to Source, click "Browse", and navigate to and select your game's **Coalesced.bin**. It should be under `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin`
+3. Click on "Convert".
+4. Go to the folder where the Coalesced was converted, if you didn't change anything it should be `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced`, and open the _BioInput.xml_ file.  
+5. **HERE'S WHERE YOU ADD THE THINGS WE'LL SEE IN A BIT.**
+6. Save the file.
+7. Go back to the **Coalesced Editor**, click "Browse" next to Source again and navigate to and select _Coalesced.xml_. It's inside the same folder as the _BioInput.xml_.
+8. For Destination, choose the path where the original `Coalesced.bin` was. `[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\`.
+9. Click "Convert".
+
+You can leave the coalesced folder that was created at the beginning, or you can delete it if you want. DO NOT delete the _Coalesced.bin_ file that you just created.  
+
+Alright, so, the basic QoL we're gonna add in step 7 is this:
+
+- Under `<Section name="sfxgame.sfxgamemodeconversation">` paste the following:  
+```
+    <Value type="2">( Name="A", Command="PC_StrafeLeft" )</Value>
+    <Value type="2">( Name="D", Command="PC_StrafeRight" )</Value>
+    <Value type="2">( Name="W", Command="PC_MoveForward" )</Value>
+    <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>
+    <Value type="2">( Name="MouseX", Command="PC_LookX" )</Value>
+    <Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>  
+```
+
+- In `<Section name="sfxgame.sfxgamemodebase">` paste the following:
+```
+    <Value type="2">( Name="MoveUp",Command="Axis aUp Speed=0.75" )</value>
+    <Value type="2">( Name="MoveDown",Command="Axis aUp Speed=-0.75" )</value>
+```
+
+- In `<Section name="sfxgame.sfxgamemodeflycam">` paste the following:
+```
+    <Value type="2">(Name="Q", Command="MoveDown")</value>
+    <Value type="2">(Name="E", Command="MoveUp")</value>
+```
+
+In the end, it should look like this:  
+
+![Figure 90](https://i.imgur.com/OI1O6Tw.png)  
+_Figure 90_  
+
+What we've set up allows you to move the camera freely with the flycam during a conversation, and move it up and down with the E and Q keys.
 
 ## Editing While Game is Running
 
