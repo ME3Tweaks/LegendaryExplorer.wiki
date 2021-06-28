@@ -415,18 +415,18 @@ As you can see, an effect of a higher FOV value is that the elements closer to t
 To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.  
 
 # Other Topics
-Here are some topics that are not necessarily complicated, but definitely beyond the basics that were covered before.  
+Here are topics that are beyond the basics that were covered before, but very important for camera modding.  
 
 ## Controlling Interpolation
-When you have multiple keys in the _InterpTrackDirector_ or _BioEvtSysTrackDOF_ the game changes to them automatically, without transition, unless you manually set a transition time. However, for the _FOVAngle_ and _InterpTrackMove_ tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled, for each item in them, via the `InterpMode` property. Pay attention to the fact that items in the _InterpTrackMove_ also have the `ArriveTangent` and `LeaveTangent` properties.
+When you have multiple keys in the _InterpTrackDirector_ or _BioEvtSysTrackDOF_ the game changes to them automatically, without transition, unless you manually set a transition time. However, for the _FOVAngle_ and _InterpTrackMove_ tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled for each item in them through the `InterpMode` property. Pay attention to the fact that items in the _InterpTrackMove_ also have the `ArriveTangent` and `LeaveTangent` properties.
 
 ![Figure 35](https://i.imgur.com/eYIDP1g.png)  
 _Figure 35_  
 
 Items of the _PosTrack_ and _EulerTrack_ of the _InterpTrackMove_ track by default have their `InterpMode` set to either `CIM_CurveAutoClamped` or `CIM_Linear`, meaning they'll progressively change from one item to another in a linear fashion, while items of the _FloatTrack_ of the _FOVAngle_ track are set to `CIM_Constant`, meaning changes will occur only once the key is reached, and then remain until the next one.
  
-The real power of these interpolation modes lies in the **Curve Editor**, where you can visualize and easily manually control the changes.  
-To access the **Curve Editor** click on it under the **Interpreter** tab, and you'll see the following:  
+The real power of these interpolation modes lies in the **Curve Editor**, where you can visualize and easily manually control how they interpolate.  
+To access the **Curve Editor** click on it under the **Interpreter** tab.   
 
 ![Figure 36](https://i.imgur.com/84xBs0b.jpg)  
 _Figure 36_  
@@ -435,7 +435,7 @@ The **x-axis** of this graph corresponds to the time, while the **y-axis** corre
 
 1. **The Tracks' arrays:** Clicking on any of them will display in the graph the keys contained in that array.
 2. **The Interpolation modes:** From here you can change between interpolation modes.
-3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles that control the arrive and leave tangents of the key. Moving a key up/down in the viewer will increase/decrease its value while moving it right/left will change its placement on the timeline.  
+3. **The Keys:** These are the individual keys set by the track, with the added bonus of having handles that control the `arrive` and `leave tangents` of the key. Moving a key up/down in the viewer will increase/decrease its value while moving it right/left will change its placement on the timeline.  
 4. **The Key's Value:** Here you can see and edit the actual value of the key.
 
 The available interpolation modes are:  
@@ -443,19 +443,19 @@ The available interpolation modes are:
 ![Figure 37](https://i.imgur.com/JKwyTEB.png)
 _Figure 37_  
 
-- **Constant:** Keep the value constant until it reaches the next key, when it instantly changes the value to the next one.
+- **Constant:** Keep the value constant until it reaches the next key, at which moment it will instantly change the values.
 - **Linear:** Makes the change between values be linear without any ease-in or ease-out.
 - **Auto:** Makes the key's arrive and leave tangents smoother. Usually, `Auto/Clamped` works better.
 - **Auto/Clamped:** Makes the key's arrive and leave tangents smoother.
 - **User:** Allows for a custom-made curve. The mode will automatically switch to this whenever you manually tweak the handles of the key.
-- **Break:** Allows you to control the arrive and leave tangents independently with the handles. Other modes have them linked.
+- **Break:** Allows you to control the arrive and leave tangents independently with the handles. Other modes have the tangents linked to each other.
 
 Changes to a key's handles are reflected in the _ArriveTangent_ and _LeaveTangent_ properties of the Item (for _PosTrack_ and _EulerTracK_ ones) in the **Interpreter**, which gives you finer control over them. However, it's usually easier to modify them from the **Curve Editor**.
 
-So, to change the interpolation mode of an item just select the appropriate one from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect the part of the curve after the key.
+To change the interpolation mode of an item, select the appropriate one from the `InterpMode` property in the **Interpreter**, or click on the key and then on the mode in the **Curve Editor**. The selected interpolation mode will affect the part of the curve ahead of the key.
 
 ## Identifying Available Matinee Cameras
-Before being able to add a new _matinee camera_ you need to know which camera actors are available to assume direct control of. The idea is to go through the pcc files that are loaded at the time of the conversation and look for the tags of `CameraActors` that are in them.  
+Before being able to add a new _matinee camera_, you need to know which camera actors are available to assume direct control of. The idea is to go through the pcc files that are loaded at the time of the conversation and look for the tags of `CameraActors` that are in them.  
 
 The easiest way to know which cameras are available is to go check the _InterpDatas_ in the same dialogue and see if any uses a _matinee camera_, then write down the name of the camera actor. Take into account that the group name and the camera actor names may sometimes not be the same.  
 
@@ -468,7 +468,7 @@ If there are no _matinee cameras_ in the conversation, or you need to use an ext
 _Figure 39_  
 _You can toggle this HUD by pressing `Ctrl + T`._  
 
-Camera actors are usually located in the more general files. If your conversation is in `BioD_CitHub_WardsFluxP3_LOC_INT.pcc`, chances are that the cameras will be in either `BioD_CitHub.pcc` or `BioD_CitHubWardsFlux`.  
+Camera actors are usually located in the more general files. If your conversation is in `BioD_CitHub_WardsFluxP3_LOC_INT.pcc`, chances are that the cameras will be in either `BioD_CitHub.pcc` or `BioD_CitHubWardsFlux.pcc`.  
 
 ![Figure 40](https://i.imgur.com/bojkHCb.png)  
 _Figure 40_  
@@ -480,29 +480,30 @@ _Figure 41_
 
 1. Open the **LLE** before starting the game. You may be asked to install extra files if it's the first time you use it.
 2. Open the game and load the conversation.
-3. Go back to the **LLE** and click on "Initialize Editor". It will take a couple of seconds for any change to happen, but if it doesn't work repeat steps 1 to 3.
-4. Click on "Regenerate Actors List", this will make the tool display the list of loaded files. This may take a couple of seconds to work, but if it doesn't work click "Cancel" and repeat this step.
-5. Click on a file on the left, then on the right, a list of actors contained in that file and active in-game will be displayed on the right.
-6. Look through the files for any `CameraActor_n`.
-7. Right-click on a camera actor, and then click on "Open in Package Editor".
-8. Now you just need to write down the name tag! Remember to check the index value too.  
+3. Go back to the **LLE** and click on "Initialize Editor". It will take a couple of seconds for any change to happen, but if it doesn't work repeat **steps 1** to **3**.
+4. Click on "Regenerate Actors List", which will make the tool display the list of loaded files. This may take a couple of seconds to work, but if it doesn't, click "Cancel" and repeat this step.
+5. Click on a file on the left, then on the right a list of actors contained in that file and active in-game will be displayed.
+6. Look through them for any `CameraActor_n`, or check through other files.
+7. With a camera found, right-click on it, and then click on "Open in Package Editor".
+8. Now you just need to write down the name tag. Remember to check the index value too.  
 
-And there you have it, now you know how to figure out which camera actors are available to use as a _matinee camera_, all you have left is to test it in-game.  
-Remember that if you load into a different level while the **LLE** is open, you'll need to repeat steps 3 through 8.
+And there you have it, now you know how to figure out which camera actors are available to use as a _matinee camera_. All you have left is to test it in-game.  
+If you load into a different level while the **LLE** is open, you'll need to repeat **steps 3** through **8**.
 
 ## Adding a New Matinee Camera
-Technically, "adding" is the wrong word to use here, since what we'll do is just add the _InterpGroup_ and _InterpTrack_ to control a camera actor, but let's roll with "adding".  
-So, to add the controls for a matinee camera, follow these steps:
+Technically, "adding" is the wrong term to use here, since what we'll do is just add the _InterpGroup_ and _InterpTracks_ to control a camera actor, but let's roll with "adding".  
+
+To add the controls for a matinee camera, follow these steps:
 
 1. Open the _InterpData_ you want to add the controls to in the **InterpViewer**.
 2. On the top left, click on "Add InterpGroup".
-3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name of the camera actor and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.  
+3. A prompt will be launched asking you for a name for the _InterpGroup_. Input the name you want to give it, best practice being that of the camera actor, and click "Ok". If the name has an index, write it without the index and then tweak the `GroupName` property for the index.  
 
 ![Figure 42](https://i.imgur.com/6yIWIWT.jpg)  
 _Figure 42_  
 
-4. With the new _InterpGroup_ selected, click on "Add Property" from the _Interpreter_ toolbar.
-5. In the new window select the `m_nmSFXFindActor` property and then click "Add Property".  
+4. With the _InterpGroup_ selected, click on "Add Property" from the _Interpreter_ toolbar.
+5. In the new window select the `m_nmSFXFindActor` property, and then click "Add Property".  
 
 ![Figure 43](https://i.imgur.com/4OIVT2Q.jpg)  
 _Figure 43_  
@@ -518,23 +519,23 @@ _Figure 44_
 ![Figure 45](https://i.imgur.com/kdFC9GZ.png)  
 _Figure 45_  
 
-9. Repeat steps 7 through 8, but this time select "InterpTrackFloatProp".  
+9. Repeat **steps 7** through **8**, but this time select "InterpTrackFloatProp".  
 
 ![Figure 46](https://i.imgur.com/sbASs8D.jpg)  
 _Figure 46_  
 
-10. Select the newly added _InterpTrackFloatProp_ track, and add the "PropertyName" property from the "InterpTrackFloatProp" class.
+10. Select the newly added _InterpTrackFloatProp_ track, and add the `PropertyName` property from the "InterpTrackFloatProp" class.
 
 ![Figure 47](https://i.imgur.com/LXSxsCt.jpg)  
 _Figure 47_  
 
-11. Set that property to "FOVAngle". Make sure it is exactly that or else the game won't recognize it.  
-12. Now add the "TrackTitle" property from the "InterpTrack" class and set it to "FOVAngle".  
+11. Set that property to "FOVAngle". Make sure it is exactly that, or else the game won't recognize the track.  
+12. Add the `TrackTitle` property from the "InterpTrack" class and set it to "FOVAngle".  
 
 ![Figure 48](https://i.imgur.com/WSu7W9r.jpg)  
 _Figure 48_  
 
-And that's it! If you've done everything correctly the result will look like this:
+If you've done everything correctly the result will look like this:
 
 ![Figure 49](https://i.imgur.com/BODMMg4.png)  
 _Figure 49_  
@@ -542,7 +543,7 @@ _Figure 49_
 The _InterpTrackFloatProp_ track will change its name to "FOVAngle" after you save the file.
 
 ## Adding the InterpGroupDirector
-If your _InterpData_ does not have an _InterpGroupDirector_ (I don't know what happens if you have more than one xD), follow these steps to add one:
+If your _InterpData_ does not have an _InterpGroupDirector_, follow these steps to add it:
 
 1. Open the _InterpData_ you want to add the director to in the **InterpViewer**.
 2. On the top left, click on the "Add InterpGroupDirector".  
@@ -556,7 +557,7 @@ _Figure 50_
 ![Figure 51](https://i.imgur.com/QXG5pkx.png)  
 _Figure 51_  
 
-5. Repeat steps 3 and 4, but this time add the "BioEvtSysTrackDOF" track.  
+5. Repeat **steps 3** and **4*, but this time add the "BioEvtSysTrackDOF" track.  
 
 ![Figure 52](https://i.imgur.com/SKePSW0.jpg)  
 _Figure 52_  
@@ -567,7 +568,7 @@ And there you go, it's that easy! The end result should look like this:
 _Figure 53_  
 
 ## Adding the Conversation InterpGroup
-If your _InterpData_ does not have a _Conversation InterpGroup_, follow these steps. If you just want to add the track that controls the _switch cameras_, jump to step 4.
+If your _InterpData_ does not have a _Conversation InterpGroup_, follow these steps. If you just want to add the track that controls the _switch cameras_, jump to **step 4**.
 
 1. Open the _InterpData_ you want to add the director to in the **InterpViewer**.
 2. On the top left, click on "Add InterpGroup".
@@ -578,7 +579,7 @@ If your _InterpData_ does not have a _Conversation InterpGroup_, follow these st
 ![Figure 54](https://i.imgur.com/uQcgylP.png)  
 _Figure 54_  
 
-And we're done! The result will look like this:  
+The result will look like this:  
 
 ![Figure 55](https://i.imgur.com/CUVOyDT.jpg)  
 _Figure 55_
