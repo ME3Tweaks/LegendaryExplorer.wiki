@@ -1,6 +1,7 @@
 Hello there,  
 The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3.  
-This guide has been written and tested with Mass Effect 3, but its probably applicable to the Legendary Edition version, and for the other games as well. However, more testing is required.
+
+This guide has been written and tested with Mass Effect 3, but it's probably also applicable to the Legendary Edition version, and for the other games as well. However, more testing is required.
 
 ## Content
 - [The Basic Concepts](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#the-basic-concepts)
@@ -41,89 +42,94 @@ This guide has been written and tested with Mass Effect 3, but its probably appl
 - [Related Guides](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#related-guides)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
-
 # The Basic Concepts
-Before we begin, let's clear some points so you understand a bit better what we'll be talking about.  
+Before we begin, let's clear some basic concepts to get a general idea of what is what.  
 
 ## Types of Cameras
 In the games, cameras appear in two types of situations: _Animcutscenes_ and _BioConversations_.  
-_Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. Editing these are not covered by this guide.  
+_Animcutscenes_ are cinematic situations, done in-game, where the player has no control or interaction. Editing them is not covered by this guide.  
 _BioConversations_, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be _Ambient conversations_, where no camera work happens, or enter into _Conversation mode_, where camera work does happen.  
 
-Now, if in a conversation there is no _BioStage_ (more on them later), or no valid _Switch Camera_, the game will create _Behavior cameras_, which are cameras created out of nowhere to try to automatically show the appropriate stuff. We have no control over them and are a last resort type of thing. However, if a _BioStage_ is present, two types of cameras can coexist:  
-1. _Switch Cameras_: These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be manipulated, but you can select which "angles" to use, so they provide a quick solution.  
+In _BioConversations_ there are three types of cameras:
+1. _Switch Cameras_: These are pre-built cameras with their position and other values already set in the _BioStage_. Think of them as premade cameras you can choose from. These can not be directly manipulated, but you can select which "angles" to use, so they provide a quick and simple solution for camera work.  
 2. _Matinee Cameras_: These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.  
-
-Through this guide, we'll be working with _switch_ and _matinee_ cameras under the assumption that you've found a conversation that has a _BioStage_, or that you've added one. If you want to learn how to identify if your conversation has one or you want to learn how to add it if it's missing, please refer to the appropriate [Other Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3%3A-Camera-Modding%2C-From-Noob-to-Not-So-Noob#other-topics) section.  
+3. **Behavior cameras:** If in a conversation there is no _BioStage_ (more on them later), or the _BioStage_ has no valid _Switch Camera_, or there is no _BioStage_ nor _Matinee Camera_, _Behavior cameras_ will be used. These are cameras automatically created by the game to show the appropriate things. We have no control over them at all. 
 
 ## Opening the _InterpData_
-To do anything with the _switch_ or _matinee_ cameras we need to open the _InterpData_ that is played during the piece of dialogue. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
-You can learn how to find the appropriate file that has the dialogue and open it in the [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous) section, and get a more in-depth explanation of the Dialogue Editor in the [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor) guide, by beccatoria.  
+To do anything with the _switch_ or _matinee_ cameras you need to open the _InterpData_ that is played during the piece of dialogue you want to edit. To put it in simple terms, an _InterpData_ is a container that can hold the controls for stuff related to the dialogue, cameras included.  
 
-Suffice it to say, after you open your dialogue file in the **Dialogue Editor**, you'll find a screen like the following:  
+To know which file contains the dialogue, start the conversation, then type `profile conversation` into the console. This will display information related to the conversation. Then take a note of the first piece of text after `Kismet Action`:  
+
+![Figure 0](https://i.imgur.com/vpsaOcd.jpg)  
+_Figure 0_  
+
+That is the name of the file that triggers the dialogue sequence. The actual dialogue is in a file of that name, plus `LOC_INT` at the end. In our case, the dialogue will be in `BioD_End001_481HubGeth_LOC_INT.pcc`. 
+Now open this file with the **Dialogue Editor** tool, and you'll find a screen like the following:  
 
 ![Figure 1](https://i.imgur.com/AD8L6Ln.jpg)
-_Figure 1_
+_Figure 1_  
+_A more in-depth explanation of the Dialogue Editor can be found in the [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor) guide, by beccatoria._
 
-In there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open its associated _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
+From there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open its associated _InterpData_ in the **Interp Viewer** tool. You'll end up with a window that will look like the following, minus or plus some extra elements:  
 
 ![Figure 2](https://i.imgur.com/eGIiNPR.jpg)
 _Figure 2_
 
-1. **The InterpGroups area.** This area displays the _InterpGroups_ that the _InterpData_ references. An _InterpGroup_ is like a sub-container inside the _InterpData_ for different elements related to the conversation.
-2. **The Conversation InterpGroup.** For our purposes, this _InterpGroup_ is where you'll be able to switch between _switch cameras_, but it's also used to play audio lines, and/or control pawns animations and related things.
-3. **The InterpGroupDirector.** This group is responsible for controlling which _matinee camera_ is being displayed, switching between _matinee cameras_ and the _Conversation_ group, and controlling the _Depth of Field (DOF)_.
+There you can see the following:  
+1. **The InterpGroups area.** This area displays the _InterpGroups_ that the _InterpData_ references. An _InterpGroup_ is like a sub-container inside the _InterpData_ for different related _InterpTracks_.
+2. **The Conversation InterpGroup.** For our purposes, this _InterpGroup_ is where you'll be able to switch between _switch cameras_, but it's also used to play audio lines, and/or control actor animations and related things.
+3. **The InterpGroupDirector.** This group is responsible for controlling which _matinee camera_ is active, switching between _matinee cameras_ and the _Conversation_ group, and controlling the _Depth of Field (DOF)_.
 4. **The Camera InterpGroup.** Every one of these (there can be multiple) controls one camera actor, which is what we call a _matinee camera_. Inside this group, you can control the position, movement, and _Field of View (FOV)_ of the _matinee camera_.
 5. **The Interpreter.** This area displays the _InterpDatas_, _InterpGroups_, and _Tracks'_ properties. What is displayed depends on what you have selected. When launching from the **Dialogue Editor**, you'll see the _InterpData's_ properties.
 6. **The InterpData list.** A list of all the _InterpDatas_ contained in the file, which you can use to quickly switch between them if you know their number.  
 
-A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used for that part. You can go to the [Other Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#other-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
+A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used in them. You can go to the [Other Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#other-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
 ## Add/Remove/Reorder Keys/Items in a Track
-Through this guide, we'll find multiple times arrays that hold the _Items_ that control things like which camera is active, their position, rotation, and other similar things, like the following:  
+Through this guide we'll find multiple arrays that hold the _Items_ that control things like which camera is active, their position, rotation, and other similar things, like these:  
 
 ![Figure 3](https://i.imgur.com/PtSkgzJ.png)  
 _Figure 3_
 
-In order to not repeat the same concept multiple times, let's learn how to add, remove, and reorder array items. If you don't completely understand this right now don't worry, you can always come back to take another look later.  
+In order to not repeat the same concept multiple times, let's learn how to add, remove, and reorder array items. If you don't completely understand this right now don't worry, you can always come back later to take another look.  
 
-To add a key, click on your desired array, and then in the Interpreter's toolbar, you should see an option that says "Add Array Element", click on it.
+To add a key, click on your desired array, and then in the _Interpreter's_ toolbar, you should see an option that says "Add Array Element", click on it.
 
 ![Figure 4](https://i.imgur.com/K9BiuCf.png)  
 _Figure 4_
  
 This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.  
 
-To reorder the array items you can click on the element, and then on the toolbar click on the arrows.  
-To remove an item just click on the item, and from the toolbar click on "Remove Array Element".  
+To reorder the array items, click on the element, and then on the toolbar click on the up and down arrows.  
+To remove an item, click on the item, and from the toolbar click on "Remove Array Element".  
 
 ![Figure 5](https://i.imgur.com/YnbJdlX.png)  
 _Figure 5_  
 
 ## Changing Values
-If you find a value that you want to change, changing it is pretty simple.  
+If you find a value that you want to tweak, changing it is pretty simple.  
 
 ![Figure 6](https://i.imgur.com/VsDBosT.jpg)  
 _Figure 6_
 
 1. Click on the property you want to change.
 2. Input the new value in the toolbar, or select it from the dropdown.
-3. Click on set. (You'll need to save the file for the changes to be final)
+3. Click on set.
 
-Pay special attention to the Index. In this example, a camera group named `Cam1` is not the same as `Cam`, with index 2, which is displayed as `Cam_1` (the index is 0-based).
+Pay special attention to the _Index_. In this example, a camera group named `Cam1` is not the same as `Cam`, with index 2, which is displayed as `Cam_1` (the index is 0-based).
 
 # The InterpGroupDirector
-Here's where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
+This is the _InterpGroup_ where you switch between _matinee cameras_, go back and forth between them and the _Conversation_ group, and control the _DOF_.  
 
-If you expand this group, the following _Tracks_ will be displayed:
+If you expand this group, the following _InterpTracks_ will be displayed:
 
 ![Figure 7](https://i.imgur.com/ecJY2IR.png)  
 _Figure 7_
 
-1. **The InterpTrackDirector track.** This is where you control which camera is active and when.
-2. **The BioEvtSysTrackDOF track.** Here is where the Depth of Field (DOF) is controlled.
-3. **The track's keys.** These are the points in the timeline where values are set to happen. Multiple keys allow for different values to be set in the timeline.
-4. **The InterpTrackEvent.** This, along with other tracks, are tracks that may or may not be present in your group. They allow for more specific effects like fades, rumbles, opening doors, and others.
+1. **The InterpTrackDirector track:** This is where you control which camera is active and when.
+2. **The BioEvtSysTrackDOF track:** Here is where the Depth of Field (DOF) is controlled.
+3. **The track's keys:** These are the points in the timeline where values are set to happen. Multiple keys allow for different values to be set.
+4. **The InterpTrackEvent:** These, along with other tracks, are tracks that may or may not be present in your group. They allow for more specific effects like fades, rumbles, opening doors, and others.
 
 ## Camera Switching
 Clicking on the _InterpTrackDirector_ track will reveal the following properties in the interpreter area:  
@@ -132,12 +138,12 @@ Clicking on the _InterpTrackDirector_ track will reveal the following properties
 _Figure 8_  
 
 The important part here the `CutTrack` array, which is where you can set the keys to control the camera switching. Inside an `Item` of the `CutTrack` you'll find:
-1. **TargetCamGroup:** Here you can input the exact name of the _matinee camera_ group (from the current _InterpData_)that you want to be active at that key in time. Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
+1. **TargetCamGroup:** Here you have to input the exact name of the _matinee camera_ group that you want to be active at that key in time (the group should be in the same _InterpData_). Alternatively, if you want to display the _switch camera_ selected in the _Conversation_ group, you can set the property to "Conversation".
 2. **Time:** Controls when the game is gonna switch to the given camera.
 3. **TransitionTime:** This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.
 4. **bSkipcameraReset:** Setting this property to true makes it so that the camera actor won't return to its default position once the _InterpData_ is over. Most of the time it's better to leave this as false to avoid weird bugs or not knowing why the camera is in X or Y position.  
 
-So, you can change or add new items and the game will activate those cameras at the appropriate times.
+Now you can change or add new items and the game will activate those cameras at the appropriate times.
 
 ## Depth of Field
 The Depth of Field controls the area in focus and the area out of focus.  
@@ -172,7 +178,7 @@ _Figure 11_
 _Figure 12_  
 
 # Switch Cameras
-These are the easiest cameras to use because their information is already set and all you need to do is select the proper one. However, their limitation is the same: they are already prebuilt in the _BioStage_ and you can't change their values. But, in order to truly get all of this, let's first understand what a _BioStage_ is.  
+These are the easiest cameras to use because their information is already set, and all you need to do is select the proper one. However, this advantage is also their drawback, they are already prebuilt in the _BioStage_, so you can't change their values. But, in order to truly get all of this, let's first understand what a _BioStage_ is.  
 
 ## What is a BioStage?  
 When dialogue occurs between actors, either in an _ambient conversation_ or in _conversation mode_, the game can have them perform the dialogue where they stand, and create automatic _behavior cameras_ (in _conversation mode_), or it can have a _BioStage_.  
@@ -190,12 +196,12 @@ To figure out what _BioStage_ your dialogue is using and what nodes your actors 
 ![Figure 14](https://i.imgur.com/WAWY3nd.jpg)  
 _Figure 14_
 
-The information we care about is the one surrounded in colored boxes:  
+The information we care about is the one surrounded in colored boxes after `Kismet Action`:  
 1. **Light-blue box:** This is the name of the file that contains the _BioStage_. Most of the time it's the "base" file of the conversation, meaning that if the conversation is in the `BioD_Something_LOC_INT.pcc` file, then the _BioStage_ will be in `BioD_Something.pcc` one.  
 2. **Green box:** The location of the sequence in the file. If you open it with the **Package Editor** tool this is the exact package path, but if you open it via the **Sequence Editor** you can ignore the `TheWorld.PersistentLevel` part.  
-3. **Blue box:** The nested sequence has the relevant elements.
-4. **The purple box:** The name of the sequence object that starts the conversation.
-5. **The red box:** The nodes in which the actors are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point. 
+3. **Blue box:** The nested sequence that has the relevant elements.
+4. **Purple box:** The name of the sequence object that starts the conversation.
+5. **Red box:** The nodes in which the actors are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point. 
 
 Now that you know in what sequence your _BioStage_ is, search for it in the **Package Editor** and then open it in the **Sequence Editor**, or more easily, open the file with it directly and look for the _StartConversation_ object.  
 Once you find it you will have something like the following:  
@@ -205,25 +211,25 @@ _Figure 15_
 
 The colored boxes are referring to the same things as in _Figure 14_. And surrounded by black and numbered are:  
 1. The _BioStage's_ tag name. `ST_citpres_tali_talk1_d` in this case.  
-2. The _BioStage's_ object name (click on the object from point 1 to get this). The previous thing was the tag name, which we'll use later, but this is the name _BioStage_ object itself.  
+2. The _BioStage's_ object name (click on the object from **point 1** to get this). The previous thing was the tag name, which we'll use later, but this is the name of _BioStage_ object itself.  
 
-After getting the previous information, open the file in the **Package Editor** and go into the `Tree View` tab.  
-Let's first take a look at the _BioStage_ object, which is located inside `TheWorld.PeristentLevel`. After finding it click on it and you'll see something like this:  
+After getting this information, open the file in the **Package Editor** and go into the `Tree View` tab.  
+
+Let's first take a look at the _BioStage_ object, which is located inside `TheWorld.PeristentLevel`, so find it and then click on it. You should see something like this:  
 
 ![Figure 16](https://i.imgur.com/4jPfGhF.jpg)  
 _Figure 16_
 
-On the _Interpreter_, you can see the _BioStage's_ location and rotation. This dictates where it is located in the level. You can also see the tag, which is what was used in the **Sequence Editor**.  
+On the _Interpreter_, you can see the _BioStage's_ location and rotation. This dictates where it is located in the level. You can also see the `tag`, which is what was used in the **Sequence Editor**.  
 
 Now let's take a look at the _BioStage_ itself. The easiest way to find it is, from the Tree View, to type the tag's name into the search box and click "Search". This should directly take you to the _BioStage_.  
 
 ![Figure 17](https://i.imgur.com/3oGMCAW.jpg)  
 _Figure 17_
 
-On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _switch cameras_ and their properties. You can safely ignore the other properties since we won't be messing with them.  
-Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 13_.  
+On the _Interpreter_ you can see the _BioStage's_ properties. From which _m_aCameraList_ is the one we care about since it contains the list of available _switch cameras_ and their properties. You can safely ignore any other properties since we won't be messing with them.  
 
-If you click on the _SkeletalMesh_, go to the _Binary Interpreter_ tab, and expand its `RefSkeleton` part, you can see the name of the nodes and cameras it contains.  
+Also, on the left, right under `(Exp) 780 ST_citprs_tali_talk1(BioStage)` is the _SkeletalMesh_, which is the 3D mesh that has the nodes and bones that were shown in _Figure 13_. If you click on it, go to the _Binary Interpreter_ tab, and expand its `RefSkeleton` part, you can see the name of the nodes and cameras it contains.  
 
 ![Figure 17.5](https://i.imgur.com/X7QTIYv.jpg)  
 _Figure 17.5_  
@@ -233,45 +239,46 @@ Now that you know what the _BioStage_ elements look like, in the future, you can
 ## Choosing a Switch Camera  
 Having learned what a _BioStage_ is, we can talk about how to choose the _switch cameras_ and switch between them.  
 
-Operations on _switch cameras_ are done in the _BioEvtSysTrackSwitchCamera_ track inside the _Conversation InterpGroup_. Expanding one and clicking on the proper track will reveal the following information:  
+Operations on _switch cameras_ are done in the _BioEvtSysTrackSwitchCamera_ track inside the _Conversation InterpGroup_. Expanding one and clicking on the proper track will reveal its properties:  
 
 ![Figure 18](https://i.imgur.com/Cy4TL0p.jpg)  
 _Figure 18_
 
 1. **The m_aCameras array:** An array that contains the Items that decide which _switch camera_ is used.
-2. **The m_aTrackKeys` array:** An array whose items control when the items in the previous array occur in time. The number of items in this array must correspond to the one in the previous one, in the same order.
+2. **The m_aTrackKeys` array:** An array whose items control when the items in the `m_aCameras`array occur in time. The number of items in this array must correspond to the one in the previous one, in the same order.
 3. **nmStageSpecificCam:** Here's where you write which _switch camera_ to use for that item.
 4. **bForceCrossingLineOfAction:** Setting this to true should, in theory, allow the camera to cross the action line between the characters, but its exact behavior is unknown to me at the time of writing this guide.
 5. **bUseForNextCamera:** Setting this to true will queue the _switch camera_ to take effect after the _InterpData_ ends. Why would one want to enable this behavior is covered in the [Controlling Dialogue Wheel Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#controlling-dialogue-wheel-cameras) section.  
 
-Now, you may be wondering how can you know which cameras you have available, what do their names mean, and how to know how they look.  
-To know which ones are available you have to check the items in the `m_aCameraList` array, which are part _BioStage_ object. After getting to the object and expanding the list in the **Package Editor**, as seen in the _BioStage_ section, you'll get something like the following:  
+You may be wondering how can you know which _switch cameras_ you have available, what do their names mean, and how to know how they look.  
+ 
+To know which ones are available you have to check the items in the `m_aCameraList` array, which are part _BioStage_ object. After getting to the object and expanding the list in the **Package Editor**, as seen in the _BioStage_ section, you'll see their following properties:  
 
 ![Figure 19](https://i.imgur.com/PjIsaM5.jpg)  
 _Figure 19_
 
-1. **tDOFData:** The DOF values for this camera. It only displays the `fFocusInnerRadius` and `fFocusDistance` values.
+1. **tDOFData:** The DOF values for this camera. Inside of it, you can find the `fFocusInnerRadius` and `fFocusDistance` values.
 2. **nmCameraTag:** The name tag of the camera. This is what you want to input into the _BioEvtSysTrackSwitchCamera_. Do note that the last number of the tag is set via the index, rather than the name itself.  
 ![Figure 19a](https://i.imgur.com/zdkVT8W.jpg)
 3. **fFov:** The FOV value of the camera.
-4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the less objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a high value and it's affecting your scene in undesired ways, there are solutions for it, as explained in the [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping) section. By the way, actors are also affected by this setting, including Shepard.
-5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the actors, but if you can use this property to disable that behavior.
+4. **fNearPlane:** Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the fewer objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a higher one and it's affecting your scene in undesired ways, check the [Dealing with Camera Clipping](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#dealing-with-camera-clipping) section. By the way, actors are also affected by this setting, including Shepard.
+5. **bDisableHeightAdjustment**: Usually _switch cameras_ adjust for the height of the actors, but you can use this property to disable that behavior.
 
-**An important note:** While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised by the changes affecting other conversations as well unless you change the name properties of the _BioStage_ in all of its occurrences of the file to make it independent. But we won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.  
+**An important note:** While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised by the changes affecting other conversations as well unless you change the name of the _BioStage_ in all of its occurrences in the file, which would make it unique. We won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a _matinee camera_.  
 
 Knowing which _switch cameras_ are available, let's proceed to understand what their name means.  
-A _switch camera'_ name follows a name pattern of `camX_Y_Z`, where `X` is the node number from which the camera is looking from, `Y` is the node number of the node the camera is looking at, and `Z` is a number (set by the index) to differentiate between multiple cameras looking at the same node from the same node.  
-To give an example, `cam2_1_4` would be a camera looking from node 2, at node 1, and possibly being the fourth one set with this configuration. We say possibly because sometimes for some reason you'll have `cam2_1_1`, `cam2_1_2`, `cam2_1_3`, and `cam2_1_21`.  
+A _switch camera'_ name follows a name pattern of `camX_Y_Z`, where `X` is the node number from which the camera is looking, `Y` is the node number of the node the camera is looking at, and `Z` is a number (set by the index) to differentiate between multiple cameras looking at the same node from the same node.  
+To give an example, `cam2_1_4` would be a camera looking from node 2 at node 1, and possibly being the fourth one set with this configuration. We say possibly because sometimes for some reason you'll have non-consecutive numbers, like `cam2_1_1`, `cam2_1_2`, `cam2_1_3`, and `cam2_1_21`.  
 
-So far we know which _switch cameras_ area available, and how to know which ones you may be interested in based on their name and the nodes your actors are set into. However, to know how the angles will actually look like there's no other option rather than to try them in-game.  
+So far we know which _switch cameras_ area available, and how to know which ones you may be interested in based on their name and the nodes your actors are set into. However, to know how the angles will actually look like there's no other option than to try them in-game.  
 A very simple way to do this is to set keys for all the available _switch cameras_ in a single _InterpData_, and then run it in-game and take screenshots/videos of how they look.  
 
-Before concluding this section, one last thing that you need to know is that if you just want to use one _switch camera_, your _InterpData_ does not have a `BioEvtSysTrackSwitchCamera` in the conversation group, and you don't want to bother adding one, you can choose a camera by using the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor**:  
+Before concluding this section, one last thing that you need to know is that if you just want to use one _switch camera_, your _InterpData_ does not have a `BioEvtSysTrackSwitchCamera` in the conversation group, and you don't want to bother adding one, you can choose a _switch camera_ by using the `Camera Intimacy` setting of the dialogue nodes in the **Dialogue Editor**:  
 
 ![Figure 20](https://i.imgur.com/nrsjyfS.jpg)  
 _Figure 20_
 
-Here you have to set the last number of the _switch camera_, with the caveat that the node from which it looks from and the one it looks at (the first two numbers in the _switch camera_) will be decided by what node the dialogue bit happens in.  
+Here you have to set the last number of the _switch camera_ name, with the caveat that the node from which it looks and the one it looks at (the first two numbers in the _switch camera_) will be decided by what node the dialogue bit happens in.  
 Usually, a _Reply Node_ will look from the _BioStage_ node of whoever is the owner of the conversation, to the _BioStage_ node of whoever is the listener (usually the Player); while an _Entry Node_ will usually look from the _BioStage_ node of whoever is the listener (usually the Player), to the _BioStage_ node of whoever is the owner.  
 
 # Matinee Cameras
