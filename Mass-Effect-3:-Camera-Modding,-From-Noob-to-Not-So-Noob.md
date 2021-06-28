@@ -943,62 +943,62 @@ Alright, so, the basic QoL we're gonna add in step 5 is this:
 
 - In `<Section name="sfxgame.sfxgamemodebase">` paste the following:
 ```
-<Value type="2">( Name="MoveUp",Command="Axis aUp Speed=0.75" )</value>
-<Value type="2">( Name="MoveDown",Command="Axis aUp Speed=-0.75" )</value>
+<Value type="2">( Name="MoveUp",Command="Axis aUp Speed=0.75" )</Value>
+<Value type="2">( Name="MoveDown",Command="Axis aUp Speed=-0.75" )</Value>
 ```
 
 - In `<Section name="sfxgame.sfxgamemodeflycam">` paste the following:
 ```
-<Value type="2">(Name="Q", Command="MoveDown")</value>
-<Value type="2">(Name="E", Command="MoveUp")</value>
+<Value type="2">(Name="Q", Command="MoveDown")</Value>
+<Value type="2">(Name="E", Command="MoveUp")</Value>
 ```
 
 In the end, it should look like this:  
 
-![Figure 90](https://i.imgur.com/OI1O6Tw.png)  
+![Figure 90](https://i.imgur.com/dgDgZpz.png)  
 _Figure 90_  
 
 What we've set up allows you to move the camera freely with the flycam during a conversation, and move it up and down with the E and Q keys.
 
 I also like to add the following key bindings for my most used commands in `<Section name="sfxgame.sfxgamemodebase">`:  
 ```
-<Value type="2">( Name="p", Command="playersonly", Control=True )</value>
-<Value type="2">( Name="o", Command="toggleflycam", Control=True )</value>
-<Value type="2">( Name="o", Command="toggledebugcamera", Alt=True )</value>
-<Value type="2">( Name="i", Command="profile conversation", Control=True )</value>
-<Value type="2">( Name="i", Command="profile camera", Alt=True )</value>
-<Value type="2">( Name="i", Command="profile none", Shift=True )</value>
-<Value type="2">( Name="l", Command="showlocation", Control=True )</value>
-<Value type="2">( Name="NumPadZero", Command="fov 0" )</value>
-<Value type="2">( Name="NumPadOne", Command="fov 23" )</value>
-<Value type="2">( Name="NumPadTwo", Command="fov 33" )</value>
-<Value type="2">( Name="NumPadThree", Command="fov 40" )</value>
-<Value type="2">( Name="NumPadFour", Command="fov 60" )</value>
-<Value type="2">( Name="NumPadFive", Command="fov 15" )</value>
-<Value type="2">( Name="NumPadSix", Command="fov 35" )</value>
-<Value type="2">( Name="NumPadSeven", Command="fov 45" )</value>
-<Value type="2">( Name="NumPadEight", Command="fov 80" )</value>
-<Value type="2">( Name="NumPadNine", Command="fov 100" )</value>
-<Value type="2">( Name="One",Command="slomo 0.1", Control=True )</value>
-<Value type="2">( Name="Two",Command="slomo 0.2", Control=True )</value>
-<Value type="2">( Name="Three",Command="slomo 0.3", Control=True )</value>
-<Value type="2">( Name="Four",Command="slomo 0.4", Control=True )</value>
-<Value type="2">( Name="Five",Command="slomo 0.5", Control=True )</value>
-<Value type="2">( Name="Six",Command="slomo 0.6", Control=True )</value>
-<Value type="2">( Name="Seven",Command="slomo 0.7", Control=True )</value>
-<Value type="2">( Name="Eight",Command="slomo 0.8", Control=True )</value>
-<Value type="2">( Name="Nine",Command="slomo 0.9", Control=True )</value>
-<Value type="2">( Name="Zero",Command="slomo 0", Control=True )</value>
-<Value type="2">( Name="One",Command="slomo 1", Alt=True )</value>
-<Value type="2">( Name="Two",Command="slomo 2", Alt=True )</value>
-<Value type="2">( Name="Three",Command="slomo 3", Alt=True )</value>
-<Value type="2">( Name="Four",Command="slomo 4", Alt=True )</value>
-<Value type="2">( Name="Five",Command="slomo 5", Alt=True )</value>
-<Value type="2">( Name="Six",Command="slomo 6", Alt=True )</value>
-<Value type="2">( Name="Seven",Command="slomo 7", Alt=True )</value>
-<Value type="2">( Name="Eight",Command="slomo 8", Alt=True )</value>
-<Value type="2">( Name="Nine",Command="slomo 9", Alt=True )</value>
-<Value type="2">( Name="Zero",Command="slomo 10", Alt=True )</value>
+<Value type="2">( Name="p", Command="playersonly", Control=True )</Value>
+<Value type="2">( Name="o", Command="toggleflycam", Control=True )</Value>
+<Value type="2">( Name="o", Command="toggledebugcamera", Alt=True )</Value>
+<Value type="2">( Name="i", Command="profile conversation", Control=True )</Value>
+<Value type="2">( Name="i", Command="profile camera", Alt=True )</Value>
+<Value type="2">( Name="i", Command="profile none", Shift=True )</Value>
+<Value type="2">( Name="l", Command="showlocation", Control=True )</Value>
+<Value type="2">( Name="NumPadZero", Command="fov 0" )</Value>
+<Value type="2">( Name="NumPadOne", Command="fov 23" )</Value>
+<Value type="2">( Name="NumPadTwo", Command="fov 33" )</Value>
+<Value type="2">( Name="NumPadThree", Command="fov 40" )</Value>
+<Value type="2">( Name="NumPadFour", Command="fov 60" )</Value>
+<Value type="2">( Name="NumPadFive", Command="fov 15" )</Value>
+<Value type="2">( Name="NumPadSix", Command="fov 35" )</Value>
+<Value type="2">( Name="NumPadSeven", Command="fov 45" )</Value>
+<Value type="2">( Name="NumPadEight", Command="fov 80" )</Value>
+<Value type="2">( Name="NumPadNine", Command="fov 100" )</Value>
+<Value type="2">( Name="One",Command="slomo 0.1", Control=True )</Value>
+<Value type="2">( Name="Two",Command="slomo 0.2", Control=True )</Value>
+<Value type="2">( Name="Three",Command="slomo 0.3", Control=True )</Value>
+<Value type="2">( Name="Four",Command="slomo 0.4", Control=True )</Value>
+<Value type="2">( Name="Five",Command="slomo 0.5", Control=True )</Value>
+<Value type="2">( Name="Six",Command="slomo 0.6", Control=True )</Value>
+<Value type="2">( Name="Seven",Command="slomo 0.7", Control=True )</Value>
+<Value type="2">( Name="Eight",Command="slomo 0.8", Control=True )</Value>
+<Value type="2">( Name="Nine",Command="slomo 0.9", Control=True )</Value>
+<Value type="2">( Name="Zero",Command="slomo 0", Control=True )</Value>
+<Value type="2">( Name="One",Command="slomo 1", Alt=True )</Value>
+<Value type="2">( Name="Two",Command="slomo 2", Alt=True )</Value>
+<Value type="2">( Name="Three",Command="slomo 3", Alt=True )</Value>
+<Value type="2">( Name="Four",Command="slomo 4", Alt=True )</Value>
+<Value type="2">( Name="Five",Command="slomo 5", Alt=True )</Value>
+<Value type="2">( Name="Six",Command="slomo 6", Alt=True )</Value>
+<Value type="2">( Name="Seven",Command="slomo 7", Alt=True )</Value>
+<Value type="2">( Name="Eight",Command="slomo 8", Alt=True )</Value>
+<Value type="2">( Name="Nine",Command="slomo 9", Alt=True )</Value>
+<Value type="2">( Name="Zero",Command="slomo 10", Alt=True )</Value>
 ```
 
 ## Editing While Game is Running
