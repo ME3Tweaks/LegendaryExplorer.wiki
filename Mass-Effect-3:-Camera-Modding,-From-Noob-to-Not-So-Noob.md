@@ -931,14 +931,16 @@ You can leave the coalesced folder that was created at the beginning, or you can
 
 Alright, so, the basic QoL we're gonna add in step 5 is this:
 
-- Under `<Section name="sfxgame.sfxgamemodeconversation">` paste the following:  
+- In `<Section name="sfxgame.sfxgamemodeconversation">` paste the following:  
 ```
 <Value type="2">( Name="A", Command="PC_StrafeLeft" )</Value>
 <Value type="2">( Name="D", Command="PC_StrafeRight" )</Value>
 <Value type="2">( Name="W", Command="PC_MoveForward" )</Value>
 <Value type="2">( Name="S", Command="PC_MoveBackward" )</Value>
 <Value type="2">( Name="MouseX", Command="PC_LookX" )</Value>
-<Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>  
+<Value type="2">( Name="MouseY", Command="PC_LookY" )</Value>
+<Value type="2">(Name="E", Command="MoveDown")</Value>
+<Value type="2">(Name="Q", Command="MoveUp")</Value>
 ```
 
 - In `<Section name="sfxgame.sfxgamemodebase">` paste the following:
@@ -955,7 +957,7 @@ Alright, so, the basic QoL we're gonna add in step 5 is this:
 
 In the end, it should look like this:  
 
-![Figure 90](https://i.imgur.com/dgDgZpz.png)  
+![Figure 90](https://i.imgur.com/i96g9Oy.png)  
 _Figure 90_  
 
 What we've set up allows you to move the camera freely with the flycam during a conversation, and move it up and down with the E and Q keys.
