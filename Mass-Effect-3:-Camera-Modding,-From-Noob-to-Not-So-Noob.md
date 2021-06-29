@@ -188,7 +188,7 @@ In-game we do not have a way of visualizing where the nodes or _switch cameras_ 
 ![Figure 13](https://i.imgur.com/c1hmuKM.jpg)  
 _Figure 13_
 
-The **blue triangles** are the _nodes_, and the **brown bones** are the _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with _switch cameras_ ready to focus on them.  
+The **blue triangles** are a representation of the _nodes_ (not all nodes have them), and the **brown bones** are the _nodes_ themselves and _switch cameras_. A _BioStage_ can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with _switch cameras_ ready to focus on them.  
 The **red rectangle** is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a _blocking volume_, but more on that in the [Adding a BioStage](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#adding-a-biostage) section.  
 
 To figure out what _BioStage_ your dialogue is using and what nodes your actors are into, in-game start the conversation you want to edit, open the console and input the `playersonly` command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and input `profile conversation`. This will display on-screen information related to the conversation like the following:  
