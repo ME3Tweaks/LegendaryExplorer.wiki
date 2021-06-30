@@ -1,38 +1,35 @@
-Welcome to the ME3Explorer wiki!
+Welcome to the LegendaryExplorer wiki!
 
 If you're a mod developer and want to write a tutorial on how to do something modding related, feel free to make pages on this wiki and link to them on the ME3Tweaks Discord's #resources channel.
 
-
-# Documentation Jam
-If you're working on a page for the Documentation Jam (Jan 2021), please post a link to the page under this section so participants know what topics are being worked on.
-
- - [Debugging the Mass Effect Trilogy, Mgamerz](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
- - [Overview of the Dialogue Editor, beccatoria](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
- - [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
- - [Operating Matinee Cameras Through Existing InterpGroups, Exkywor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-effect-3:-Operating-Matinee-Cameras-Through-Existing-InterpGroups)
 
 
 # File & Data format
 * [Textures in the Mass Effect Trilogy](https://github.com/ME3Tweaks/ME3Explorer/wiki/Textures-in-the-Mass-Effect-Trilogy)
 * [Mass Effect 2 Coalesced.ini file format](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-2-Coalesced.ini-file-format)
-
+* [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
 
 
 # Toolset
 * [How to build the toolset from source](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-to-build-the-toolset-from-source)
+* [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
 
 ### Modding Tools
 * **Package Editor.** [Basics](https://github.com/ME3Tweaks/ME3Explorer/wiki/Package-Editor-Basics)
+* **Dialogue Editor.** [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
+* **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
 
 ### Utilities
 * **Asset Database.** [Quickly find assets](https://github.com/ME3Tweaks/ME3Explorer/wiki/Finding-in-game-assets-quickly-%28Asset-Database%29)
 * **Package Dumper.** [Find very specific usages of things](https://github.com/ME3Tweaks/ME3Explorer/wiki/Find-very-specific-usages-of-things-with-Package-Dumper)
-* **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
+* **Misc.** [Debugging the Mass Effect Trilogy](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
 
 
 
 
 # Tutorials
+**All games**
+* [*intermediate*] [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) (Package Editor, Conditionals Editor, Plot Editor)
 
 **ME1**
 * [*advanced*] [Creating ME1 DLC mods with custom textures](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-ME1-DLC-mods-with-custom-textures)
@@ -48,6 +45,7 @@ If you're working on a page for the Documentation Jam (Jan 2021), please post a 
 * [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Meshplorer)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
 * [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Soundplorer, Dialogue Editor)
+* [*advanced*] [Mass Effect 3 Camera Modding: From Noob to Not-so-Noob](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob) (Package Editor, Interp Viewer)
 
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
