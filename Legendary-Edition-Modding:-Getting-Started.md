@@ -7,8 +7,8 @@ In order to make effective communication about games, ensure you use the correct
 - ME1 = Mass Effect (2007)
 - ME2 = Mass Effect 2 (2010)
 - ME3 = Mass Effect 3 (2012)
-- LE1 = Mass Effect 3 (Legendary Edition)
-- LE2 = Mass Effect 3 (Legendary Edition)
+- LE1 = Mass Effect 1 (Legendary Edition)
+- LE2 = Mass Effect 2 (Legendary Edition)
 - LE3 = Mass Effect 3 (Legendary Edition)
 - Game (1/2/3) = Mass Effect (1/2/3) OT + LE together
 - OT = Original Trilogy (ME1/ME2/ME3)
@@ -20,8 +20,8 @@ In order to make effective communication about games, ensure you use the correct
   - MEM has two versions: < 500 and >= 500
       - < 500: Original Trilogy
       - \>= 500: Legendary Edition
-- M3 = ME3Tweaks Mod Manager (Mod generator, installer)
-- LEX = Legendary Explorer (Game editor)
+- M3 = ME3Tweaks Mod Manager
+- LEX = Legendary Explorer
 - LEC = Legendary Explorer Core (backend library used by many tools, including LEX)
 - ME3X = ME3Explorer (what LEX as based on)
 - ME3C = ME3ExplorerCore (backend library that LEC was based on)
@@ -32,7 +32,7 @@ In order to make effective communication about games, ensure you use the correct
 
 ## Groups
  - ME3Tweaks
-    - Software development group led by Mgamerz, overall umbrella organization of many different pieces of software (including ME3Tweaks Mod Manager, ALOT Installer, ME3Explorer/Legendary Explorer, and more)
+    - Development group led by Mgamerz
  - Public Modding Discord
     - Public discord for developers and users
  - Workshop
@@ -43,6 +43,7 @@ In order to make effective communication about games, ensure you use the correct
 ## Colloquialisms
   - ME2 Curse
     - Mass Effect 2 (ME2) has long had very frustrating issues to deal with for what seem to be no apparent reason, and is this known as 'cursed'
+  - 
 
 ## Technical
 
@@ -63,3 +64,7 @@ In order to make effective communication about games, ensure you use the correct
 ### Audio Terms
   - AFC
     - Audio File Cache. Used in all games except ME1 / LE1. It's a file with headerless texture data concatenated one after another. This data is referenced by its offset in the file.
+  - Wwise
+    - The audio middleware software used in Game 2 and Game 3. The correct version of the Wwise Authoring Interface must be installed on your computer to replace audio in ME3, LE2, and LE3. Audio replacement for ME2 is currently not possible because we do not have access to the Wwise version used.
+  - ISACT
+    - The audio middleware software used in Game 1. We do not have access to this software, so we are unable to mod audio in Game 1. The acronym stands for Interactive Spatial Audio Composition Technology, and it was released by Creative Labs in the mid-2000s.
