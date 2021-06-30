@@ -20,8 +20,8 @@ In order to make effective communication about games, ensure you use the correct
   - MEM has two versions: < 500 and >= 500
       - < 500: Original Trilogy
       - \>= 500: Legendary Edition
-- M3 = ME3Tweaks Mod Manager
-- LEX = Legendary Explorer
+- M3 = ME3Tweaks Mod Manager (Mod generator, installer)
+- LEX = Legendary Explorer (Game editor)
 - LEC = Legendary Explorer Core (backend library used by many tools, including LEX)
 - ME3X = ME3Explorer (what LEX as based on)
 - ME3C = ME3ExplorerCore (backend library that LEC was based on)
@@ -32,7 +32,7 @@ In order to make effective communication about games, ensure you use the correct
 
 ## Groups
  - ME3Tweaks
-    - Development group led by Mgamerz
+    - Software development group led by Mgamerz, overall umbrella organization of many different pieces of software (including ME3Tweaks Mod Manager, ALOT Installer, ME3Explorer/Legendary Explorer, and more)
  - Public Modding Discord
     - Public discord for developers and users
  - Workshop
