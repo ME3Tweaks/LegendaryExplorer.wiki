@@ -47,6 +47,15 @@ In order to make effective communication about games, ensure you use the correct
     - The modding 'scene', which is essentially the modding community. Typically slanted more towards mod development rather than mod use
 
 ## Technical
+### General Terms
+  - UE3
+    - Unreal Engine 3, the game engine used for all three games, both OT and LE.
+  - .PCC
+    - Package file, see below. Stands for PC Cooked Console.
+  - TLK
+    - Talk Table. All text strings found in the game, including subtitles, item names/descriptions, etc. are contained in Talk Tables. Each string has a number, or string ref, that is used to identify it in the game. In Game 2 and 3, there is a single "global talk table" that contains all strings. DLC mods can add and replace entries in these files. In Game 1, many files have their own talk tables, which makes updating them more difficult.
+  - LOC_INT
+    - An internationally localized file, in English. These files typically contain audio and dialogue. Each game localization will have it's own set of these files with a different suffix.
 
 ### Package Terms
   - Package file
