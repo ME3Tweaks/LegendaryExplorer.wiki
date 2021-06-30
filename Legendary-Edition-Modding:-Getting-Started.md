@@ -43,7 +43,8 @@ In order to make effective communication about games, ensure you use the correct
 ## Colloquialisms
   - ME2 Curse
     - Mass Effect 2 (ME2) has long had very frustrating issues to deal with for what seem to be no apparent reason, and is this known as 'cursed'
-  - 
+  - Scene
+    - The modding 'scene', which is essentially the modding community. Typically slanted more towards mod development rather than mod use
 
 ## Technical
 
