@@ -7,7 +7,6 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 # File & Data format
 * [Textures in the Mass Effect Trilogy](https://github.com/ME3Tweaks/ME3Explorer/wiki/Textures-in-the-Mass-Effect-Trilogy)
 * [Mass Effect 2 Coalesced.ini file format](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-2-Coalesced.ini-file-format)
-* [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
 
 
 # Toolset
