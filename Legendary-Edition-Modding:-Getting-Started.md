@@ -62,7 +62,7 @@ In order to make effective communication about games, ensure you use the correct
 ## Technical
 ### General Terms
   - UE3
-    - Unreal Engine 3, the game engine used for all three games, both OT and LE.
+    - Unreal Engine 3, the game engine used for all three games, both OT and LE. Each game has a different version of the engine. LE games are mostly based on an updated version of ME3's engine.
   - .PCC
     - Package file, see below. Stands for PC Console.
   - TLK
