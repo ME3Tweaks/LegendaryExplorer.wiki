@@ -73,8 +73,14 @@ In order to make effective communication about games, ensure you use the correct
   - SFAR
      - Compressed archive file that contains all the files in a official BioWare DLC for ME3. All DLC uses the name 'Default.sfar' and can be unpacked using the toolset's DLC Unpacker tool. The Patch_001.sfar file is an exception; this DLC cannot be unpacked, but can be updated by ME3Tweaks Mod Manager.
   - ZLib 
-     - Lossless compressor algorithm used by ME3 for packages, textures, and SFARs.
+     - Lossless compressor algorithm used by ME3 for packages and textures.
   - LZO
      - Lossless compressor algorithm used by ME1 and ME2 for packages and textures.
   - Oodle
-     - Lossless compressor algorith used in LE1/2/3 for packages and textures.
+     - Lossless compressor algorithm used in LE1/2/3 for packages and textures.
+  - LZX 
+     - Lossless compressor algorithm used on Xbox 360 OT games's packages, textures, and ME3's SFARs on Xbox 360. You are very unlikely to ever encounter this.
+  - LZMA
+     - Lossless compressor algorithm that is the commonly used in '7z' archive files. This algorithm is also used on PS3 and WiiU OT games for textures and packages, as well as ME3's SFARs on PC/PS3/WiiU. Additionally, it is used in a lot of under-the-hood development in various software used in the scene.
+  - Huffman (sometimes called Huffman Tree)
+     - A text compressor that is used to shrink the disk size of text-based data
