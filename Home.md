@@ -11,7 +11,6 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 
 # Toolset
 * [How to build the toolset from source](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-to-build-the-toolset-from-source)
-* [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management)
 
 ### Modding Tools
 * **Package Editor.** [Basics](https://github.com/ME3Tweaks/ME3Explorer/wiki/Package-Editor-Basics)
