@@ -46,6 +46,19 @@ In order to make effective communication about games, ensure you use the correct
   - Scene
     - The modding 'scene', which is essentially the modding community. Typically slanted more towards mod development rather than mod use
 
+## Mod Formats
+ - modesc.ini
+   - Mods that install through ME3Tweaks Mod Manager require a moddesc.ini file to tell the program how to display and install the mod. 
+ - .m3m files
+   - A file type installable by ME3Tweaks Mod Manager which can merge changes into files without full file replacement. This mod type is known as a 'Merge Mod'.
+ - .tpf files (OT only)
+   - Contains texture data that can be installed by MEM versions < 500. TPF files are not supported in MEM versions >= 500.
+ - .mod files (OT only)
+   - A very old and obsolete mod format that could replace specific data in package files. It was version dependent and should never be used for new mods.
+ - .mem files
+   - Texture mod that can be installed by Mass Effect Modder. In the OT, it also can patch exports using it's 'xdelta' feature.
+
+
 ## Technical
 ### General Terms
   - UE3
