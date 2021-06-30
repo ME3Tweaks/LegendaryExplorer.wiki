@@ -68,3 +68,13 @@ In order to make effective communication about games, ensure you use the correct
     - The audio middleware software used in Game 2 and Game 3. The correct version of the Wwise Authoring Interface must be installed on your computer to replace audio in ME3, LE2, and LE3. Audio replacement for ME2 is currently not possible because we do not have access to the Wwise version used.
   - ISACT
     - The audio middleware software used in Game 1. We do not have access to this software, so we are unable to mod audio in Game 1. The acronym stands for Interactive Spatial Audio Composition Technology, and it was released by Creative Labs in the mid-2000s.
+
+### Compression Terms
+  - SFAR
+     - Compressed archive file that contains all the files in a official BioWare DLC for ME3. All DLC uses the name 'Default.sfar' and can be unpacked using the toolset's DLC Unpacker tool. The Patch_001.sfar file is an exception; this DLC cannot be unpacked, but can be updated by ME3Tweaks Mod Manager.
+  - ZLib 
+     - Lossless compressor algorithm used by ME3 for packages, textures, and SFARs.
+  - LZO
+     - Lossless compressor algorithm used by ME1 and ME2 for packages and textures.
+  - Oodle
+     - Lossless compressor algorith used in LE1/2/3 for packages and textures.
