@@ -926,6 +926,31 @@ The last thing to do is to connect the `ConvNode` of the first _Interp_ of the m
 _Figure 89_  
 
 ## Alternate Method for Targeting Matinee Cameras
+When learning how to control cameras, the way we did it was by creating an _InterpGroup_ with some `GroupName` property, usually that of the _matinee camera_ actor, and then targeting the camera via the `m_nmSFXFindActor` property.  
+
+![Figure 90](https://i.imgur.com/mBc9hYB.jpg)  
+_Figure 90_  
+
+However, there is an alternate method that does not involve the find actor property but requires a bit of sequence editing. The steps are as follow:  
+
+1. Open the _Interp_ corresponding to your _InterpData_ in the **Sequence Editor**.
+2. Add a new `VariableLink` with the name of the `CamGroup`, if it's not there already.
+3. Add a `BioSeqVar_ObjectFindByTag` object.
+4. Add a `m_sObjectTagToFind` property to the object, and make it target the tag of your _matinee camera_.
+5. Connect the object to the VarLink.  
+
+![Figure 91](https://i.imgur.com/t1ToG5U.jpg)  
+_Figure 91_  
+
+Here's the relationship between properties:  
+
+![Figure 92](https://i.imgur.com/ycxyncO.png)  
+_Figure 92_  
+
+In simple terms, we have an _InterpGroup_ named something containing the camera controls. Then there's an "input" in the _Interp_, matching that _InterpGroup_. And finally, we add an object to be affected by that group.  
+
+Now, given that this process takes a couple more steps than a simple property, the question arises of why would one want to follow this method. The answer to that would that in Mass Effect 3 there's no real need to target cameras this way. However, in Mass Effect 2 this is THE way to do it. In ME2 there is no `m_nmSFXFindActor` property for _InterpGroups_, so all actors (which include _matinee cameras_) are controlled this way. Besides that, since this technique applies to all actors, you can combine it with some sequence editing to get some pretty flexible options regarding which actor is targeted by some controls.
+
 ## EXPERIMENTAL: BioStage Editing
 
 # Miscellaneous  
