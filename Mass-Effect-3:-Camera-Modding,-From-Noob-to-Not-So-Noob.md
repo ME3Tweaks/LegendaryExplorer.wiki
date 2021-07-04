@@ -36,9 +36,12 @@ This guide has been written and tested with Mass Effect 3, but it's probably als
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
         - [Linear Camera Motion with Dedicated Tool](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-dedicated-tool)
         - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
+        - [Alternate Method for Targeting Matinee Cameras]https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#alternate-method-for-targeting-matinee-cameras)
+        - [EXPERIMENTAL: BioStage Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#experimental-biostage-editing)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Editing While the Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#editing-while-the-game-is-running)
+    - [Loading a Save While in a Conversation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#loading-a-save-while-in-a-conversation)
 - [Related Guides](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#related-guides)
 - [Final Words](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#final-words)
 
@@ -922,6 +925,9 @@ The last thing to do is to connect the `ConvNode` of the first _Interp_ of the m
 ![Figure 89](https://i.imgur.com/QTvZLFI.jpg)  
 _Figure 89_  
 
+## Alternate Method for Targeting Matinee Cameras
+## EXPERIMENTAL: BioStage Editing
+
 # Miscellaneous  
 Here are some topics that are useful for the camera modding process, but are definitely tangential.
 
@@ -1023,6 +1029,8 @@ All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Man
 
 ![Figure 91](https://i.imgur.com/rjEFkJR.jpg)  
 _Figure 91_  
+
+## Loading a Save While in a Conversation
 
 # Related Guides
 These are some guides that you'll probably be interested in for conversation and camera modding:
