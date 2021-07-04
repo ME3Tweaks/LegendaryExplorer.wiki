@@ -1056,6 +1056,7 @@ All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Man
 _Figure 91_  
 
 ## Loading a Save While in a Conversation
+There will be moments where you are editing only the start of a conversation, but it is a long one and maybe also leads to a long cutscene, so stopping midway to reload is not possible and it takes so long. What do you do? Simple! Open the in-game console and input `open biop_nor`. This will load you right away into the Normandy. From there you can just reload your save to continue editing. This paired with the previous advice will make your modding life way more efficient and painless.
 
 # Related Guides
 These are some guides that you'll probably be interested in for conversation and camera modding:
