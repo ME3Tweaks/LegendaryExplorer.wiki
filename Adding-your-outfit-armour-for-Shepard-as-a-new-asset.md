@@ -261,8 +261,13 @@ Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
 ```
    - Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
    - This bit is broken down to the name of your (1) PCC then the name of their (2) link then the name of the (3) model (see Figure 33)
+   - Try to follow the same naming conventions as the game to be on the safe side
+     - for example for the middle piece "SLYa" I've noticed all meshes seem to use 4 letters, 3 Capital letters and 1 lower case.
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
-   - PlotFlag=-1 means it is automatically in the locker
+   - PlotFlag=-1 means it is automatically in the locker#
+   - Make sure each new outfit/armour is on a new line
+   - ID=9000 this was a random number I chose but for each new outfit line it must be unique
+     - So to be on safe side anything greater than 220
 
 ![](https://i.imgur.com/GjKCe9V.png)
 
