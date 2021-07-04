@@ -36,8 +36,8 @@ This guide has been written and tested with Mass Effect 3, but it's probably als
     - [Creating Linear Camera Motion Across Multiple InterpDatas](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#creating-linear-camera-motion-across-multiple-interpdatas)
         - [Linear Camera Motion with Dedicated Tool](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-dedicated-tool)
         - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
-        - [Alternate Method for Targeting Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#alternate-method-for-targeting-matinee-cameras)
-        - [EXPERIMENTAL: BioStage Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#experimental-biostage-editing)
+    - [Alternate Method for Targeting Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#alternate-method-for-targeting-matinee-cameras)
+    - [EXPERIMENTAL: BioStage Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#experimental-biostage-editing)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Editing While the Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#editing-while-the-game-is-running)
@@ -934,7 +934,7 @@ _Figure 90_
 However, there is an alternate method that does not involve the find actor property but requires a bit of sequence editing. The steps are as follow:  
 
 1. Open the _Interp_ corresponding to your _InterpData_ in the **Sequence Editor**.
-2. Add a new `VariableLink` with the name of the `CamGroup`, if it's not there already.
+2. Add a new `VariableLink` with the same name as the `GroupName` property, if it's not there already.
 3. Add a `BioSeqVar_ObjectFindByTag` object.
 4. Add a `m_sObjectTagToFind` property to the object, and make it target the tag of your _matinee camera_.
 5. Connect the object to the VarLink.  
