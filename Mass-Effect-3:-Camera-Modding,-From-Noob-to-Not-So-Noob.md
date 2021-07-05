@@ -89,6 +89,8 @@ There you can see the following:
 5. **The Interpreter.** This area displays the _InterpDatas_, _InterpGroups_, and _Tracks'_ properties. What is displayed depends on what you have selected. When launching from the **Dialogue Editor**, you'll see the _InterpData's_ properties.
 6. **The InterpData list.** A list of all the _InterpDatas_ contained in the file, which you can use to quickly switch between them if you know their number.  
 
+**UPDATE:** In the newest versions of the tools the `Interpreter` tab has been renamed to `Properties`, but I ain't taking literally around 100 new screenshots, so keep that change in mind xD.
+
 A lot of the time, _InterpDatas_ will only have the _Conversation_ group, which means that only _switch cameras_ are being used in them. You can go to the [Other Topics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#other-topics) section to learn how to add the _InterpGroupDirector_ and _matinee camera_ groups if you don't want to just rely on _switch cameras_.
 
 ## Add/Remove/Reorder Keys/Items in a Track
@@ -991,6 +993,55 @@ _Figure 96_
 With that done, we can tweak the _BioStage_ without the risk of it affecting other things.
 
 ### Moving Nodes and Switch Cameras
+Now we're gonna get the _BioStage_ out of the game and into a 3D editing program, in this guide Blender, then edit the mesh and bring it back into the game.
+
+If you plan to use Blender, you'll need the following scripts:
+- [PSK import](https://github.com/Befzz/blender3d_import_psk_psa)  
+Install as a normal Blender addon.
+- [Fixed fbx export script](https://drive.google.com/file/d/1t6K2_M7vizbX6OhwaaUrLXfyw5_miQgN/view)
+Manually place into `Blender x.xx\x.xx\scripts\addons\io_scene_fbx`.  
+
+To export stuff back into the game, you'll need these too:
+- [FBX Converter 2013.3](https://www.autodesk.com/developer-network/platform-technologies/fbx-converter-archives)
+- [February 2015 Unreal Development Kit](https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk)
+
+With that done, find the PCC file containing your _BioStage_ and open it in **Mesh Explorer**. Then right-click the _BioStage_ mesh and select "Export Mesh to PSK with UModel".  
+
+![Figure 97](https://i.imgur.com/dNElHe5.jpg)  
+_Figure 97_
+
+Go into Blender, press `N` to open the sidebar, then in the "PSK/PSA" tab select "Import PSK" and select the mesh you exported.  
+
+![Figure 98](https://i.imgur.com/DF8cqvO.jpg)  
+_Figure 98_  
+
+Now you're gonna be able to see the _BioStage_ mesh and its skeleton. The skeleton is all the little lines you see, which are the bones. Each bone is read by the game as either a node or a _switch camera_. With the skeleton selected, press `Tab` to go into "Edit Mode", where you'll be able to select individual bones and see their names.  
+
+![Figure 99](https://i.imgur.com/NNRfgcJ.jpg)  
+_Figure 99_  
+
+Now you can inspect which bones correspond to what to move them around and place the nodes and cameras wherever you want.  
+My suggestion is to move them in their axis constrained. That is, with a  bone selected, press `G` to start moving it, and immediately press `x/y/z` to constrain the movement to that axis.  
+Given that when importing meshes into packages the mesh cannot have more bones, we cannot add new nodes or cameras, but just being able to move them to custom positions should be more than enough.  
+
+After you're done with your changes, go to `File > Export > FBX` and export your file, making sure to disable the "Add Leaf Bones" option under "Armature".  
+
+![Figure 100](https://i.imgur.com/aH57RO9.jpg)  
+_Figure 100_  
+
+To get the fbx into upk, which is the format **Meshplorer** requires, open the **FBX Converter**, add your fbx file, and click convert. Open the **UDK Editor**, and import the converted fbx into the "Content Browser".  Then right-click the package and hit "Save".  
+
+![Figure 101](https://i.imgur.com/jvdgNMs.png)  
+_Figure 101_  
+
+Now go back to **Mesh Explorer**, right-click the _BioStage_ mesh, and select "Replace MEsh from UDK".  
+If you get a message saying that the rotation has changed, open the mesh in the **Package Editor**, go to the "Binary Interpreter" tab, then click on `Rotation Origin`. This will show you the relevant hex code part, set all the highlighted code to zeros. Then hit "Save Hex Changes".  
+
+![Figure 102](https://i.imgur.com/056FAbI.jpg)  
+_Figure 102_  
+
+And we're done with the main bulk of editing! Now go in-game and see the result of your changes.
+
 ### Refining the Switch Cameras
 
 # Miscellaneous  
