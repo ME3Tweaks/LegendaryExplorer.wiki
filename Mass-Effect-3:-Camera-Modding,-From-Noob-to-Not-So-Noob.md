@@ -38,6 +38,9 @@ This guide has been written and tested with Mass Effect 3, but it's probably als
         - [Linear Camera Motion with Remote Camera](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#linear-camera-motion-with-remote-camera)
     - [Alternate Method for Targeting Matinee Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#alternate-method-for-targeting-matinee-cameras)
     - [EXPERIMENTAL: BioStage Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#experimental-biostage-editing)
+        - [Making It Unique](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#making-it-unique)
+        - [Moving Nodes and Switch Cameras](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#moving-nodes-and-switch-cameras)
+        - [Refining the Switch Cameras]((https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#refining-the-swich-cameras)
 - [Miscellaneous](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#miscellaneous)
     - [Setting up the Coalesced for Camera Editing](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#setting-up-the-coalesced-for-camera-editing)
     - [Editing While the Game is Running](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob#editing-while-the-game-is-running)
@@ -952,6 +955,15 @@ In simple terms, we have an _InterpGroup_ named something containing the camera 
 Now, given that this process takes a couple more steps than a simple property, the question arises of why would one want to follow this method. The answer to that would that in Mass Effect 3 there's no real need to target cameras this way. However, in Mass Effect 2 this is THE way to do it. In ME2 there is no `m_nmSFXFindActor` property for _InterpGroups_, so all actors (which include _matinee cameras_) are controlled this way. Besides that, since this technique applies to all actors, you can combine it with some sequence editing to get some pretty flexible options regarding which actor is targeted by some controls.
 
 ## EXPERIMENTAL: BioStage Editing
+When talking about _BioStages_ and _switch cameras_ I mentioned that they cannot be edited. This is not 100% true. The truth is that _BioStages_ cannot be edited with the **LegendaryExplorer** tools, and you only control _switch cameras_ rotation, FOV, and a bit of their DOF, but not without risk of having unforeseen effects somewhere else if the files are still in memory.  
+
+However, after running some experiments, I've found out that it is possible to edit a _BioStage_ to move around its nodes and cameras, and refine the camera position. All of this without causing issues, in theory, to other scenes. A big caveat though: This requires more testing, so I can't say it will work 100% of the time, but in theory, it should.  
+
+### Making It Unique
+The first thing we'll need to do is clone, rename, and relink the _BioStage_ so that no other part of the game gets theoretically affected by our changes.
+
+### Moving Nodes and Switch Cameras
+### Refining the Switch Cameras
 
 # Miscellaneous  
 Here are some topics that are useful for the camera modding process, but are definitely tangential.
