@@ -1021,7 +1021,7 @@ Now you're gonna be able to see the _BioStage_ mesh and its skeleton. The skelet
 _Figure 99_  
 
 Now you can inspect which bones correspond to what to move them around and place the nodes and cameras wherever you want.  
-My suggestion is to move them in their axis constrained. That is, with a  bone selected, press `G` to start moving it, and immediately press `x/y/z` to constrain the movement to that axis.  
+My suggestion is to move them in their axis constrained. That is, with a  bone selected, press `g` to start moving it or `r` to start rotating it, and immediately after press `x/y/z` to constrain the movement to that axis.  
 Given that when importing meshes into packages the mesh cannot have more bones, we cannot add new nodes or cameras, but just being able to move them to custom positions should be more than enough.  
 
 After you're done with your changes, go to `File > Export > FBX` and export your file, making sure to disable the "Add Leaf Bones" option under "Armature".  
@@ -1043,6 +1043,15 @@ _Figure 102_
 And we're done with the main bulk of editing! Now go in-game and see the result of your changes.
 
 ### Refining the Switch Cameras
+The last step is setting the proper rotation, FOV, and DOF values for the _switch cameras_ you moved around. Simply go to the _BioStage_, find the Camera item in the `m_aCameraList` array, and tweak the values to what you need.  
+
+![Figure 103](https://i.imgur.com/3CaJ3qa.jpg)  
+_Figure 103_  
+
+Here's a before and after of a tweaked _switch camera_ and a node moved around (where Raan stands):  
+
+![Figure 104](https://i.imgur.com/9ODR13M.png)
+_Figure 104_
 
 # Miscellaneous  
 Here are some topics that are useful for the camera modding process, but are definitely tangential.
@@ -1092,8 +1101,8 @@ The basic QoL lines we're gonna add in **step 5** are these:
 
 In the end, it should look like this:  
 
-![Figure 90](https://i.imgur.com/i96g9Oy.png)  
-_Figure 90_  
+![Figure 105](https://i.imgur.com/i96g9Oy.png)  
+_Figure 105_  
 
 What we've set up allows you to move the camera freely with the flycam during a conversation, and move it up and down with the E and Q keys.
 
@@ -1143,8 +1152,8 @@ Camera modding is a process that requires a lot of trial and error. If you had t
 
 All you need to do is install the `AutoTOC ASI v2` ASI mod through the **ASI Manager*. Then, as long as you are directly editing **PCC files** inside the game installation folder, you can save the files and you'll see the changes after you load a save.    
 
-![Figure 91](https://i.imgur.com/rjEFkJR.jpg)  
-_Figure 91_  
+![Figure 106](https://i.imgur.com/rjEFkJR.jpg)  
+_Figure 106_  
 
 ## Loading a Save While in a Conversation
 There will be moments where you are editing only the start of a conversation, but it is a long one and maybe also leads to a long cutscene, so stopping midway to reload is not possible and it takes so long. What do you do? Simple! Open the in-game console and input `open biop_nor`. This will load you right away into the Normandy. From there you can just reload your save to continue editing. This paired with the previous advice will make your modding life way more efficient and painless.
