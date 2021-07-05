@@ -960,7 +960,35 @@ When talking about _BioStages_ and _switch cameras_ I mentioned that they cannot
 However, after running some experiments, I've found out that it is possible to edit a _BioStage_ to move around its nodes and cameras, and refine the camera position. All of this without causing issues, in theory, to other scenes. A big caveat though: This requires more testing, so I can't say it will work 100% of the time, but in theory, it should.  
 
 ### Making It Unique
-The first thing we'll need to do is clone, rename, and relink the _BioStage_ so that no other part of the game gets theoretically affected by our changes.
+The first thing we'll need to do is clone, rename, and relink the _BioStage_ so that no other part of the game gets theoretically affected by our changes.  
+
+1. Clone (the clone tree option) the _BioStage_ object inside `PersistenLevel`.
+2. Set its `tag` property to a unique name.
+3. Clone (the clone tree option) the _BioStage_ and _SkeletalMesh_.
+4. In the "Metadata" tab, set their names to something unique. Then set their indexes to 0, including the two `Components` inside the _BioStage_.
+
+![Figure 93](https://i.imgur.com/cktGnSb.jpg)  
+_Figure 93_  
+
+5. Go to the _BioStage_ object inside `PersistentLevel`, and in the "Metadata" tab set its `Archetype` to be the _BioStage_.
+6. Repeat the same process for the `CylinderComponent` and `SkeletalMeshComponent` inside the _BioStage_.
+
+![Figure 94](https://i.imgur.com/rWPHIgg.jpg)   
+![Figure 94](https://i.imgur.com/xIMaA3M.jpg)  
+![Figure 94](https://i.imgur.com/bOpLGVJ.jpg)  
+_Figure 94_  
+
+7. Go to the `BioWorldInfo` and add an array element pointing to the _BioStage_ in its `ClientDestroyedActorContent` property.
+
+![Figure 95](https://i.imgur.com/x1pR5LM.jpg)  
+_Figure 95_  
+
+8. Go to the `SkeletalMeshComponent` inside the _BioStage_ and set its `SkeletalMesh` property to your cloned `SkeletalMesh`.  
+
+![Figure 96](https://i.imgur.com/WECJUCM.jpg)  
+_Figure 96_ 
+
+With that done, we can tweak the _BioStage_ without the risk of it affecting other things.
 
 ### Moving Nodes and Switch Cameras
 ### Refining the Switch Cameras
