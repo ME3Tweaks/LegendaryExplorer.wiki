@@ -48,7 +48,6 @@ _Figure 04_
    - BioG stands for BioGame
    - HMF for Human Female
    - N7Slayer is my name for what I am making
-   - R 
 
 ![](https://i.imgur.com/OepmObg.png)
 
@@ -74,6 +73,7 @@ _Figure 08_
 
 10. Now locate the PCC file you want to use to get a base for your mesh (see Figure 09)
     - But good base meshes depends on what the mesh is
+    - Even if making a team members outfit for Shepard it is always best to use one of the options below. As it can cause the mesh to not load if the base mesh you start with is a squads outfit. Not sure why. So to be safe always use a mesh below as a base.
     - For casual BIOG_HMM_ARM_CTH_R.pcc / BIOG_HMF_ARM_CTH_R.pcc
     - For Armours BIOG_HMM_ARM_HVY_R.pcc / BIOG_HMM_ARM_SHP_R.pcc / BIOG_HMF_ARM_HVY_R.pcc / BIOG_HMF_ARM_SHP_R.pcc
  a. So 1 locate the PCC, click on it so it appears in the bottom bar like 2 in Figure 09 and then click 3 Open
@@ -143,6 +143,47 @@ _Figure 16_
 ![](https://i.imgur.com/YMlaoAH.png)
 
 _Figure 17_
+
+**Quick FBX Information** - Skip to Step 19 if you are importing PSK
+ - In your PCC you may run into Yaw issues on import if you made your UPK with an FBX these are fixable don't worry. The yaw issue will look like this (see FBX Figure 01)
+
+![](https://i.imgur.com/63v2H1i.png)
+
+_FBX Figure 01_
+
+ - To fix Yaw issues, open your package in Package editor once you've saved your mesh in meshplorer
+  - Either by right clicking the mesh and go to package editor (see FBX Figure 04)
+  - Or opening package editor by the normal means
+
+![](https://i.imgur.com/qQhFIe3.png)
+
+_FBX Figure 02_
+
+- Now go to Binary Interpreter with your mesh selected and click Parse Binary (see FBX Figure 03)
+
+![](https://i.imgur.com/q3mwKrv.png)
+
+_FBX Figure 03_
+
+- Find the section that says Rotation Origin (see FBX Figure 04)
+
+![](https://i.imgur.com/VG3eWWB.png)
+
+_FBX Figure 04_
+
+- In the highlighted area change the non 00 values to 00 (see FBX Figure 05)
+
+![](https://i.imgur.com/VG3eWWB.png)
+
+_FBX Figure 05_
+
+- Once all values are 00 in the yellow area Save Hex Changes, parse binary again just to confirm under Rotation Origin that Yaw is now 0 (see FBX Figure 06)
+
+![](https://i.imgur.com/vTMM2Nc.png)
+
+_FBX Figure 06_
+
+Now you are ready to move on to step 19
 
 19. This happens when the mesh you imported over doesn't have enough Materials applied as you need (see Figure 18)
 
@@ -260,7 +301,7 @@ Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
 ,GameEffects=("SFXGame.SFXGameEffect_Gear_N7Torso"),ID=9000,PlotFlag=-1,Type=CustomizableType_Torso)
 ```
    - Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
-   - This bit is broken down to the name of your (1) PCC then the name of their (2) link then the name of the (3) model (see Figure 33)
+   - This bit is broken down to the name of your (1) PCC then the name of their (2) link (folder) then the name of the (3) model (see Figure 33)
    - Try to follow the same naming conventions as the game to be on the safe side
      - for example for the middle piece "SLYa" I've noticed all meshes seem to use 4 letters, 3 Capital letters and 1 lower case.
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
