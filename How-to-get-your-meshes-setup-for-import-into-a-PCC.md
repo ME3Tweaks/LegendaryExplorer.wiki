@@ -2,6 +2,12 @@ In this tutorial I won't be showing you how to create your mesh itself, but here
 
 For creating your mesh though it is best to import an existing game mesh to know the proper size proportions you need. As well as having a skeleton to assign your mesh to, as well as for making your weights.
 
+# PSK or FBX
+  - PSK is handy if you are just editing or using vanilla parts from the games.
+  - FBX is handy if you are adding anything from outside the game. 
+  - For example if you run into your mesh tearing with PSK try FBX
+  - For either format you still need to PSK import on a vanilla LE mesh in order to get the skeleton for your mesh and compare for size
+
 # **Blender Import**
 
 this is the [tool](https://github.com/Befzz/blender3d_import_psk_psa) I use for importing the games PSK's
@@ -10,13 +16,16 @@ this is the [tool](https://github.com/Befzz/blender3d_import_psk_psa) I use for 
 3. Find io_import_scene_unreal_psa_psk_280.py and click Install Addon
 4. Click on the little box to the left of import/export Import Unreal Skeleton Mesh to turn it on. Should get a little tick
 5. now in import you should have an import option
-6. when importing do not have scale down ticked like the below image (See Figure 01). Otherwise you end up with some very tiny meshes once in game. 
+6. If you plan to export as FBX you can click import with the default import settings.
+
+# Next Steps are for if you plan to use PSK as export only.
+6. when importing do not have scale down ticked unless you plan to export as FBX like the below image (See Figure 01). Otherwise you end up with some very tiny meshes once in game. 
 
 ![Step 6](https://i.imgur.com/mD7l6fM.png)
 _Figure 01_
 
 Quick Note on the scale of the meshes. So you'll know if you accidentally forgot to untick Scale Down
-Look at the blue circle on both images that is the Incorrect Size for making/editing models for Mass Effect.
+Look at the blue circle on both images that is the Incorrect Size for making/editing models for Mass Effect with the PSK format.
 
 Zoomed in on the incorrect size
 
@@ -57,7 +66,35 @@ _Figure 04_
 
 # **Blender Export**
 
-# Export as PSK for meshes with one UV
+# FBX Export
+
+So in the first images showing comparison on size. You see that tiny mesh? that is the size of the mesh you want to be working with if you're using the FBX format.
+
+So if working with a non vanilla mesh you want to convert for the game sometimes FBX format is best. It does require a few more steps, but if it fixes any issues your mesh may get with PSK then this is the best bet for you.
+
+For FBX export there is a tool [for sale](https://blendermarket.com/products/better-fbx-importer--exporter) for blender that allows you to export the fbx in the 2013 format, which would remove the need for the fbx converter 2013.3 linked below.
+
+For export you need an edited fbx script if not using the bought one, as default blender exports the skeletons with +1 bone which will cause issues on import into a PCC. Apparently 2.93 of blender doesn't add the extra bone but if you still get the extra bone your blender may be trying to use an old script of fbx export if you have more than one version of blender. Like I do as 2.79 is the best tool for me to use for modding other games where newer blender causes issues.
+
+The fixed fbx script can be found [here](https://discord.com/channels/349304461849788428/349304461849788429/780879854803222568) on the Mass Effect Modding Discord. Copy it over the original version of the script. Mine can be found here: 
+ - C:\Program Files (x86)\Steam\steamapps\common\Blender\2.93\scripts\addons\io_scene_fbx
+
+Also remember to have add leaf bones unticked as those tend to add new bones too. (see FBX Figure 01)
+
+![](https://i.imgur.com/qJq2maA.png)
+
+_FBX Figure 01_
+
+If not using the bought fbx script you will also need the FBX Converter 2013.3 to convert your exported FBX into the correct format for UDK.
+[Site](https://www.autodesk.com/developer-network/platform-technologies/fbx-converter-archives) Direct Downloads | [32bit](https://images.autodesk.com/adsk/files/fbx20133_converter_win.exe) | [64bit](https://images.autodesk.com/adsk/files/fbx20133_converter_win_x64.exe) | [Mac](https://images.autodesk.com/adsk/files/fbx20133_converter_mac.pkg.tgz)
+
+Drag and drop your FBX over the FBX Converter then click convert (see FBX Figure 02)
+
+![](https://i.imgur.com/qe8jB7u.png)
+
+_FBX Figure 02_
+
+# PSK Export
 
 [this](https://github.com/DarklightGames/io_export_psk_psa) is the tool I use to export as a psk from blender.
 1. To install this tool in latest blender unzip the download
