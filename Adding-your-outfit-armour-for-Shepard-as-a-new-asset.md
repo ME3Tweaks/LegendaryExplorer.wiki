@@ -334,7 +334,7 @@ _[Figure 33](https://i.imgur.com/GjKCe9V.png)_
 > +CasualAppearances=(ID=9001,Type=CustomizableType_Torso,Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL",bHasBreather=False,bHideHead=False,bHideHair=False),PlotFlag=-1)
  - For FullBody/Torso the material line does not work. The new material needs to be added directly to a copy of the mesh in the PCC and added as an extra option
 
-# Editing your BioGame.ini for ME3OT/LE3
+# Editing your BioGame.xml for ME3OT/LE3
 This part of the tutorial will be repeating a few things from the linked tutorials at the beginning of this one.
 So this presumes you know what I am talking about and already have set up a BioGame.xml in your unpacked Default_DLC_MOD_YOURMODNAME.bin
 
@@ -344,10 +344,22 @@ So this presumes you know what I am talking about and already have set up a BioG
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
    - PlotFlag=-1 means it is automatically in the locker
 
-
 ![](https://i.imgur.com/yePH3rP.png)
 
 _[Figure 34](https://i.imgur.com/yePH3rP.png)_
+
+# Editing your BioGame.xml for your outfit to show on the Prologue Scene on Earth
+Thank you to munchyfly for suggesting the type 4 and type 3 as sadly type 0 didn't work for this
+
+In your BioGame.xml add the vanilla lines for the prologue outfit (CHTi)
+> <Value type="4">(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",MaleMaterialOverride="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_CLN_MAT_1a",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL",FemaleMaterialOverride="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MAT_1a"),Id=4,PlotFlag=-1,Type=CustomizableType_Torso)</Value>
+<Value type="4">(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",MaleMaterialOverride="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_DMG_MAT_2a",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL",FemaleMaterialOverride="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MAT_2a"),Id=5,PlotFlag=21752,Type=CustomizableType_Torso)</Value>
+ - Changing the Type 2 to Type 4 to remove these lines, sadly Type 0 doesn't work so we first have to remove the lines then add our new lines
+
+> <Value type="3">(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL"),Id=4,PlotFlag=-1,Type=CustomizableType_Torso)</Value>
+<Value type="3">(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL"),Id=5,PlotFlag=21752,Type=CustomizableType_Torso)</Value>
+ - This example is still showing the vanilla mesh, so you just need to copy the section from your casual/armour
+ - So for my Jacob armour it would be adding these to each Type 3 line over the vanilla mesh Male="BioG_HMM_JACb_R.JACb.HMM_ARM_JACb_MDL",Female="BioG_HMF_JACb_R.JACb.HMF_ARM_JACb_MDL" 
 
 # Finishing your Mod
 
