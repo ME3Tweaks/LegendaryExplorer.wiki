@@ -2,11 +2,9 @@ First thank you to mrjack900 for helping with installing images into the store a
 
 So this tutorial presumes you have your new assets ready to be added to the store. For example if you followed this tutorial [Adding your outfit armour for Shepard as a new asset](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) to set up your PCC and now all you are planning on doing is adding an option for your stuff to be in the store or just want them in the store.
 
-# Why is this only for LE3? 
+# Why is this tutorial only for LE3? 
 
 Well simply put because LE3 is a lot easier to do this per modder. For LE2 if you want it added to the store it is more complicated as unlike LE3 it doesn't use conditionals instead it uses sequences. Which are much easier to clash with each other. Doesn't mean you can't try, just means be aware your store edits may clash with others. As I was told you have to work some magic as two items with the same store ID can cause conflicts even within your own mod.
-
-If you want a more accessible option the creator of this mod [Expanded Shepard Armory (ME2LE)](https://www.nexusmods.com/masseffectlegendaryedition/mods/5) has made it so you can add things to the store via his mod. Your mod will still be on its own page but the code that activates it in the store would then be in ESA. So both your mod and ESA will be a requirement. When messaging the creator remember to be polite and he will tell you what he needs and what the optional store option in your mod needs. As LE2 is much more complicated and is much easier to run into conflicts with other mods. This is a huge thing from Khaar. So big thank you for making things easier for LE2 store additions.
 
 # Extra Tip
 
