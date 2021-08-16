@@ -116,6 +116,9 @@ Do this in the following order.
 
 ## **6. Hex editing to link in the new conditional**
 
+> You may be able to skip this section by using Package Editor's experimental "Relink tree and update functions" feature. Be sure to back up your file BEFORE attempting this. You can find it by ticking "Enable experiments (Warning: dangerous)" under the "Debugging" menu. To use it: highlight the Class (or an individual Function), then select:
+> `Experiments -> Other people's box of Legos -> Relink children tree and update local functions`
+
 Okay, this is the most complicated bit. We need to do some hex editing to link up the conditional. For this we need to be familiar with two things. 
 
 1) the `INSERT` key on your keyboard. This will toggle the cursor from Insert Mode (where you type and push the text ahead further onwards) and Overtype Mode (where you are overwriting the highlighted character).
