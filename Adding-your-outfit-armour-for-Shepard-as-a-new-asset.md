@@ -85,8 +85,14 @@ _[Figure 08](https://i.imgur.com/C9AFgrg.png)_
 _[Figure 09](https://i.imgur.com/TyERClb.png)_
 
 11. Find the mesh in the vanilla PCC then click and drag it over to the first line in your new DLC PCC (see Figure 10)
-    - Repeat dragging over materials, textures until you have the amount your mesh needs
-    - Materials can be from any PCC as long as you replace the textures with the ones for your mesh needs
+    - Repeat dragging over material instance constants, textures until you have the amount your mesh needs
+    - Material instance constants can be from any PCC as long as you replace the textures with the ones for your mesh needs
+      - If making optional recolours for Casuals remember you only need a new material instance constant + a new diffuse and or new normal/specular if those aren't 100% identical. And then use material override in the dlc Coalesced to apply the new textures to the mesh Explained later in the tutorial. 
+
+The new colour/variation does not need a duplicate of the mesh + normal and spec if they are identical to your first version. Just point your new material instance constant to them.
+
+Alternatively for recolours you could ship them as MEM mods. Just remember to inform your users to install content mods first and textures last.
+
     - Textures from companions/npcs are best imported over to create it as a new texture this way texture mods won't replace both yours for Shepard and the companion the texture came from
 
 ![](https://i.imgur.com/widvuNx.png)
@@ -101,7 +107,7 @@ _[Figure 10](https://i.imgur.com/widvuNx.png)_
 
 _[Figure 11](https://i.imgur.com/5W6J7s5.png)_
 
-13. Now let's focus on your DLC PCC we are making. Let's add a few new names for our textures, materials and mesh via Tools > Add Name *see Figure 12)
+13. Now let's focus on your DLC PCC we are making. Let's add a few new names for our textures, material instance constants and mesh via Tools > Add Name *see Figure 12)
 
 ![](https://i.imgur.com/cwq7oV5.png)
 
