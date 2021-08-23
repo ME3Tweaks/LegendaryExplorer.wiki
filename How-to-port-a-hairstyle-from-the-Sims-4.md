@@ -147,10 +147,14 @@ Import from File' button click the dropdown menu and select 'Create new TFC', th
 
 For LE1, we will need to take some steps to deal with the TFC. In the same folder the package file resides in, a .tfc file should have generated. Cut that .tfc file, and navigate a few folders up the folder structure until you see a file called moddesc.ini. In the same folder that moddesc.ini resides in, create a new folder called 'TFC' and paste the .tfc file in there. Copy the name of the .tfc file you pasted. Go back and open the moddesc.ini file and add the following lines:
 
-[BASEGAME]
-moddir = TFC
-addfiles = [your_tfc_filename.tfc
-addfilestargets = BioGame\CookedPCConsole\[your_tfc_filename].tfc
+> [BASEGAME]
+
+> moddir = TFC
+
+> addfiles = [your_tfc_filename.tfc
+
+> addfilestargets = BioGame\CookedPCConsole\[your_tfc_filename].tfc
+
 
 Don't forget the file extensions, and save. You can now apply your mod with ME3Tweaks. You still need to make the hairstyle used by your character. Open up the save editor and open the 'Head Morph' tab. By default the hair mesh field will be expanded. You will need to know what needs to be filled in here. Open the package editor and open your package and select your mesh. Open the 'Metadata' tab. What needs to be filled in is what is listed in the 'Instanced full path' field prefixed with your package file name.
 
