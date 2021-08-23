@@ -24,7 +24,7 @@ An image editor like Photoshop or GIMP, I will be using the latter.
 
 # Extracting files from Sims package:
 
-If you have downloaded a hairstyle for The Sims 4 you will get it in a file with a .package file. We will use Sims4Studio to extract the relevant files from this .package file. When you open Sims4Studio you want to click **My Projects** and open the .package file you downloaded. Then you need to extract the mesh and the diffuse texture. The diffuse texture will by default be highlighted for export.
+If you have downloaded a hairstyle for The Sims 4 you will get it in a file with a .package file extension. We will use Sims4Studio to extract the relevant files from this .package file. When you open Sims4Studio you want to click **My Projects** and open the .package file you downloaded. Then you need to extract the mesh and the diffuse texture. The diffuse texture will by default be highlighted for export.
 ![](https://i.imgur.com/D5HDb04.png)
 
 the mesh would be exported from the meshes tab
