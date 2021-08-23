@@ -151,7 +151,7 @@ For LE1, we will need to take some steps to deal with the TFC. In the same folde
 
 > moddir = TFC
 
-> addfiles = [your_tfc_filename.tfc
+> addfiles = [your_tfc_filename].tfc
 
 > addfilestargets = BioGame\CookedPCConsole\[your_tfc_filename].tfc
 
