@@ -29,24 +29,28 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 # Tutorials
 **All games**
 * [*intermediate*] [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) (Package Editor, Conditionals Editor, Plot Editor)
+* [*advanced*] [Adding your outfit armour for Shepard as a new asset](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) (Package Editor, Mesh Explorer) - Game 2 and Game 3 only
 
-**ME1**
+**ME1 & LE1**
 * [*intermediate*] [How to port a hairstyle from The Sims 4](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-port-a-hairstyle-from-the-Sims-4)
 * [*intermediate*] [Modifying 2DA tables via a DLC mod, 55tumbl](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Modifying-2DA-tables-via-a-DLC-mod-(ME1-LE1)) (Package Editor)
-* [*advanced*] [Creating ME1 DLC mods with custom textures](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-ME1-DLC-mods-with-custom-textures)
+* [*advanced*] [Creating ME1 DLC mods with custom textures](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-ME1-DLC-mods-with-custom-textures) (Not applicable to LE1)
 
-**ME2**
+**ME2 & LE2**
 * [*easy*] [Adding powers to ME2 Shepard](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-powers-to-ME2-characters) (Package Editor, Coalesced and in-game console)
+* [*easy*] [How to make your LE2 Coal Edits into the more compatible DLC Mods](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-make-your-LE2-Coal-Edits-into-the-more-compatible-DLC-Mods) (Coalesced)
 * [*advanced*] [Creating Startup Files and Adding Custom Conditionals for ME2 Mods](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Startup-Files-and-Adding-Custom-Conditionals-for--ME2-Mods) (Package Editor)
 
-**ME3**
+**ME3 & LE3**
 * [*easy*] [Adding Helmets Back To Cutscenes That Remove Them](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-Helmets-Back-To-Cutscenes-That-Remove-Them) (Package Editor)
 * [*easy*] [How To Change Hair, Eye, and Skin Color for NPCS](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-To-Change-Hair,-Eye,-and-Skin-Color-for-NPCS) (Package Editor)
 * [*easy*] [Make a new email](https://github.com/ME3Tweaks/ME3Explorer/wiki/Make-a-new-email) (Coalesced and TLK Editor)
-* [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Meshplorer)
+* [*easy*] [How to make your LE3 Coal Edits into the more compatible DLC Mods](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format) (Coalesced)
+* [*intermediate*] [Mass Effect 3 Camera Modding: From Noob to Not So Noob](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob) (Package Editor, Interp Editor)
+* [*intermediate*] [Adding your assets to the Store](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-assets-to-the-Store-in-LE3) (Package Editor, Coalesced, ME3Tweaks Mod Manager)
+* [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Mesh Explorer)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
-* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Soundplorer, Dialogue Editor)
-* [*intermediate*] [Mass Effect 3 Camera Modding: From Noob to Not So Noob](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding,-From-Noob-to-Not-So-Noob) (Package Editor, Interp Viewer)
+* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Sound Explorer, Dialogue Editor)
 
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
