@@ -17,12 +17,12 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 * **Package Editor.** [Basics](https://github.com/ME3Tweaks/ME3Explorer/wiki/Package-Editor-Basics)
 * **Dialogue Editor.** [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
 * **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
+* [Unrealscript in LegendaryExplorer](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-in-LegendaryExplorer)
 
 ### Utilities
 * **Asset Database.** [Quickly find assets](https://github.com/ME3Tweaks/ME3Explorer/wiki/Finding-in-game-assets-quickly-%28Asset-Database%29)
 * **Package Dumper.** [Find very specific usages of things](https://github.com/ME3Tweaks/ME3Explorer/wiki/Find-very-specific-usages-of-things-with-Package-Dumper)
 * **Misc.** [Debugging the Mass Effect Trilogy](https://github.com/ME3Tweaks/ME3Explorer/wiki/Debugging-the-Mass-Effect-Trilogy)
-
 
 
 
