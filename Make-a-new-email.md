@@ -24,12 +24,18 @@ Remember to put all your entries under the Male section of the tlk, which is the
 Now that we’re done with creating the email itself, we need to add it to your inbox. For that, use the Coalesced editor and convert your mod’s coalesced (format: Default_DLC_MOD_YourModName.bin) to an xml format. Now you’ll notice that a folder has been created. That’s because the coalesced has been converted in a bunch of smaller xml files. Open the BioUI.xml, we’re now gonna add the email into the system. 
 
 
-Assuming you want the email to be sent to the Normandy terminal, here’s what you’ll need to do: under the <Sections>, add  <Section name=”sfxgamecontent.sfxguidata_mail_normandy”>.
-Then, add a <Property name=”maillist”>. You’re telling the game that you want your content to be added to the normandy email system, and in the mail list. Then each new line is a new email.Here’s a template: 
+Assuming you want the email to be sent to the Normandy terminal, here’s what you’ll need to do: under the `<Sections>`, add  `<Section name=”sfxgamecontent.sfxguidata_mail_normandy”>.`
+
+Then, add a `<Property name=”maillist”>`. You’re telling the game that you want your content to be added to the normandy email system, and in the mail list. Then each new line is a new email. Here’s a template: 
+
+```xml
 <Value type=”3”>(MailTitle=TitleID, MailBody=BodyID, MailStatePlot=PlotID, SendConditional=ConditionalID, SmallImage=””)</String>
+```
+
 Let’s decrypt this: the TitleID and the BodyID are the id’s you’ve given to your strings earlier in your tlk. The MailStatePlot is what the game updates to know if the player has read the message: if it’s 0 the email wasn’t sent, if it’s 1 it’s been sent but not read, if it’s 2 it’s been sent and read. Finally the SendConditional is the condition upon which the email is sent. This relates to Plot ID’s, for which you can find a list of commonly used ones in Plot DB in ME3Explorer.
 Example of a complete BioUI.xml structure:
 
+```xml
 <CoalesceAsset id="BioUI" name="bioui.ini" source="..\..\biogame\config\bioui.ini">
 	<Sections>
 		<Section name="sfxgamecontent.sfxguidata_mail_normandy">
@@ -40,7 +46,7 @@ Example of a complete BioUI.xml structure:
 		</Section>
 	</Sections>
 </CoalesceAsset>
-
+```
 
 Now that you’ve filled all of this with what you wanted, go back to the Coalesced Editor, and to reagglomerate your coalesced, select the xml with the same name as the original bin. It will automatically change conversion to Binary and you just have to click convert. Don’t forget to copy the bin back into the CookedPCConsole of the DLC mod if you didn’t change the output.
 
