@@ -96,7 +96,7 @@ _Figure 13_
    - this is found in LE3/ME3 Coalesced files and is usually the default value. As you will see with the photomodetetherdistance type
 
  - types we will use in our edited LE3/ME3 Coalesced edits so to our Default_DLC_MOD_YOURMODNAMEHERE.bin 
-   - 0 = this will override a line
+   - 0 = this will override a non-array line what this means is that this will not work for outfits even if you are only editing the effects
    - 3 = Adds the line you have written
    - 4 = Removes the line you are referencing. Must be vanilla in order to be removed
 
