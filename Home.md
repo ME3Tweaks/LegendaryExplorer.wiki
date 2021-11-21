@@ -11,9 +11,9 @@ If you're a mod developer and want to write a tutorial on how to do something mo
 
 
 # Toolset
-* [How to build the toolset from source](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-to-build-the-toolset-from-source)
+You can download stable releases of the toolset from the Releases tab, or you can download stable and nightly releases with [ME3Tweaks Mod Manager](https://me3tweaks.com/modmanager/). You can also [build the toolset from source.](https://github.com/ME3Tweaks/ME3Explorer/wiki/How-to-build-the-toolset-from-source)
 
-### Modding Tools
+### Core Editors
 * **Package Editor.** [Basics](https://github.com/ME3Tweaks/ME3Explorer/wiki/Package-Editor-Basics)
 * **Dialogue Editor.** [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
 * **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
