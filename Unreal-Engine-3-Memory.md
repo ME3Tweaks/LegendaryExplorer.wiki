@@ -9,4 +9,4 @@ Objects under TheWorld are stored under an object the same name as their level f
 
 
 Here's an example of a file loading, and how having naming conflicts outside of your changes will cause your changes to not take effect.
-![Slide](https://i.imgur.com/23Wvci9.png)
+![Slide](https://i.imgur.com/xLtwtig.png)
