@@ -87,7 +87,7 @@ _Figure 7_
 
 ***
 
-> _It is now possible to add a new InterpTrack to an InterpGroup directly within the Interp Editor. It will add a generic InterpTrack with a few common default properties. The tutorial below was written before this feature was implemented and shows the original method of cloning in from elsewhere. This has the benefit of teaching you how to manually link in the track, and providing the correct properties and arrays. However once you are familiar with the process you will likely find adding InterpTracks directly is more efficient._
+> _It is now possible to add a new `InterpTrack` to an `InterpGroup` directly within the Interp Editor. It will add a generic `InterpTrack` with a few common default properties. The tutorial below was written before this feature was implemented and shows the original method of cloning in from elsewhere. This has the benefit of teaching you how to manually link in the track, and providing the correct properties and arrays. However once you are familiar with the process you will likely find adding `InterpTracks` directly is more efficient._
 
 ***
 
