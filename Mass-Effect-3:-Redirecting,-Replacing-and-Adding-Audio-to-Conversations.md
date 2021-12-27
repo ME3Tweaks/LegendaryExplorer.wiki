@@ -85,6 +85,12 @@ You should be in the Dialogue Editor, and should select the new node you have cr
 
 _Figure 7_
 
+***
+
+> _It is now possible to add a new InterpTrack to an InterpGroup directly within the Interp Editor. It will add a generic InterpTrack with a few common default properties. The tutorial below was written before this feature was implemented and shows the original method of cloning in from elsewhere. This has the benefit of teaching you how to manually link in the track, and providing the correct properties and arrays. However once you are familiar with the process you will likely find adding InterpTracks directly is more efficient._
+
+***
+
 Next, you need to open a .pcc file that contains an `InterpTrack` named `SFXInterpTrackPlayFaceOnlyVO`. The holy grail: the FOVO. Files with `LOC` in the title are a likely bet, but you can also generate a list of possible files by using the Asset Database in ME3Explorer and searching for the item on the “Classes” tab. 
 
 I will be using Export `2000` in `BioA_Cat002_050Shuttle_LOC_INT.pcc`. 
@@ -264,6 +270,13 @@ Obviously you don’t need to do this after every line, but you don’t have to 
 As noted in **Step 8**, just adding a custom TLK string to a dialogue node will replace the subtitles, but will also break the links between the TLK string, the FaceFX and the audio. The audio and FaceFX naming conventions include this string, and must be updated. 
 
 So if you do a simple overwrite for the audio on a particular node, and want to update the subtitles to match, the first thing you need to do is add a new text string to your TLK file. 
+
+
+***
+
+> _The process of renaming various assets to refer to your new TLK string is explained in full below. It is worth doing this manually at least once in order to understand what you are doing. However, since the initial version of this tutorial, a useful experimental feature has been added to Legendary Explorer that will automate the process and rename the FaceFX, audio and wwisebanks for you. Select the node you wish to rename in the Dialogue Editor, navigate to the Experiments menu at the top, then Exkywor's Buttons for Lazy People, and then "Change Native Node String Ref". Enter the new string number you added to your TLK and click "Okay". Job done!_
+
+***
 
 Next, in the Dialogue Editor, navigate to the node where you want to replace the subtitle. Go to the Assets tab, open the FaceFX editor, and look at the bottom left corner. You will see three places where the current Line String Ref forms all or part of an entry. Double-click on these entries and replace the current Line String Ref with your new one.  (See _Figure 21_ in blue, green and red). You will need to do this for both genders.
 
