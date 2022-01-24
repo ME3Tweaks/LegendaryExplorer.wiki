@@ -2,7 +2,7 @@
 
 [***FaceFX***](https://facefx.com/) is a proprietary facial animation system designed for use with Unreal Engine and created by OC3 Entertainment. It was used in the creation of both the original *Mass Effect* trilogy and the *Legendary Edition*. The exact version used was 1.7.3.1 and BioWare made modifications to accommodate Wwise (the audio encoding system ME2, ME3, and LE2 and LE3 use) as well as an internal animation tool, “RoboBrad.” RoboBrad is a system for assisting in generating base performances and setting up default camera shots for scenes. A version of RoboBrad was also used for *Dragon Age* titles. 
 
-The editing and creation of new FaceFX Animations (**FXA**) for use in the *Mass Effect Legendary Edition* is possible through the [***Legendary Explorer***](/en/masseffectlegendaryedition/developers) (**LEX**) and its bespoke ***FaceFX Editor*** (**FFXE**).
+The editing and creation of new FaceFX Animations (**FXA**) for use in the *Mass Effect Legendary Edition* is possible through the ***Legendary Explorer*** (**LEX**) and its bespoke ***FaceFX Editor*** (**FFXE**).
 
 All characters' lip-sync is controlled through FaceFX animation files, referred to in the toolset as `FXA`s. These files contain instructions that control expressions and mouth shape information, as well as offering more precise control over head movements than can be achieved through the use of `Gestures` alone.  `FXA`s work in conjuction with, but separately from, `Gestures` and `Poses`. See information on **LEX**'s **Matinee Editor** for more information on these aspects of animation.
 
