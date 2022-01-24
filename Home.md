@@ -16,7 +16,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 ### Core Editors
 * **Package Editor.** [Basics](https://github.com/ME3Tweaks/ME3Explorer/wiki/Package-Editor-Basics)
 * **Dialogue Editor.** [Overview of the Dialogue Editor](https://github.com/ME3Tweaks/ME3Explorer/wiki/Overview-of-the-Dialogue-Editor)
-* **FaceFX** [Overview of FaceFX Editor and Creating Custom FaceFX](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor)
+* **FaceFX** [Principles of Facial Animation in ME3/LE3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Principles-of-Facial-Animation-in-LE3)
 * [Unrealscript in LegendaryExplorer](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-in-LegendaryExplorer)
 
 ### Utilities
@@ -60,3 +60,6 @@ Legendary Explorer Core is a .NET library developed by ME3Tweaks that can modify
 
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
+
+# Outdated
+* [FaceFX - old tutorial resource, still useful for text and screenshots]((https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor) - This info is also covered in detail in the tutorial video, see the new article.
