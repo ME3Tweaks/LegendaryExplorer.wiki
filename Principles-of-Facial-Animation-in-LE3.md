@@ -11,7 +11,7 @@ All characters' lip-sync is controlled through FaceFX animation files, referred 
 ##   
 Tips for Learning
 
--   A basic working familiarity with LEX's **Dialogue Editor** and **Soundplorer** is highly recommended before getting to grips with **FFXE**. Facial animation is an integral part of dialogue editing. A general understanding of animation in 3D helps greatly as well, however, basic principles are explained.
+-   A basic working familiarity with LEX's **Dialogue Editor** and **Sound Explorer** is highly recommended before getting to grips with **FFXE**. Facial animation is an integral part of dialogue editing. A general understanding of animation in 3D helps greatly as well, however, basic principles are explained.
 -   FFXE's main complexity comes from the fact that, unlike conventional animation environments, results cannot yet be previewed live. Additionally, lines are animated shape by shape, and results are seen by viewing the conversation in-game. With practise, fewer iterations are necessary before making a line look believable, but be prepared to take some time with FFXE.
 -   The key for good custom facial animation using FFXE is to understand it is less about strict accuracy, and more about good landmarking. Focusing on getting the larger shapes at the right time will go a long way.
 -   Focus on getting `m_Jaw+` right before moving on to other shapes. The jaw is a good landmarker for visualising the line and identifying where to place other shapes.
