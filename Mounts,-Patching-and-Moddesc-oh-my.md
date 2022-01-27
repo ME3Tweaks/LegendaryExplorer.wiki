@@ -50,7 +50,7 @@ First if it has already been added to the database you can go here
 [Known DLC Mods](https://me3tweaks.com/mods/known_dlc_mods)
 and click on the tab that pertains to you. To see what mount the other mod mounts at. 
 
-If it is higher than yours, then that mod is the one that would require to make the patch. Best to make a note on your main page what mods are not compatible with yours and an extra note if you are fine with them making a patch for your mod. If yours is higher then theirs, yours is the one that needs to make the patch. 
+If it is higher than yours, then that mod is the one that would require to host the patch. Best to make a note on your main page what mods are not compatible with yours and an extra note if you are fine with them making a patch for your mod. If yours is higher then theirs, yours is the one that needs to host the patch. 
 
 If the mod is not yet in the database, open up Legendary Explorer and go to the Utilities tab and open Mount Editor (See image 02)
 
