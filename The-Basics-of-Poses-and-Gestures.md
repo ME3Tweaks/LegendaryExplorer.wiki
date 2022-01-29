@@ -1,7 +1,7 @@
 # What are Poses and Gestures, and What Do They Do? (ARTICLE UNDER CONSTRUCTION)
 
 In the context of Mass Effect games, `Poses` and `Gestures` are preset animations that can be played on actors during conversations. A `Pose` is an animation such as standing with arms folded or sitting in a chair, and a `Gesture` is a smaller movement, such as a nod of the head or a shrug. `Gestures` can be combined, blended and controlled in many ways to produce fluid character performances. 
-In order to work with animations, familiarity with the **Package Editor** is a necessity. Familiarity with **Dialogue Editor** and **Matinee Editor** is also strongly advised, as these animations are found and edited within conversations' **Reply Nodes**.
+In order to work with animations, familiarity with the **Package Editor** is a necessity. Familiarity with **Dialogue Editor** and **Matinee Editor** is also strongly advised, as these animations are found and edited within InterpDatas, most easily visualised in conversations' **Entry and Reply Nodes**.
 
 # How Do They Work?
 
