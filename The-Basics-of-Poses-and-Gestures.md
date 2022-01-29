@@ -79,3 +79,15 @@ Expanding `m_aGestures` shows us each animation he will play. In this case, ther
 # Previewing an Animation (WIP)
 
 Currently, LEX's Animation Viewer only works with OT3. Once running however, any animation in the game can be previewed, and information such as duration in seconds and frames can be displayed. This is useful for determining which animations to use, as well as any offsets needed.
+
+# Setting up a Gesture (WIP)
+
+_Section under construction_
+
+# Transitioning Into and Out Of a Pose (WIP)
+
+_Section under construction_
+
+# Importing an Animation (WIP)
+
+_Section under construction_
