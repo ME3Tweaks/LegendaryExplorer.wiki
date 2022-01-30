@@ -1,4 +1,4 @@
-Sequences tell the game what to do and in what order. We’re going to make a simple mod that adds two Points of Interest, and make interacting with them give a small Paragon or Renegade boost. We will then iterate and expand on this, exploring how to sequence in more complex behaviour, some different ways to achieve the same results, and what other applications some of these techniques may have. 
+Sequences tell the game what to do and in what order. We’re going to make a simple mod that adds two Points of Interest (visual markers that Shepard can interact with, seen below in _Figure 5_), and make them give a small Paragon or Renegade boost. We will then iterate and expand on this, exploring how to sequence in more complex behaviour, some different ways to achieve the same results, and what other applications some of these techniques may have. 
 
 This tutorial is not intended as an exhaustive guide to sequencing or the Sequence Editor. Instead this is a collection of options intended to give you a feel for sequence editing, going over a series of exercises that will cover some useful functions. These include: 
 
