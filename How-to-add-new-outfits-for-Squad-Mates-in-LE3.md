@@ -1,3 +1,5 @@
+# How to add new outfits for Squad Mates in LE3
+
 by [munchyfly](https://munchyfly.carrd.co/)
 
 ## Introduction
@@ -5,11 +7,11 @@ by [munchyfly](https://munchyfly.carrd.co/)
 <br/>
 
 
-This is an in-depth (or tries to be) & noob friendly (again, tries to be) guide on how to add new outfits for Squadmates.
+This is an in-depth (or tries to be) & noob friendly (again, tries to be) guide on how to add new outfits for Squad Mates.
 
 As an example, in this tutorial, I will be adding Tali's Casino outfit which I have already released [HERE](https://www.patreon.com/posts/61856981). **Please do not re-upload my mod**.
 
-Please let me know if any information is lacking. I am terrible at writing tutorials. I'm better with videos.
+Please let me know if any information is lacking. I am terrible at writing tutorials.
 
 <br/>
 
@@ -183,7 +185,7 @@ You should now have something like this:
 
 Now for the naming. The only file that is required to have a specific name is the `SFXHenchImages`, which is the one that hold the images during the squad selection.
 
-It should always be named `SFXHenchImages_[MOD FOLDER NAME]`. In this tutorials' case, `SFXHenchImages_DLC_MOD_TLI_CSNO`.
+It should always be named `SFXHenchImages_[MOD FOLDER NAME]`. In this tutorial's case, `SFXHenchImages_DLC_MOD_TLI_CSNO`.
 
 The rest can be named whatever you want but for convenience sake, follow this structure, as to avoid potential conflicts:
 
@@ -193,7 +195,7 @@ The rest can be named whatever you want but for convenience sake, follow this st
 
 <br/>
 
-**[CHARACTER CODE]** = The code of the squadmate you are adding the outfit for. See the table above for the codes.
+**[CHARACTER CODE]** = The code of the squad mate you are adding the outfit for. See the table above for the codes.
 
 **[MOD FOLDER NAME]** = The name of the mod folder.
 
@@ -267,6 +269,8 @@ On the right side, go to the *Metadata* tab. In the first field, type any name y
 <a href="https://imgur.com/1CqiIDs"><img src="https://i.imgur.com/1CqiIDs.png" title="source: imgur.com" /></a>
 
 <a href="https://imgur.com/fviZZ7b"><img src="https://i.imgur.com/fviZZ7b.png" title="source: imgur.com" /></a>
+
+<a href="https://imgur.com/Q3FrStN"><img src="https://i.imgur.com/Q3FrStN.png" title="source: imgur.com" /></a>
 </div>
 
 <br/>
