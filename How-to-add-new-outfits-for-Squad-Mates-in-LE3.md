@@ -1,0 +1,377 @@
+# How to add new outfits for Squad Mates in LE3
+
+by [munchyfly](https://munchyfly.carrd.co/)
+
+## Introduction
+
+<br/>
+
+
+This is an in-depth (or tries to be) & noob friendly (again, tries to be) guide on how to add new outfits for Squadmates.
+
+As an example, in this tutorial, I will be adding Tali's Casino outfit which I have already released [HERE](https://www.patreon.com/posts/61856981). **Please do not re-upload my mod**.
+
+Please let me know if any information is lacking. I am terrible at writing tutorials. I'm better with videos.
+
+<br/>
+
+## Notes
+
+* The names used in this tutorial are not required. As I said, this is just an example. You can use any naming convention you want.
+* Big thanks to [Mgamerz](https://www.nexusmods.com/masseffectlegendaryedition/users/2462864) for the feature and the [documentation](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/master/documentation/squadmate_outfit_merge.md).
+
+<br/>
+
+## This tutorial...
+
+* ...is for **LE3 ONLY**. I do not know if the feature is available for OT and/or if the process is the same.
+* ...assumes you have all your meshes and textures ready for use. [Padme4000](https://www.nexusmods.com/masseffectlegendaryedition/users/2651530) [made an awesome tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-get-your-meshes-setup-for-import-into-a-PCC) on how to setup your items for import.
+* ...does not cover mesh & texture editing.
+* ...assumes you know how to import meshes and textures. If not, I suggest you read this [tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) fully or skip to Step 16.
+* ...assumes you have a backup of your game.
+
+<br/>
+
+## Making a DLC
+
+<br/>
+
+First off, we need to make a new DLC. For this, you need the [M3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2)
+
+If you don't have developer mod enabled already, go to *Actions > Options > Enable Developer Mode*.
+
+<div align ="center">
+<a href="https://imgur.com/kbxKl0b"><img src="https://i.imgur.com/kbxKl0b.png" title="source: imgur.com" /></a>
+
+<br/>
+
+<a href="https://imgur.com/dMAz8Ko"><img src="https://i.imgur.com/dMAz8Ko.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Under *Tools*, go to *Generate new DLC mod (Starter Kit) > Mass Effect 3 (Legendary Edition)*.
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/oVKGW8o"><img src="https://i.imgur.com/oVKGW8o.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Fill out the form with the info you want. Remember to use a unique Mount Number. You can check which Mount Number is in use in the sidebar or through the [Known DLC List](https://me3tweaks.com/mods/known_dlc_mods?game=6#dlc_mod_table).
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/TANDv40"><img src="https://i.imgur.com/TANDv40.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+## The files you need
+
+<br/>
+
+### **SquadmateMergeInfo.sqm**
+
+This file is the one that will add the outfits for you. It should be placed inside your `CookedPCConsole`. This is it's structure:
+
+```json
+{
+	"game": "LE3",
+	"outfits":
+	[
+		{
+			"henchname": "Tali",
+			"henchpackage": "BioH_Tali_DLC_MOD_TCO_00",
+			"highlightimage": "GUI_Tali_Casino_Images.Tali0Glow",
+			"availableimage": "GUI_Tali_Casino_Images.Tali0",
+			"silhouetteimage": "GUI_Tali_Casino_Images.Tali0_locked",
+			"deadimage": "GUI_Tali_Casino_Images.Tali0",
+			"descriptiontext[0]": 104900,
+			"customtoken[0]": 26
+		}
+	]
+}
+```
+<br/>
+
+**henchname** = the code for the squadmate you want to add the outfit for. The following are accepted:
+
+<br/>
+
+<div align ="center">
+
+| Squadmate  | Code  |
+|-----------|----------:|
+| James     | Marine    |
+| Tali      | Tali      |
+| Garrus    | Garrus    |
+| EDI       | EDI       |
+| Liara     | Liara     |
+| Ashley     | Ashley     |
+| Kaidan     | Kaidan     |
+| Javik     | Prothean     |
+
+</div>
+
+<br/>
+
+
+**highlightimage** = The image that shows when you select a squadmate. This value is taken from the `SFXHenchImages_[MOD FOLDER NAME].pcc` (see below for more information). No need to add the PCC name.
+
+**availableimage** = The default image shown during the squad selection screen. This value is taken from the `SFXHenchImages_[MOD FOLDER NAME].pcc` (see below for more information). No need to add the PCC name.
+
+**silhouetteimage** = The image that shows when your character is unavailable. This value is taken from the `SFXHenchImages_[MOD FOLDER NAME].pcc` (see below for more information). No need to add the PCC name.
+
+**deadimage** = The image that shows when your character has died during the storyline. This value is taken from the `SFXHenchImages_[MOD FOLDER NAME].pcc` (see below for more information). No need to add the PCC name.
+
+**descriptiontext[0]** & **customtoken[0]** = are related to strings. I personally don't use any of this so I won't cover it in this tutorial.
+
+<br/>
+
+### PCC Files
+
+<br/>
+
+Right-Click on the mod you just created and select *Open mod folder*.
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/tW7Xg4S"><img src="https://i.imgur.com/tW7Xg4S.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Navigate inside your `DLC_MOD_TLI_CSNO` to the `CookedPCConsole` folder.
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/XEJX3zk"><img src="https://i.imgur.com/XEJX3zk.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Now open a new explorer window and navigate to your *LE3 backup folder > BioGame > CookedPCConsole*.
+
+
+Copy the following files to your new `CookedPCConsole`:
+
+* BioH_Tali_00
+* BioH_Tali_00_Explore
+* BioH_Tali_00_LOC_DEU
+* BioH_Tali_00_LOC_FRA
+* BioH_Tali_00_LOC_INT
+* BioH_Tali_00_LOC_ITA
+* BioH_Tali_00_Explore_LOC_DEU
+* BioH_Tali_00_Explore_LOC_FRA
+* BioH_Tali_00_Explore_LOC_INT
+* BioH_Tali_00_Explore_LOC_ITA
+* SFXHenchImagesTali0
+
+You should now have something like this:
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/BCNijHx"><img src="https://i.imgur.com/BCNijHx.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Now for the naming. The only file that is required to have a specific name is the `SFXHenchImages`, which is the one that hold the images during the squad selection.
+
+It should always be named `SFXHenchImages_[MOD FOLDER NAME]`. In this tutorials' case, `SFXHenchImages_DLC_MOD_TLI_CSNO`.
+
+The rest can be named whatever you want but for convenience sake, follow this structure, as to avoid potential conflicts:
+
+<br/>
+
+`BioH_[CHARACTER CODE]_[MOD FOLDER NAME]_[NUMBER].pcc`
+
+<br/>
+
+**[CHARACTER CODE]** = The code of the squadmate you are adding the outfit for. See the table above for the codes.
+
+**[MOD FOLDER NAME]** = The name of the mod folder.
+
+**[NUMBER]** = Can be whatever number you like.
+
+So for this tutorial, our files would be named:
+
+* BioH_Tali_DLC_MOD_TLI_CSNO_00
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_DEU
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_FRA
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_INT
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_ITA
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_DEU
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_FRA
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_INT
+* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_ITA
+* SFXHenchImages_DLC_MOD_TLI_CSNO
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/9WXmGsr"><img src="https://i.imgur.com/9WXmGsr.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+## Importing your assets
+
+<br/>
+
+Now we are going to import our assets.
+
+First, open up `BioH_Tali_DLC_MOD_TLI_CSNO_00`.
+
+Navigate to `BIOG_QRN_ARM_TLI_R`. Inside you will find a folder called `TLIa`.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/hiHJ7D9"><img src="https://i.imgur.com/hiHJ7D9.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+*Right-click* on it > *Clone Tree*
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/0VqJi6N"><img src="https://i.imgur.com/0VqJi6N.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+You should now have a folder called `TLIa_0` and it's assets in yellow.
+
+<br/>
+
+<div align ="center">
+<a href="https://imgur.com/KfSNBy9"><img src="https://i.imgur.com/KfSNBy9.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Now we are going to rename these new assets.
+
+On the right side, go to the *Metadata* tab. In the first field, type any name you want, then press *ENTER*. You will get a prompt to add this new name. Select OK. Then at the bottom, click *Save Changes*.
+
+<div align="center">
+<a href="https://imgur.com/1CqiIDs"><img src="https://i.imgur.com/1CqiIDs.png" title="source: imgur.com" /></a>
+
+<a href="https://imgur.com/fviZZ7b"><img src="https://i.imgur.com/fviZZ7b.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Repeat the process for all of the new assets you just cloned.
+
+Save your file.
+
+Now you can import your mesh(es) and texture(s).
+
+Remember to import the GUI Images. You should also rename these. These, however, are not stored in a TFC, rather they are Package Stored.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/3o5mmfQ"><img src="https://i.imgur.com/3o5mmfQ.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+## Referencing the new assets
+
+<br/>
+
+In order for the game to recognize these new assets, we now need to change the references from the default files to the new ones.
+
+Inside `TLI_CSNO`, jot down (wherever you like) the numbers beside the materials (MaterialInstanceConstant) & the mesh (SkeletalMesh).
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/c2bcQZF"><img src="https://i.imgur.com/c2bcQZF.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Now go inside the `TLIa` folder.
+
+*Right-Click* on the first material > *Find References*
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/SdHAcf7"><img src="https://i.imgur.com/SdHAcf7.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+A pop-up will show, telling you where this assets is being referenced. You can keep the pop-up open and work at the same time.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/kz9xwPd"><img src="https://i.imgur.com/kz9xwPd.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+In this case, the material is being referenced in 3 different places. You can ignore the mesh reference as we will be changing that as well.
+
+Double-click on the first line. It will take you to where the material is being referenced.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/ZpxceoJ"><img src="https://i.imgur.com/ZpxceoJ.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Go to the *Properties* tab. Select the line which says *Parent*. Inside the little box above it, insert the name of the new material you just cloned. So in our case, we input NUMBER, which is the first material and *ENTER* or press the *Set* button. The box will now change to reference your new material.
+
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/Flb44Cr"><img src="https://i.imgur.com/Flb44Cr.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+
+Repeat this for the other two lines.
+
+Now you will repeat this process with the other material & the mesh.
+
+For the mesh, when you select the reference, under the *Properties* tab, you will replace the value located under *SkeletalMesh*.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/rl7ljES"><img src="https://i.imgur.com/rl7ljES.gif" title="source: imgur.com" /></a>
+</center>
+</div>
+
+<br/>
+
+You can tell what you have to replace since it will show you the name & number of the asset.
+
+[Repeat the process](#importing-your-assets) for the `BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore` file.
+
+<br/>
+
+AAAAAANNND, your done! Install your mod and check it in-game to make sure everything is working.
+
+This has been my TED Talk on Squad Mate outfits. I hope it helped! Have fun adding new outfits!
