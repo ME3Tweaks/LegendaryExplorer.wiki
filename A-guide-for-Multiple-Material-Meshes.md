@@ -7,6 +7,13 @@ Adding your outfit armour for Shepard as a new asset found [here](https://github
 
 So this tutorial will assume you already know how to set up your DLC and have a general idea of where everything is in Lexplorer
 
+What we'll be using;
+ - Blender
+ - Lexplorer
+   - Meshplorer
+   - Package Editor
+ - Trilogy Save Editor
+
 # Blender
 
 In blender you want to setup your mesh for multiple materials before trying to import into a PCC
