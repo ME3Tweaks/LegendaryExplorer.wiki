@@ -5,8 +5,8 @@ For creating your mesh though it is best to import an existing game mesh to know
 # PSK or FBX
   - PSK is handy if you are just editing or using vanilla parts from the games.
   - FBX is handy if you are adding anything from outside the game. 
-  - For example if you run into your mesh tearing with PSK try FBX
-  - For either format you still need to PSK import on a vanilla LE mesh in order to get the skeleton for your mesh and compare for size
+  - For example if you run into your mesh tearing or being blocky with PSK try FBX
+  - For either format you still need to use PSK import on a vanilla LE mesh in order to get the skeleton for your mesh and compare for size
 
 # **Blender Import**
 
@@ -39,7 +39,7 @@ _Comparison 02_
 
 As you can see there is a major difference. I learnt this the hard way, my edits to Garrus' head ended up with his head being micro in game. Funny but it confused me for awhile as I couldn't see it, so assumed the mesh wasn't working. Then I spotted a little line going from the neck. Looked closer with flycam and there it was micro Garrus head.
 
-# Setting up the mesh UVs/Materials in Blender
+## Setting up the mesh UVs/Materials in Blender
 
 So if you have a mesh that only requires one material you can skip these steps and move onto Blender Export
  - Each mesh part that requires a material must have the material assigned in blender
@@ -66,7 +66,7 @@ _Figure 04_
 
 # **Blender Export**
 
-# FBX Export
+## FBX Export
 
 So in the first images showing comparison on size. You see that tiny mesh? that is the size of the mesh you want to be working with if you're using the FBX format.
 
@@ -94,7 +94,7 @@ Drag and drop your FBX over the FBX Converter then click convert (see FBX Figure
 
 _FBX Figure 02_
 
-# PSK Export
+## PSK Export
 
 [this](https://github.com/DarklightGames/io_export_psk_psa) is the tool I use to export as a psk from blender.
 1. To install this tool in latest blender unzip the download
@@ -106,34 +106,47 @@ _FBX Figure 02_
 7. now in export you should have an export option
 8. when exporting make sure to only have the mesh selected nothing else
 
-# Then convert to UDK using [2015 Unreal Development Kit Direct Download Link](https://www.indiedb.com/downloads/mirror/127947/123/b8a5f41f794b8ae4071306bc5bd3eafa/?referer=https%3A%2F%2Fgithub.com%2FPadme4000%2FPadmes-snippets%2Fwiki%2FHow-to-get-your-meshes-in-the-correct-format-for-import) and where it is [from](https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk)
+# Then convert to UDK using [2015 Unreal Development Kit [from here](https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk)
 
 1. Drag your fbx or psk into the content browser. If it isn't already open press CTRL + SHIFT + F (See Figure 05)
 
-![Step 1](https://i.imgur.com/7eNTcLl.png)
-
-_Figure 05_
+![Step 1](https://i.imgur.com/diU6gBA.png)
+<br>[Figure 05](https://i.imgur.com/diU6gBA.png)
 
 2. An import window will show (See Figure 06)
 
-3. Change Mypackage if you want (See Figure 06)
+3. By default it is Mypackage, I name it same as the name section, then when ready press OK (See Figure 06)
 
-![Step 2 + 3](https://i.imgur.com/Jj8Yf1Y.png)
+![Step 2 + 3](https://i.imgur.com/Khwq9mY.png)
+<br>[Figure 06](https://i.imgur.com/Khwq9mY.png)
 
-_Figure 06_
+4. First expand new packages then click on the name you gave your mesh (See Figure 07)
 
-4. Click on the package name so in this case Mypackage (See Figure 07)
+5. Now double click the mesh icon to see if you need to fix the rotation of the mesh (mostly happens with fbx) (See Figure 07)
 
-5. Right click on your mesh and go to save (See Figure 07)
+![](https://i.imgur.com/VzK6g6u.png)
+<br>[Figure 07](https://i.imgur.com/VzK6g6u.png)
 
-![Step 4 + 5](https://i.imgur.com/laeWsS0.png)
+6. This window opens when you have double clicked the mesh icon, as you can see this mesh has a -90 rotation on the yaw (see Figure 08)
 
-_Figure 07_
+![](https://i.imgur.com/IFvzQCM.png)
+<br>[Figure 08](https://i.imgur.com/IFvzQCM.png)
 
-6. save your mesh (See Figure 08)
+7. To fix this we want to expand the Rot Origin (see Figure 09)
 
-![Step 6](https://i.imgur.com/ETM5rMC.png)
+![](https://i.imgur.com/2oSImiw.png)
+<br>[Figure 09](https://i.imgur.com/2oSImiw.png)
 
-_Figure 08_
+8. and now edit the -90 to 0 and press enter, you will see your mesh rotate and face the left (see Figure 10)
+
+![](https://i.imgur.com/uBl8UjV.png)
+<br>[Figure 10](https://i.imgur.com/uBl8UjV.png)
+
+9. save your mesh (See Figure 11)
+
+![Step 6](https://i.imgur.com/yAz6Am0.png)
+<br>[Figure 11](https://i.imgur.com/yAz6Am0.png)
+
+Go to where you want to save it, UDK auto adds the name you just need to locate the folder you want to save to.
 
 Now you have your mesh in the correct format for importing into a PCC
