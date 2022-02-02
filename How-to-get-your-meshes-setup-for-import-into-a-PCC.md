@@ -151,4 +151,4 @@ Go to where you want to save it, UDK auto adds the name you just need to locate 
 
 Now you have your mesh in the correct format for importing into a PCC
 
-Thank you to [NoiraFayn](https://www.nexusmods.com/masseffectlegendaryedition/users/13298840) for teaching me how to fix yaw in UDK
+Thank you to [NoiraFayn](https://www.nexusmods.com/masseffectlegendaryedition/users/13298840) and [Jenya66](https://www.nexusmods.com/masseffectlegendaryedition/users/5609169) for teaching me how to fix yaw in UDK
