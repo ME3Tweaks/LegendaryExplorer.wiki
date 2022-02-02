@@ -150,3 +150,5 @@ _FBX Figure 02_
 Go to where you want to save it, UDK auto adds the name you just need to locate the folder you want to save to.
 
 Now you have your mesh in the correct format for importing into a PCC
+
+Thank you to [NoiraFayn](https://www.nexusmods.com/masseffectlegendaryedition/users/13298840) for teaching me how to fix yaw in UDK
