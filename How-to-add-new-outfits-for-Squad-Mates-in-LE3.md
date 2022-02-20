@@ -119,6 +119,7 @@ This file is the one that will add the outfits for you. It should be placed insi
 
 <br/>
 
+**henchpackage** = The name of the main file where your assets will reside.
 
 **highlightimage** = The image that shows when you select a squadmate. This value is taken from the `SFXHenchImages_[MOD FOLDER NAME].pcc` (see below for more information). No need to add the PCC name.
 
