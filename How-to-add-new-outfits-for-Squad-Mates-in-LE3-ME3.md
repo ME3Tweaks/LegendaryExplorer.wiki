@@ -383,7 +383,7 @@ You can tell what you have to replace since it will show you the name & number o
 
 <br/>
 
-A Few Notes..
+## A Few Notes..
 
 * You can add multiple outfits at once! Yes, you read that right. Here is an example from my James New Armors mod (which you can find <a href="https://www.patreon.com/posts/61856981" target="_blank">HERE</a>):
 
