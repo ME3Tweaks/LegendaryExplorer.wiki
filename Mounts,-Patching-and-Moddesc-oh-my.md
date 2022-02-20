@@ -145,6 +145,8 @@ If you haven't already now download the other mod. Open its mod folder in ME3Twe
 
 Now make the same edits you did to your mod to that file. In my case I imported my mesh of Garrus with no visor as well as the fixes to stop his face from melting.
 
+Do not use the export bin and import bin to add your changes or theirs to the other PCC. Use the drag and drop feature. The export/import .bin can break things and is advised against.
+
 ### Editing Moddesc to add install options for Patch files
 
 Now you've finished your edits to the file from the other mod, you need to make an addition to the moddesc so it can be installed. Right click on your mod name in Me3Tweaks Mod Manager and click Moddesc.ini (see Image 13)
