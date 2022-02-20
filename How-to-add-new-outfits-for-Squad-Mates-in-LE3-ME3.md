@@ -34,7 +34,7 @@ Please let me know if any information is lacking. I am terrible at writing tutor
 
 <br/>
 
-First off, we need to make a new DLC. For this, you need the [M3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2)
+First off, we need to make a new DLC. For this, you need the [ME3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2)
 
 If you don't have developer mod enabled already, go to *Actions > Options > Enable Developer Mode*.
 
@@ -74,7 +74,13 @@ Fill out the form with the info you want. Remember to use a unique Mount Number.
 
 ### **SquadmateMergeInfo.sqm**
 
-This file is the one that will add the outfits for you. It should be placed inside your `CookedPCConsole`. This is it's structure:
+This file is the one that will add the outfits for you. It's is a regular JSON file that you can edit in a text editor (like Notepad++, Sublime etc.).
+
+Create a new text file then rename the extension from `.txt` to `.sqm`
+
+It should be placed inside your `CookedPCConsole`.
+
+This is it's structure:
 
 ```json
 {
@@ -376,6 +382,42 @@ You can tell what you have to replace since it will show you the name & number o
 [Repeat the process](#importing-your-assets) for the `BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore` file.
 
 <br/>
+
+A Few Notes..
+
+* You can add multiple outfits at once! Yes, you read that right. Here is an example from my James New Armors mod (which you can find <a href="https://www.patreon.com/posts/61856981" target="_blank">HERE</a>):
+
+```json
+{
+	"game": "LE3",
+	"outfits":
+	[
+		{
+			"henchname": "Marine",
+			"henchpackage": "BioH_Marine_DLC_MOD_JNA_BF_00",
+			"highlightimage": "GUI_MARINE_BF.James0Glow",
+			"availableimage": "GUI_MARINE_BF.James0",
+			"deadimage": "GUI_MARINE_BF.James0",
+			"silhouetteimage": "GUI_MARINE_BF.James0",
+			"descriptiontext0": 204993,
+			"customtoken0": 25
+		},
+		
+		{
+			"henchname": "Marine",
+			"henchpackage": "BioH_Marine_DLC_MOD_JNA_N7_00",
+			"highlightimage": "GUI_MARINE_N7.James0Glow",
+			"availableimage": "GUI_MARINE_N7.James0",
+			"deadimage": "GUI_MARINE_BF.James0",
+			"silhouetteimage": "GUI_MARINE_N7.James0",
+			"descriptiontext0": 204993,
+			"customtoken0": 25
+		}
+	]
+}
+```
+
+<br/><br/>
 
 AAAAAANNND, your done! Install your mod and check it in-game to make sure everything is working.
 
