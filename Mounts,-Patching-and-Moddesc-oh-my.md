@@ -22,7 +22,7 @@ If making mods that, add, edits or replaces meshes (objects, outfits, NPC edits)
 This is because if your mod gets overridden its much easier to notice something has gone wrong as the mesh won't show, it also won't break the game. It just visually won't show up. Where a mod that edits or creates new plotbools, conditionals and such are much less easier to notice. In fact you may end up four hours later in the game and notice something has gone wrong then. And then require to load up an earlier save.
 
 [Known DLC Mods](https://me3tweaks.com/mods/known_dlc_mods)
-You can also see them here. Any marked in red are mounting at the same mount number so in this case the last one installed would have the priority. And one would need updating to a new mount number in order for both to work.
+You can also see them here. Any marked in red are mounting at the same mount number , and the engine behavior will be undefined. As such, never use the same mount as another mod's, even if it's one of your own, as users can (and will!) try to install both. For the mods to work properly, they will need a unique mount number.
 
 If you want to know more about the other tabs on the create a mod section see [here](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/master/documentation/creating_a_mod.md)
 
