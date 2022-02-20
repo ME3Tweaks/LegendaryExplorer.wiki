@@ -1,5 +1,3 @@
-# How to add new outfits for Squad Mates in LE3
-
 by [munchyfly](https://munchyfly.carrd.co/)
 
 ## Introduction
