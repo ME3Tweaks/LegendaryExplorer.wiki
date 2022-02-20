@@ -22,7 +22,7 @@ Please let me know if any information is lacking. I am terrible at writing tutor
 
 ## This tutorial...
 
-* ...is for **LE3 ONLY**. I do not know if the feature is available for OT and/or if the process is the same.
+* ...is made on LE3. I do not play the original trilogy anymore but I'm told it should work the same way.
 * ...assumes you have all your meshes and textures ready for use. [Padme4000](https://www.nexusmods.com/masseffectlegendaryedition/users/2651530) [made an awesome tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-get-your-meshes-setup-for-import-into-a-PCC) on how to setup your items for import.
 * ...does not cover mesh & texture editing.
 * ...assumes you know how to import meshes and textures. If not, I suggest you read this [tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) fully or skip to Step 16.
@@ -179,6 +179,10 @@ You should now have something like this:
 <div align ="center">
 <a href="https://imgur.com/BCNijHx"><img src="https://i.imgur.com/BCNijHx.png" title="source: imgur.com" /></a>
 </div>
+
+<br/>
+
+**IMPORTANT: You must include the LOC files for DEU, FRA, INT, and ITA or the henchmen, when wearing your outfit, will not have combat banter in that language.**
 
 <br/>
 
