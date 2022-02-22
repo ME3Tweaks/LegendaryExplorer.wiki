@@ -161,6 +161,7 @@ BioWare created all of the videos in LE using a specific version of the Bink 2 c
 The catch is that because the Bink Audio codec has changed under the hood, any attempt to use an audio track with a Bink 2 video that is using this hack will result in the shriek of the damned when playing it in-game. It sounds like a record player being brutally murdered. Like a cassette tape being disemboweled while in the player. Like Harbinger just woke up hungover. Trust me, don’t do it. Currently, the workaround is to either use Wwise to play a track at the same time as the video (which is what the vast majority of videos already do) or make a Bink 1 TextureMovie with an embedded audio track that is anchored to the player. Currently, both Take Earth Back and Audemus’ Happy Ending Mod are using the TextureMovie workaround.
 
 [DOWNLOAD BINK 2 PATCHER HERE](https://drive.google.com/file/d/1KOCaXEFSfMDkO83Yal5yYWkQ6Ah2A7_c/view?usp=sharing)
+
 [Source Code](https://gist.github.com/d00telemental/1926450b7a9aad6608ecd0c456b884fc)
 
 Now with that out of the way, let’s create some Bink 2 videos!
