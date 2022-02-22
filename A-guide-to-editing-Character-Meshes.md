@@ -210,7 +210,7 @@ or dragging our PCC onto the right side of the Package Editor Window (see Image 
 ![](https://i.imgur.com/rIQ1aTb.png)
 <br>[Image 16](https://i.imgur.com/rIQ1aTb.png)
 
-Going back to our [LE2 Character File Names List](https://github.com/ME3Tweaks/LegendaryExplorer/Padmes-snippets/wiki/A-guide-to-editing-Character-Meshes#le2-character-file-names)/[LE3 Character File Names List](https://github.com/ME3Tweaks/LegendaryExplorer/Padmes-snippets/wiki/A-guide-to-editing-Character-Meshes#le3-character-file-names) we can compare to the file. Such as to make those lists I compared the files.
+Going back to our [LE2 Character File Names List](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes#le2-character-file-names)/[LE3 Character File Names List](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes#le3-character-file-names) we can compare to the file. Such as to make those lists I compared the files.
 
 In this instance because I am editing Garrus I want to go to BIOG_TUR as TUR is short for Turian and then BIOG_TUR_HED_PROMorph as this is where his head is located. Then open it up and then open up PROGarrus and click on TUR_HED_PROGarrus_Damage_MDL(SKeletalMesh) as this is the head mesh for Garrus as its post recruitment scene so he already has a scarred face. If we click on the Mesh tab we will see the mesh like he did in Asset Database (see Image 17)
 
