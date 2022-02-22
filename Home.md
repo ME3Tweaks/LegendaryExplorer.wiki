@@ -28,6 +28,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 
 # Tutorials
 **All games**
+* [*easy*] [Creating Bink Movies for the Mass Effect Trilogy](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Bink-Movies-for-the-Mass-Effect-Trilogy) (RAD Tools, Bink 2 for Unreal)
 * [*intermediate*] [Intro to Plot Management, 55tumbl](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) (Package Editor, Conditionals Editor, Plot Editor)
 * [*advanced*] [Adding your outfit armour for Shepard as a new asset](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) (Package Editor, Mesh Explorer) - Game 2 and Game 3 only
 
