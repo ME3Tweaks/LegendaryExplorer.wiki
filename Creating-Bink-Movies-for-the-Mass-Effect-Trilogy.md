@@ -57,7 +57,8 @@ Second, there appears to be a strange bug in OT where certain resolutions will r
 
 ![](https://i.imgur.com/1C6jNzF.png)
 
-```VANILLA OT - 720p (Bink 1)
+```
+VANILLA OT - 720p (Bink 1)
 Data Rate: 1500000 (1.5MB/s)
 Peak Data Rate: 2000000 (2MB/s)
 
@@ -92,7 +93,8 @@ I would recommend using ALOV’s numbers as a guide for what you should be using
 
 If you’re working with multiple videos and want to queue up commands, you can use the RAD Batch Editor. Here’s an example:
 
-```cd E:\LE1
+```
+cd E:\LE1
 Binkc artifact_movie_01.mov "E:\Output Folder\artifact_movie_01.bik"  /v100 /d3000000 /m3700000 /o /l-1 /p32 /(1920 /)1080
 Binkc Citadel_Est.bik New_Citadel_Est.bik  /v100 /d3000000 /m3700000 /o /l-1 /p32
 Binkc GLO_01_Relay.bik New_GLO_01_Relay.bik  /v100 /d3000000 /m3700000 /o /l-1 /p32
@@ -102,9 +104,9 @@ Binkc sunset.bik New_sunset.bik  /v100 /d3000000 /m3700000 /o /l-1 /p32
 This batch command tells the program to locate a folder containing 3 input .MOV videos and to output the Bink Videos to another folder. Let’s break down the command arguments:
 
 * **cd =** Set the input folder location. This will be followed by something like C:\Users\ModdingGod69\Desktop\Videos 
-* **Binkc = Run Bink Compressor
-* **artifact_movie_01.mov = Input video name
-* **"E:\Output Folder\artifact_movie_01.bik" =  Output location and file name/type
+* **Binkc =** Run Bink Compressor
+* **artifact_movie_01.mov =** Input video name
+* **"E:\Output Folder\artifact_movie_01.bik" =**  Output location and file name/type
 * **/v =** The /v command is currently unknown to me. I’ve always seen it set to /v100.
 * **/d =** Data Rate
 * **/m =** Peak Data Rate
@@ -117,8 +119,8 @@ This batch command tells the program to locate a folder containing 3 input .MOV 
 
 You do not have to type all of this out manually. Clicking the Batch button in the Bink Compressor, Converter or Audio Mixer will automatically generate a line with your chosen settings. Here are the rest of the command arguments I’m aware of:
 
-* **BinkConv = Run Bink Converter
-* **BinkMix = Run Bink Audio Mixer
+* **BinkConv =** Run Bink Converter
+* **BinkMix =** Run Bink Audio Mixer
 * **/s =** Start Frame Range
 * **/e =** End Frame Range
 * **/f =** Force (No Adding/Removing) Frame Rate
