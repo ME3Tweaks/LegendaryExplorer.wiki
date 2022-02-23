@@ -18,7 +18,7 @@ Unlike most tutorials here, Legendary Explorer is not required. Instead, you wil
 
 **Bink Video** is a proprietary video file format created by **RAD Game Tools**. Many, many games use this format due to the fact that the Bink codec is well-suited for low-performance overhead and file size, making it particularly useful for use on a wide range of hardware (namely consoles). The Original Trilogy uses **Bink 1**, while Legendary Edition uses **Bink 2** (which was released in 2013). LE is also backwards compatible in regards to Bink 1, but Bink 2 videos cannot be loaded in OT.
 
-While the Bink 1 compressor has always been publicly available, the Bink 2 codec was restricted to those who had purchased a very expensive license. However, in 2021 Epic Games bought RAD Tools and folded Bink Video into Unreal Engine development, meaning a **free-to-use Bink 2 compressor **is now accessible via the Unreal Engine development kit. However, there’s a catch to this regarding LE functionality, which I’ll cover in the Bink 2 portion of this guide.
+While the Bink 1 compressor has always been publicly available, the Bink 2 codec was restricted to those who had purchased a very expensive license. However, in 2021 Epic Games bought RAD Tools and folded Bink Video into Unreal Engine development, meaning a **free-to-use Bink 2 compressor** is now accessible via the Unreal Engine development kit. However, there’s a catch to this regarding LE functionality, which I’ll cover in the Bink 2 portion of this guide.
 
 ## Rad Tools - Overview
 
@@ -113,14 +113,14 @@ This batch command tells the program to locate a folder containing 3 input .MOV 
 * **/o =** Automatically Overwrite if a matching file name is in the output folder
 * **/l =** Audio Compression Level. -1 = No Audio/Remove Audio. 0 = Lossless. 99 = Very Lossy
 * **/p =** Preview Frames for Bandwidth Allocation (Min 2, Max 64)
-* **/z =** Alpha Plane Setting. This should always have a value of /z200
-* **/( =** Horizontal Resolution (Only used if output is being scaled to a different resolution to input)
-* **/) =** Vertical Resolution (Only used if output is being scaled to a different resolution to input)
+* **/( =** Horizontal Resolution (Only used if output is being scaled to a different resolution than input)
+* **/) =** Vertical Resolution (Only used if output is being scaled to a different resolution than input)
 
 You do not have to type all of this out manually. Clicking the Batch button in the Bink Compressor, Converter or Audio Mixer will automatically generate a line with your chosen settings. Here are the rest of the command arguments I’m aware of:
 
 * **BinkConv =** Run Bink Converter
 * **BinkMix =** Run Bink Audio Mixer
+* **/z =** Alpha Plane Setting. This should always have a value of /z200
 * **/s =** Start Frame Range
 * **/e =** End Frame Range
 * **/f =** Force (No Adding/Removing) Frame Rate
