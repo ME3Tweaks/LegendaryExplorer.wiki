@@ -9,8 +9,8 @@ So this tutorial will assume you already know how to set up your DLC and have a 
 
 What we'll be using;
  - Blender
- - Lexplorer
-   - Meshplorer
+ - Legendary Explorer
+   - Mesh explorer
    - Package Editor
  - Trilogy Save Editor
 
