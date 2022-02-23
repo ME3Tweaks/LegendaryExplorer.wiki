@@ -10,11 +10,9 @@ This is the introductory part of this guide that covers the concepts and impleme
 
 There are the tools you will need to follow this guide.
 
-*   [Mass Effect 3 Mod Manager Command Line Tools](https://github.com/ME3Tweaks/ModManagerCommandLineTools/releases)
-*   [ME3Explorer](https://github.com/ME3Tweaks/ME3Explorer/releases) - This guide uses version 2.0.6, but newer versions are better.
-*   [A DLC Authorizer](/guides/console_commands#enabling_the_console)
+*   [Legendary Explorer](https://github.com/ME3Tweaks/LegendaryExplorer/releases) - You can also download it from ME3Tweaks Mod Manager's tools menu
 *   [JPEXs](http://notepad-plus-plus.org/)
-*   [HxD Hex Editor](https://mh-nexus.de/en/hxd/)
+*   [HxD Hex Editor](https://mh-nexus.de/en/hxd/) - For learning how the UI is stored in game files. This is mostly applicable to non Mass Effect games.
 
 Table of Contents
 -----------------
