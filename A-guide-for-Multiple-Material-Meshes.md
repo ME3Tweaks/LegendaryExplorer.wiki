@@ -41,6 +41,8 @@ _Figure 02_
 
 _Figure 03_
 
+This blender addon though paid ($5) is one I highly suggest if you have a mesh with many UVs, as it makes merging them much easier. [UV-Outfit - Merge](https://blendermarket.com/products/uv-merge)
+
 # Package Editor
 
 1. This happens when the mesh you imported over doesn't have enough Materials applied as you need (see Figure 4)
