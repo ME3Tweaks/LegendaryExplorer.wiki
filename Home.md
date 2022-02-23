@@ -62,7 +62,7 @@ Legendary Explorer Core is a .NET library developed by ME3Tweaks that can modify
 # WIP
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
 * [LE3 - Poses and Gestures](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/The-Basics-of-Poses-and-Gestures)
-* [All games - Scaleform Editing: File Format Basics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Scaleform-Editing-File-Format-Basics) (Porting from ME3Tweaks.com)
+* [All games - Scaleform Editing: File Format Basics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Scaleform-Editing:-The-Basics) (Porting from ME3Tweaks.com)
 
 # Outdated
 * [FaceFX - old tutorial resource, still useful for text and screenshots](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Custom-FaceFX-using-FaceFX-Editor) - This info is also covered in detail in the tutorial video, see the new article.
