@@ -62,6 +62,8 @@ _Figure 03_
 
 _Figure 04_
 
+This blender addon though paid ($5) is one I highly suggest if you have a mesh with many UVs, as it makes merging them much easier. [UV-Outfit - Merge](https://blendermarket.com/products/uv-merge)
+
 4.  Now you are ready to move onto export
 
 # **Blender Export**
