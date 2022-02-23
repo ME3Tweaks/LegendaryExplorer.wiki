@@ -11,7 +11,7 @@ This is the introductory part of this guide that covers the concepts and impleme
 There are the tools you will need to follow this guide.
 
 *   [Legendary Explorer](https://github.com/ME3Tweaks/LegendaryExplorer/releases) - You can also download it from ME3Tweaks Mod Manager's tools menu
-*   [JPEXs](http://notepad-plus-plus.org/)
+*   [JPEXs](https://github.com/jindrapetrik/jpexs-decompiler/releases) - Flash player compiled file editor. You'll also need to install Java 8 or later to run the application. I personally recommend [Amazon Coretto](https://corretto.aws/downloads/latest/amazon-corretto-11-x64-windows-jdk.msi)'s distribution of the JDK.
 *   [HxD Hex Editor](https://mh-nexus.de/en/hxd/) - For learning how the UI is stored in game files. This is mostly applicable to non Mass Effect games.
 
 Table of Contents
