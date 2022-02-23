@@ -89,7 +89,7 @@ This is it's structure:
 	[
 		{
 			"henchname": "Tali",
-			"henchpackage": "BioH_Tali_DLC_MOD_TCO_00",
+			"henchpackage": "BioH_Tali_DLC_MOD_TLI_CSNO_00",
 			"highlightimage": "GUI_Tali_Casino_Images.Tali0Glow",
 			"availableimage": "GUI_Tali_Casino_Images.Tali0",
 			"silhouetteimage": "GUI_Tali_Casino_Images.Tali0_locked",
