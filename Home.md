@@ -56,7 +56,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 * [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Mesh Explorer)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
 * [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Sound Explorer, Dialogue Editor)
-* [*advanced*] [How to add new outfits for Squad Mates in LE3 & ME3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-outfits-for-Squad-Mates-in-LE3-ME3) (Package Editor, DLC Mod Starter Kit Generator, Text Editor)
+* [*advanced*] [How to add new outfits for Squad Mates in LE3 & ME3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-outfits-for-Squad-Mates-in-LE3-&-ME3) (Package Editor, DLC Mod Starter Kit Generator, Text Editor)
 
 # Legendary Explorer Core
 Legendary Explorer Core is a .NET library developed by ME3Tweaks that can modify Unreal Engine 3 package files used in the Mass Effect games. This library is used in many different tools, such as Legendary Explorer, ME3Tweaks Mod Manager, and ALOT Installer. If you are interested in writing code to automate a modding process, LEC can provide you with the functionality to modify package files and parse most formats.
