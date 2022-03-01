@@ -89,7 +89,7 @@ I would recommend using ALOV’s numbers as a guide for what you should be using
 
 <br/>
 
-![](https://i.imgur.com/rHO3kbm.png)
+![](https://i.imgur.com/RuFqihM.png)
 
 If you’re working with multiple videos and want to queue up commands, you can use the RAD Batch Editor. Here’s an example:
 
@@ -116,7 +116,7 @@ This batch command tells the program to locate a folder containing 3 input .MOV 
 * **/( =** Horizontal Resolution (Only used if output is being scaled to a different resolution than input)
 * **/) =** Vertical Resolution (Only used if output is being scaled to a different resolution than input)
 
-You do not have to type all of this out manually. Clicking the Batch button in the Bink Compressor, Converter or Audio Mixer will automatically generate a line with your chosen settings. Here are the rest of the command arguments I’m aware of:
+You do not have to type all of this out manually. Clicking the Batch button in the Bink Compressor, Converter or Audio Mixer (located directly underneath the "Bink" button) will automatically generate a line with your chosen settings. Here are the rest of the command arguments I’m aware of:
 
 * **BinkConv =** Run Bink Converter
 * **BinkMix =** Run Bink Audio Mixer
@@ -182,17 +182,29 @@ The first thing you might notice when opening up the Bink 2 version of this soft
 
 When running the Bink 2 Compressor, you’ll also notice the main difference is that you have an option between Bink 2 and Bink 2 HDR. I don’t yet know if Bink 2 HDR will work as I haven’t used it yet. All of LE’s videos are standard Bink 2 however and are not HDR. There are also 3 new options for deblocking, VAQ (Variance Adaptive Quantization) and Video Slices. If you’re interested in really fine-tuning your output, you can change these options, but I would recommend leaving these at default as they’re already set for high-quality input.
 
-Once we’ve set up our output settings and have our shiny new Bink 2 video, we can begin converting it for use in LE. The first thing we need to do is change the file extension from .BK2 to .BIK. Afterward, we’ll need to open up d00t’s patcher utility. It’s a very simple command-line-based program that you can use with Command Prompt or PowerShell. Below you can see the tool in action.
+Once we’ve set up our output settings and have our shiny new Bink 2 video, we can begin converting it for use in LE. The first thing we need to do is change the file extension from .BK2 to .BIK. Afterward, we’ll need to open up d00t’s patcher utility. It’s a very simple command-line-based program that you can use with Command Prompt or PowerShell. 
 
+Below you can see the tool in action.
 ![](https://i.imgur.com/LQXjy49.png)
 
-Simply all you need to do is open PowerShell, drag the BinkPatcher.exe into the window to set its location, then drag your Bink Video in to set the argument. After that just hit Enter and watch it instantly patch your video! You can also add an additional dir argument to the end instead of the file name, which will tell the patcher to search the whole input folder for BIK files instead of just one.
+Another method is to place your .BIK file in the same directory as the patcher utility, and then drag and drop it onto the .EXE, which will immediately open the utility, patch the file and then close the utility. You'll know if it successfully patched the file if the edited timestamp in Windows Explorer changes.
+
+You can also add an additional "DIR" argument to the end instead of the file name, which will tell the patcher to search a whole input folder for BIK files instead of just one.
+
+![](https://i.imgur.com/LxihyIC.png)
+
+```
+Usage - 1) .\BinkPatcher.exe <input.bik>
+Usage - 2) .\BinkPatcher.exe dir </path/to/dir/with/biks>
+```
 
 ## Final Step - Inserting into the Game
 
 <br/>
 
 That’s the easiest part! Simply create a folder inside your DLC mod called Movies and place any BIK files inside. If the video is named the same as a vanilla video and your mod is mounted higher, your one will load instead, just like .PCC files.
+
+Disclaimer: It's not possible to override Movies inside of ME1 DLC mods. It will work for LE1, but not OT. In that instance, you would have to directly replace the files in the BASEGAME Movies folder, or place your uniquely named .BIK file in that directory as well.
 
 ![](https://i.imgur.com/Eb30cxV.png)
 
