@@ -1,20 +1,21 @@
 This guide is for Mass Effect 3 / Mass Effect 3 Legendary Edition. This does not apply to Game 2!
 
 ## Requirements:
- - [Legendary Explorer](https://github.com/ME3Tweaks/LegendaryExplorer/releases)
  - [ME3Tweaks Mod Manager](https://www.nexusmods.com/masseffect3/mods/373)
 
-**1) Creating the Mod**
+## 1) Creating the Mod**
 
-To create the email you first need to create it’s text. For that you’ll need to modify your tlk file. The tlk files contain all the strings of text that exist in the game, from the menus to the subtitles. But first, we need to create a DLC Starter Kit so that we don’t modify base game files.
-. 
-Launch ME3Tweaks Mod Manager and click on Tools -> Generate new DLC mod ->Mass Effect 3.
-This will bring you to the DLC mod creation screen. Here, just fill in the appropriate information for your mod. The only really important info for adding an email is the Internal Name TLK ID. That will be the ID of the last strings of your tlk file. Set it to a high number, and it has to be unique. This will generate a DLC Mod in the mods folder of your Mod Manager. Now open Legendary Explorer. The two tools that are gonna interest us are in the Utilities tab: Coalesced Editor and ME3 + ME2 TLK Editor. 
+To create the email you first need to create the DLC mod. For that you’ll need to modify your mod's tlk file. The tlk files contain all the strings of text that exist in the game, from the menus to the subtitles. But first, we need to create a DLC Starter Kit so that we don’t modify base game files, and instead we modify it through a DLC mod.
 
+1. Launch ME3Tweaks Mod Manager and click on Tools -> Generate new DLC mod -> Mass Effect 3 or Mass Effect 3 Legendary Edition.
+2. This will bring you to the DLC mod creation screen. Here, just fill in the appropriate information for your mod. The only really important info for adding an email is the Internal Name TLK ID. That will be the ID of the last strings of your tlk file. Set it to a high number, and it has to be unique. This will generate a DLC Mod in the mods folder of your Mod Manager. 
+3. You need to decompile your mod's Coalesced file as well as it's TLK file. Right click the mod that was generated in Mod Manager, and select 'Open mod folder'. Then go into the DLC(yourmodname)/CookedPCConsole folder - you will see the files we need to decompile:
+    * *.tlk files: These files are the talk files. The suffix is the language, INT is the English one.
+    * Default_DLC_MOD_(yourmodname).bin: This is your mod's Coalesced file.
 
+You can decompile these files by drag and dropping them onto Mod Manager. TLK files will produce a .xml file, Coalesced files will generate a folder, and in it are the coalesced's contents, as xml files.
 
-**2) Create the content of the email**
-
+## 2) Create the content of the email**
 
 Use ME3 + ME2 TLK Editor to convert your TLK file to XML. Convert the TLK file that ends with _INT, that’s the code for International, or English. Now open your XML file and add your strings under the following format: <String id=”stringID”>Your string </String>. You’ll need two strings per mail, one for the title, and one for the body. For example:
 Remember to put all your entries under the Male section of the tlk, which is the default one, and even a female character will see them. When you’re done, use the tool again but this time to Create a new version of your TLK file. 
