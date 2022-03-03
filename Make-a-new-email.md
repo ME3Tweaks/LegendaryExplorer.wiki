@@ -1,7 +1,6 @@
-Requirements:
-
-Legendary Explorer (https://github.com/ME3Tweaks/LegendaryExplorer/releases)
-ME3Tweaks Mod Manager (https://www.nexusmods.com/masseffect3/mods/373).
+## Requirements:
+ - Legendary Explorer (https://github.com/ME3Tweaks/LegendaryExplorer/releases)
+ - ME3Tweaks Mod Manager (https://www.nexusmods.com/masseffect3/mods/373).
 
 **1) Creating the Mod**
 
