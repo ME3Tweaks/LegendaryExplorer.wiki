@@ -3,9 +3,8 @@ This guide is for Mass Effect 3 / Mass Effect 3 Legendary Edition. This does not
 ## Requirements:
  - [ME3Tweaks Mod Manager](https://www.nexusmods.com/masseffect3/mods/373)
 
-## 1) Creating the Mod**
-
-To create the email you first need to create the DLC mod. For that you’ll need to modify your mod's tlk file. The tlk files contain all the strings of text that exist in the game, from the menus to the subtitles. But first, we need to create a DLC Starter Kit so that we don’t modify base game files, and instead we modify it through a DLC mod.
+## 1) Creating the Mod
+To create the email you first need to create the DLC mod. For that you’ll need to modify your mod's tlk file. The tlk files contain all the strings of text that exist in the game, from the menus to the subtitles. But first, we need to create a DLC Starter Kit so that we don’t modify base game files, and instead we modify it through a DLC mod. This is just a basic setup guide, you should consult the Mod Manager documentation on how to properly set up your mod, for things such as dependencies.
 
 1. Launch ME3Tweaks Mod Manager and click on Tools -> Generate new DLC mod -> Mass Effect 3 or Mass Effect 3 Legendary Edition.
 2. This will bring you to the DLC mod creation screen. Here, just fill in the appropriate information for your mod. The only really important info for adding an email is the Internal Name TLK ID. That will be the ID of the last strings of your tlk file. Set it to a high number, and it has to be unique. This will generate a DLC Mod in the mods folder of your Mod Manager. 
@@ -15,16 +14,35 @@ To create the email you first need to create the DLC mod. For that you’ll need
 
 You can decompile these files by drag and dropping them onto Mod Manager. TLK files will produce a .xml file, Coalesced files will generate a folder, and in it are the coalesced's contents, as xml files.
 
-## 2) Create the content of the email**
+## 2) Create the content of the email
 
-Use ME3 + ME2 TLK Editor to convert your TLK file to XML. Convert the TLK file that ends with _INT, that’s the code for International, or English. Now open your XML file and add your strings under the following format: <String id=”stringID”>Your string </String>. You’ll need two strings per mail, one for the title, and one for the body. For example:
-Remember to put all your entries under the Male section of the tlk, which is the default one, and even a female character will see them. When you’re done, use the tool again but this time to Create a new version of your TLK file. 
+First, you'll need to edit your TLK file. Open your TLK's decompiled XML file and add your strings ABOVE the last entry, the one labeled 'Female'. Strings that appear after this one will not reliably work.
 
+Use the following format: `<String id="stringID">Your string </String>`. You’ll need two strings per mail, one for the title, and one for the body. For example:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<tlkFile TLKToolVersion="4.0.0.0">
+    <!--Male entries section begin-->
+    <String id="25310400">I am the email title</String>
+    <String id="25310401">And I am the email body!</String>
+
+    <String id="25310500">Alternate Outfit for Jack (LE3)</String>
+    <String id="25310510">DLC_MOD_AOFJ</String>
+    <String id="25310520">en-us</String>
+    <String id="25310530">Male</String>
+    <!--Male entries section end-->
+    <!--Female entries section begin-->
+    <String id="25310530">Female</String>
+    <!--Female entries section end-->
+</tlkFile>
+```
+
+Remember to put all your entries under the Male section of the tlk, which is the default one. A female character will still use them. When you’re done, recompile the TLK by drag and dropping the .xml file back onto Mod Manager. You should see the file changed date change on the .tlk file of the same name.
 
 **3) Adding the Mail to the inbox**
 
-Now that we’re done with creating the email itself, we need to add it to your inbox. For that, use the Coalesced editor and convert your mod’s coalesced (format: Default_DLC_MOD_YourModName.bin) to an xml format. Now you’ll notice that a folder has been created. That’s because the coalesced has been converted in a bunch of smaller xml files. Open the BioUI.xml, we’re now gonna add the email into the system. 
-
+Now that we’re done with creating the email text itself, we need to add it to your inbox. For that, we will be editing the decompiled coalesced file that's in the new subfolder of your mod. Open the BioUI.xml in that folder; we’re now gonna add the email into the system. 
 
 Assuming you want the email to be sent to the Normandy terminal, here’s what you’ll need to do: under the `<Sections>`, add  `<Section name=”sfxgamecontent.sfxguidata_mail_normandy”>.`
 
@@ -50,14 +68,11 @@ Example of a complete BioUI.xml structure:
 </CoalesceAsset>
 ```
 
-Now that you’ve filled all of this with what you wanted, go back to the Coalesced Editor, and to reagglomerate your coalesced, select the xml with the same name as the original bin. It will automatically change conversion to Binary and you just have to click convert. Don’t forget to copy the bin back into the CookedPCConsole of the DLC mod if you didn’t change the output.
+Now that you’ve filled all of this with what you wanted, you can recompile your Coalesced file by drag and dropping the same-named .xml file (NOT THE .BIN!) as the original one that was decompiled back onto the interface. For example, Default_DLC_MOD_EMAIL.bin would be recompiled by dragging the Default_DLC_MOD_EMAIL.xml file back onto the interface.
 
-**4) Chaining emails**
+It will produce a new file next to the xml files. Make sure you copy it to your mod's CookedPCConsole folder and overwrite the original.
 
-
+## 4) Chaining emails
 Now the game will automatically send the email upon the conditional being toggled. But there’s more! If you want to do email chains, one mail triggering after another, you can! All you have to do is use the MailStatePlot ID of your first mail as the SendConditional of your second email, and so on and so forth if you need more. That way, they’ll trigger in sequence. 
 
 After all that’s said and done, don’t forget to run the AutoTOC (you can find the tool on the main page of ME3Explorer, the big ATOC) and you’re done! You can also use those MailStatePlot ID’s to trigger sequences in Sequence Editor, but that’s a tutorial for another time!
-
-
-
