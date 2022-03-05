@@ -178,6 +178,8 @@ In blender you can check under Object Data Properties and the Vertex groups sect
 ![](https://i.imgur.com/PORbnE8.png)
 <br>[Figure 14](https://i.imgur.com/PORbnE8.png)
 
+If this section is blank as in the example image then it means your mesh has no weights. If you wish to transfer weights from one mesh to another I have a video tutorial showing how to do that [here](https://youtu.be/IPQ2QVVIxLU)
+
 ### No Collision Model
 
 ![](https://i.imgur.com/2xMAKq9.png)
