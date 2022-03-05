@@ -154,3 +154,36 @@ Go to where you want to save it, UDK auto adds the name you just need to locate 
 Now you have your mesh in the correct format for importing into a PCC
 
 Thank you to [NoiraFayn](https://www.nexusmods.com/masseffectlegendaryedition/users/13298840) and [Jenya66](https://www.nexusmods.com/masseffectlegendaryedition/users/5609169) for teaching me how to fix yaw in UDK
+
+## Extra Useful Information for UDK
+
+### Size of your Mesh
+
+If you drag your Mesh from the asset window into UDK window you can work out if your mesh size is correct for the game. If its such as the example below in Figure 12 then it should be correct size. However if you can't see the mesh such as too small or too big then you need to export your mesh at a different scale. 
+
+![](https://i.imgur.com/OyW0VoK.png)
+<br>[Figure 12](https://i.imgur.com/OyW0VoK.png)
+
+Thank you to [munchyfly](https://www.patreon.com/munchyscrappymods) for suggesting this tip.
+
+### Warning Skeletal Mesh has no Vertex Influences
+
+![](https://i.imgur.com/gBORXAS.png)
+<br>[Figure 13](https://i.imgur.com/gBORXAS.png)
+
+What this basically is saying is your mesh with a rig/skeleton/armature has no weights
+
+In blender you can check under Object Data Properties and the Vertex groups section (see Figure 14)
+
+![](https://i.imgur.com/PORbnE8.png)
+<br>[Figure 14](https://i.imgur.com/PORbnE8.png)
+
+### No Collision Model
+
+![](https://i.imgur.com/2xMAKq9.png)
+<br>[Figure 15](https://i.imgur.com/2xMAKq9.png)
+
+What this is saying is that your mesh has no rig/skeleton/armature and likely no weights as well. However for static meshes this is normal. So if you're seeing this on a mesh that doesn't require a rig/skeleton/armature you are fine. If you are seeing this on a mesh that requires a rig/skeleton/armature double check your mesh has it assigned under the Modifiers Properties Tab in blender (see Figure 16)
+
+![](https://i.imgur.com/Mj2BCSS.png)
+<br>[Figure 16](https://i.imgur.com/Mj2BCSS.png)
