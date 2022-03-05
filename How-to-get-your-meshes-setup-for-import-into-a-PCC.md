@@ -157,14 +157,14 @@ Thank you to [NoiraFayn](https://www.nexusmods.com/masseffectlegendaryedition/us
 
 ## Extra Useful Information for UDK
 
+Thank you to [munchyfly](https://www.patreon.com/munchyscrappymods) for suggesting to add these tips.
+
 ### Size of your Mesh
 
 If you drag your Mesh from the asset window into UDK window you can work out if your mesh size is correct for the game. If its such as the example below in Figure 12 then it should be correct size. However if you can't see the mesh such as too small or too big then you need to export your mesh at a different scale. 
 
 ![](https://i.imgur.com/OyW0VoK.png)
 <br>[Figure 12](https://i.imgur.com/OyW0VoK.png)
-
-Thank you to [munchyfly](https://www.patreon.com/munchyscrappymods) for suggesting this tip.
 
 ### Warning Skeletal Mesh has no Vertex Influences
 
