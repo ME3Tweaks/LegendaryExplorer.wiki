@@ -102,6 +102,8 @@ This is it's structure:
 ```
 <br/>
 
+**game** = the game you are adding the outfit to. Accepted variables: *ME3* or *LE3*
+
 **henchname** = the code for the squadmate you want to add the outfit for. The following are accepted:
 
 <br/>
