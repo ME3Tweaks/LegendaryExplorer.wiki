@@ -374,16 +374,71 @@ For the mesh, when you select the reference, under the *Properties* tab, you wil
 
 <div align="center">
 <a href="https://imgur.com/rl7ljES"><img src="https://i.imgur.com/rl7ljES.gif" title="source: imgur.com" /></a>
-</center>
 </div>
 
 <br/>
 
 You can tell what you have to replace since it will show you the name & number of the asset.
 
-[Repeat the process](#importing-your-assets) for the `BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore` file.
+[Repeat the process](#importing-your-assets) for the `BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore` file. It's good practice to use unique names so, for example, in the Explore file of this tutorial, you can type in `TLI_CSNO_EXPLORE` and so on.
+
 
 <br/>
+
+## Extra (but not required) steps...
+
+
+Once your all done with all that, it's recommended that you pass your mod through the TFC Compactor. This will greatly reduce the size of your mod while maintaining the quality. It's not a required step for your mod to function but it's good practice.
+
+<br/>
+
+Open the TFC Compactor...
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/6h4SSXF"><img src="https://i.imgur.com/6h4SSXF.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+...,set the staging folder and navigate to your mod folder, where your CookedPCConsole folder is.
+
+<br/>
+
+<div align="center"
+<a href="https://imgur.com/5HSjttm"><img src="https://i.imgur.com/5HSjttm.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/7oJJlSM"><img src="https://i.imgur.com/7oJJlSM.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Wait for the program to scan the PCCs inside your folder, then click the `Compact TFC` button at the bottom.
+
+<br/>
+
+<div align = "center">
+<a href="https://imgur.com/SlSuu7D"><img src="https://i.imgur.com/SlSuu7D.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+Once it's done, *"TFC Compaction Complete"* will show up at the bottom left.
+
+<br/>
+
+<div align="center">
+<a href="https://imgur.com/w3ozgk2"><img src="https://i.imgur.com/w3ozgk2.png" title="source: imgur.com" /></a>
+</div>
+
+<br/>
+
+**IMPORTANT: If your adding more than one outfit in one mod, you should ALWAYS have all the PCCs inside the CookedPCConsole folder BEFORE running TFC Compactor. The Compactor removes any unused references so if you don't have all the PCCs in the same folder, the TFC will not contain the texture information for those that aren't present.**
 
 ## A Few Notes..
 
