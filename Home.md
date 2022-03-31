@@ -35,6 +35,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 * [*intermediate*] [Mounts, Patching, Moddesc oh my](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mounts,-Patching-and-Moddesc-oh-my) (DLC Mod Starter Kit Generator, Mount Editor, ME3 Tweaks Mod Manager Nexusmods File Search, Moddesc.ini Editor)
 * [*advanced*] [A guide to editing Character Meshes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes) (Asset Database, Package Editor, Mesh Explorer, TFC Compactor, ASI Manager Streaming Levels HUD, GIMP) - shows Game 2 and 3 but parts will apply to 1 as well
 * [*advanced*] [Adding your outfit armour for Shepard as a new asset](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) (Package Editor, Mesh Explorer) - Game 2 and Game 3 only
+* [*easy-advanced*] [munchyfly's Small Video Tutorials](https://www.youtube.com/playlist?list=PLxsSEU3GaaZW73o8f5knkkRx0pPozgspa) (Legendary Edition Only) (Package Editor, DLC Mod Starter Kit Generator, Text Editor, Blender, Image Editing Software)
 
 **ME1 & LE1**
 * [*intermediate*] [How to port a hairstyle from The Sims 4](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-port-a-hairstyle-from-the-Sims-4)
