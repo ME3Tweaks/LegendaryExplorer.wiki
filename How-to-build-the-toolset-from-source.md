@@ -1,11 +1,11 @@
 Building the toolset from source code is very easy using Visual Studio. You don't have to be a programmer to know how to build the project from source. You might want to build the project from source to learn how the inside of the toolset works, to see if you can trigger an issue and give us a more detailed report of an issue, or to get access to the absolute latest features.
 
-## Get Visual Studio 2019 and .NET 5.0 SDK
-You will need Visual Studio 2019 version 16.3 or newer to build the project. Older versions will not work. Community Edition is free and can be downloaded from [here](https://visualstudio.microsoft.com/downloads/).
+## Get Visual Studio 2022 and .NET 5.0 SDK
+You will need Visual Studio 2022 or newer to build the project. Older versions will not work. Community Edition is free and can be downloaded from [here](https://visualstudio.microsoft.com/downloads/).
 
 You will also need the .NET 5.0 SDK. This will allow you to build the software. [You can download the developer pack from the SDK download page](https://dotnet.microsoft.com/download/visual-studio-sdks). From this page you can also download and install .NET 5.0 Runtime, if you don't already have that installed.
 
-## Install Visual Studio 2019
+## Install Visual Studio 2022
 Running the installer will allow you to choose several options. Ensure you select at least the C# .NET development and C++ development options.
 ![Installer UI](https://i.imgur.com/MDeabmW.png)
 
