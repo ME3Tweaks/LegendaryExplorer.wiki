@@ -1,0 +1,1 @@
+This is a tutorial on how to use the Pathfinding Editor, and is based on editing things in ME1. The other games should be pretty similar minus where meshes and textures are located but the other games have it much easier in editing a level.
