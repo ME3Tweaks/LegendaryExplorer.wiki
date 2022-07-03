@@ -156,15 +156,21 @@ You can use the advanced settings if you wish to control audio format and input,
 
 <br/>
 
-As of writing, I am one of only two mod devs that have created Bink 2 videos for Legendary Edition (the other is Mgamerz for Pinnacle Station’s loading screens). While I am hopeful this will change over time, there’s a certain procedure that has to be followed in order to get these videos working in-game. Allow me to explain:
+There are few modders that have attempted creating Bink 2 videos for Legendary Edition, but I'm happy to say that it's possible to do. There’s simply a certain procedure that has to be followed in order to get these videos working in-game. Allow me to explain:
 
 BioWare created all of the videos in LE using a specific version of the Bink 2 compressor. This version is 2.7q from Sep 2020. The version that we have access to is 2021.05 from June 2021 and newer (as of writing the current version is 2021.11). Since our compressor is much newer, videos that are encoded with it will not work automatically in-game. d00telemental, upon investigation into the BK2 codec, discovered a way to trick LE's Bink 2 DLL into thinking these newer Bink videos were an older version. Since the video codec itself hasn’t really changed under the hood, this hack works (mostly).
 
-The catch is that because the Bink Audio codec has changed under the hood, any attempt to use an audio track with a Bink 2 video that is using this hack will result in the shriek of the damned when playing it in-game. It sounds like a record player being brutally murdered. Like a cassette tape being disemboweled while in the player. Like Harbinger just woke up hungover. Trust me, don’t do it. Currently, the workaround is to either use Wwise to play a track at the same time as the video (which is what the vast majority of videos already do) or make a Bink 1 TextureMovie with an embedded audio track that is anchored to the player. Currently, both Take Earth Back and Audemus’ Happy Ending Mod are using the TextureMovie workaround.
+The catch is that because the Bink Audio codec has changed under the hood, any attempt to mix in an audio track to a Bink 2 video using this hack will result in the shriek of the damned when playing it in-game. It sounds like a record player being brutally murdered. Like a cassette tape being disemboweled while in the player. Like Harbinger just woke up hungover. Trust me, don’t do it. 
+
+For over a year, we had to resort to workarounds. However, a user by the name of deuxsonic messaged me informing me of a location where archived versions of RAD Tools could be found. Included in this archive is version 2021.03. This version is perfect because it's close enough to the format we're using, while also using the original Bink audio format. 
+
+Previously, the workaround was to either use Wwise to play a track at the same time as the video (which is what the vast majority of videos already do) or make a Bink 1 TextureMovie with an embedded audio track that is anchored to the player. Currently, both Take Earth Back and Audemus’ Happy Ending Mod are using the TextureMovie workaround. However thanks to the newly gained access to 2021.03, audio tracks may now be mixed in without your ears bleeding. I'll include information on that within the guide below:
 
 [DOWNLOAD BINK 2 PATCHER HERE](https://drive.google.com/file/d/1KOCaXEFSfMDkO83Yal5yYWkQ6Ah2A7_c/view?usp=sharing)
 
 [Source Code](https://gist.github.com/d00telemental/1926450b7a9aad6608ecd0c456b884fc)
+
+[Archive of RAD Tools Versions. Download 2021.05 for Binking, and 2021.03 for Audio Mixing](https://www.videohelp.com/software/Rad-Video-Tools/old-versions)
 
 Now with that out of the way, let’s create some Bink 2 videos!
 
@@ -174,7 +180,7 @@ Now with that out of the way, let’s create some Bink 2 videos!
 
 ![](https://i.imgur.com/7yjjofa.png)
 
-As I mentioned earlier in this guide, the Bink compressor you can download from RAD Tools’ site is the free, Bink 1 version. The Bink 2 compressor can be downloaded as part of Unreal Engine. The easiest way I know of is to download Unreal 4.27 via the Epic Games Launcher. Once downloaded, Navigate to UE_4.27\Engine\Binaries\ThirdParty\Bink where you'll find Bink2ForUnreal.exe. You only need this file, so you can copy it elsewhere and delete everything else you just downloaded.
+As I mentioned earlier in this guide, the Bink compressor you can download from RAD Tools’ site is the free, Bink 1 version. The Bink 2 compressor can be downloaded as part of Unreal Engine. While a link to download the compressor is available on the third-party site linked above, if you'd prefer to get it from the official source, you'll need to download Unreal 4.27 via the Epic Games Launcher. Once downloaded, Navigate to UE_4.27\Engine\Binaries\ThirdParty\Bink where you'll find Bink2ForUnreal.exe. You only need this file, so you can copy it elsewhere and delete everything else you just downloaded.
 
 The first thing you might notice when opening up the Bink 2 version of this software is that it’s a little less feature-rich than the free version. To my great disappointment, the Batch feature is missing, but that’s probably less important to those of you not trying to encode 100s of videos at a time. Otherwise, the software is pretty much identical.
 
@@ -197,6 +203,12 @@ You can also add an additional "DIR" argument to the end instead of the file nam
 Usage - 1) .\BinkPatcher.exe <input.bik>
 Usage - 2) .\BinkPatcher.exe dir </path/to/dir/with/biks>
 ```
+
+If you've decided to mix an audio track into your video, you will next need to open up RAD Tools 2021.03 (download link further above). This version is just like the other free Bink 1 versions, and it is not possible to encode Bink 2 videos with it. However using the sound mixer will (and is required to) work on your newly patched Bink 2 video. (See Mixing in / Removing Audio section for details on how to use this tool).
+
+This method is new and untested, but so far these are the methods that I have confirmed to work
+* Mixing in audio from another Bink video (older than 2021.05)
+* Mixing in a PCM WAVE file
 
 ## Final Step - Inserting into the Game
 
