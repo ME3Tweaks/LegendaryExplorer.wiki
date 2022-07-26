@@ -197,9 +197,15 @@ _Figure 16_
 
 This will need to be done for both male and female facial animation and dialogue for all characters. While audio for NPCs is always kept under the male line, NPCs will use FaceFX that corresponds to Shepard's gender (as will Shepard, of course). 
 
-_Figure 17_ (below) shows the Soundplorer application, which will let you directly replace audio.  It is recommended to replace the audio at 32k rather than 24k. 
+_Figure 17_ (below) shows the Soundplorer application, which will let you directly replace audio.  It is recommended to replace the audio at 44k or 32k (the highest depending on the game you are modding) rather than 24k. 
 
 Note that while there is an option to clone audio and add new lines to the conversation, accessing these lines is not currently something most modders are able to reliably replicate. That’s why you are using a hacky workaround instead...
+
+***
+
+> _LEX has historically done this by replacing the audio in the base game - which you move to your DLC mod in step 9 where you will compact your Audio Cache File. The latest nightly builds introduce a new feature. When you replace your line, it will ask for the name of the AFC file. **Change this** to something appropriate to your mod and it will create a new AFC within your DLC mod structure and append lines in there. Continue to choose the same name for all lines you replace. You will no longer be overwriting the basegame files. You may still compact your AFC in step 9 to remove extra lines, etc._
+
+***
 
 ![](https://i.imgur.com/5i7wuXY.png)
 
