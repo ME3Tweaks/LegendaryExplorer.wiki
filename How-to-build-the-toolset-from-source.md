@@ -27,7 +27,17 @@ Select where you want the project to be placed, and then click Clone. It will do
 
 ![Git Downloading](https://i.imgur.com/3vsDQOT.png)
 
-Once the repository has downloaded, Visual Studio will open the directory for the project. You need to load the .sln file, which is the Solution file. The solution file contains all of the information about a set of projects. Open up the LegendaryExplorer folder and double click LegendaryExplorer.sln.
+Once the repository has downloaded, Visual Studio will open the directory for the project. You need to load the .sln file, which is the Solution file. The solution file contains all of the information about a set of projects. Before you do that, you will need to also download our submodules, which are our forks of other projects that we also use but keep separate so we can contribute our changes back to the original developers.
+
+### Submodules, command line
+You will need to also install git onto your system to manage repository features we use that Visual Studio does not fully support (submodules). You can [install git from here](https://git-scm.com/download/win). Use the default options during the installation, but make sure that git is added to the PATH.
+
+Open a command prompt and navigate to the project directory where you cloned Legendary Explorer, using the `cd` command to change directories. Once you are in the project directory, you need to issue the command `git submodule update --init`, which initializes and clones our submodules.
+
+![Git command line](https://user-images.githubusercontent.com/2738836/187599642-47d57a84-d95f-44b5-adca-24923c534a25.png)
+
+### Visual Studio
+Back in Visual Studio, Open up the LegendaryExplorer folder and double click LegendaryExplorer.sln.
 
 ![How to open](https://i.imgur.com/3lWDVuw.png)
 
