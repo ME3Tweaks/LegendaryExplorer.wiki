@@ -78,7 +78,7 @@ For FBX export there is a tool [for sale](https://blendermarket.com/products/bet
 
 For export you need an edited fbx script if not using the bought one, as default blender exports the skeletons with +1 bone which will cause issues on import into a PCC. Apparently 2.93 of blender doesn't add the extra bone but if you still get the extra bone your blender may be trying to use an old script of fbx export if you have more than one version of blender. Like I do as 2.79 is the best tool for me to use for modding other games where newer blender causes issues.
 
-The fixed fbx script can be found [here](https://discord.com/channels/349304461849788428/349304461849788429/780879854803222568) on the Mass Effect Modding Discord. Copy it over the original version of the script. Mine can be found here: 
+The fixed fbx script can be found [here](https://me3tweaks.com/permanent/fixed_fbx_export_script_by_Zero_Escape.zip). Copy it over the original version of the script. Mine can be found here: 
  - C:\Program Files (x86)\Steam\steamapps\common\Blender\2.93\scripts\addons\io_scene_fbx
 
 Also remember to have add leaf bones unticked as those tend to add new bones too. (see FBX Figure 01)
