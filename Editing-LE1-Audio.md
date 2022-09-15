@@ -8,7 +8,7 @@ For LE1 audio editing, you will need multiple tools:
     - You may need to copy a 32-bit OpenAL32.dll next to the application (ips.exe) - you can find a copy in Mass Effect’s (2008) Binaries folder.
  - Legendary Explorer Nightly 6.3 (available through [ME3Tweaks Mod Manager](https://me3tweak.com/modmanager)'s tools menu)
 
-This page currently shows how to replace LE1's streaming audio, we are still working on tooling for non-streaming audio. This informational guide is still a work in progress.
+This page currently shows how to replace LE1's streaming audio, we are still working on tooling for non-streaming audio. This informational guide is still a work in progress. While this may work on ME1, the OT scene is effectively dead, and I did not attempt to try this on OT, nor will I expend effort to make it work with it if it doesn't.
 
 ## Audio concepts for LE1
 Audio editing in LE1 is time consuming and pretty tedious. If you mess it up, it will break various parts of audio in the game.
