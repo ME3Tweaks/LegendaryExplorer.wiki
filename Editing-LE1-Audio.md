@@ -238,7 +238,7 @@ You should now be able to start the game and hear your audio! And... well, that'
 
 ![image](https://user-images.githubusercontent.com/2738836/190302934-d8cc5c7e-b3b3-471c-9fed-da1e52d56c28.png)
 
-That's much better.
+That's much better. In the above picture it shows a duration; this does not appear to be used by the game, it was only for convenience in the original game's editor tools.
 
 ### Conversion to Merge Mod
 Merge mods allow us to ship export-level changes to basegame-only files so we don't have to do full file replacement, which is a compatibility nightmare. Now that we know it works, we can extract our 2DA to a package. [You can read about Merge Mods on the Mod Manager documentation page](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/merge_mods.md).
