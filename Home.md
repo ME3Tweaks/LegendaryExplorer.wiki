@@ -1,6 +1,6 @@
-Welcome to the LegendaryExplorer wiki!
+Welcome to the Legendary Explorer wiki!
 
-If you're a mod developer and want to write a tutorial on how to do something modding related, feel free to make pages on this wiki and link to them on the ME3Tweaks Discord's #resources channel.
+If you're a mod developer and want to write a tutorial on how to do something modding related, feel free to make pages on this wiki and link to them on the ME3Tweaks Discord's #resources channel. Are you looking for information on ME3Tweaks Mod Manager, such as how to use it's features for mod installation? [Looking for ME3Tweaks Mod Manager's documentation? Click here](https://github.com/ME3Tweaks/ME3TweaksModManager/tree/staticfiles/documentation#readme).
 
 # Getting Started
 * [Legendary Edition Modding: Getting Started](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Legendary-Edition-Modding:-Getting-Started)
