@@ -40,7 +40,9 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 **ME1 & LE1**
 * [*intermediate*] [How to port a hairstyle from The Sims 4](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-port-a-hairstyle-from-the-Sims-4)
 * [*intermediate*] [Modifying 2DA tables via a DLC mod, 55tumbl](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Modifying-2DA-tables-via-a-DLC-mod-(ME1-LE1)) (Package Editor)
+* [*intermediate*] [Editing LE1 Audio with ISACT](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Editing-LE1-Audio)
 * [*advanced*] [Creating ME1 DLC mods with custom textures](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-ME1-DLC-mods-with-custom-textures) (Not applicable to LE1)
+
 
 **ME2 & LE2**
 * [*easy*] [Adding powers to ME2 Shepard](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-powers-to-ME2-characters) (Package Editor, Coalesced and in-game console)
