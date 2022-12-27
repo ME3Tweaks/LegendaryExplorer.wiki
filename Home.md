@@ -68,6 +68,7 @@ Legendary Explorer Core is a .NET library developed by ME3Tweaks that can modify
 
 
 # WIP
+* [LE2/LE2 - Authoring audio with Wwise](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE2-&-LE3:-Authoring-new-audio-with-Wwise)
 * [ME3 - Changing armor on characters with an existing asset](https://github.com/ME3Tweaks/ME3Explorer/wiki/Changing-armor-on-characters-with-an-existing-asset)
 * [LE3 - Poses and Gestures](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/The-Basics-of-Poses-and-Gestures)
 * [All games - Scaleform Editing: File Format Basics](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Scaleform-Editing:-The-Basics) (Porting from ME3Tweaks.com)
