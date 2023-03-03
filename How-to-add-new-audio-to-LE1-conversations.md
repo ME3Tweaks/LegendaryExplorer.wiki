@@ -7,7 +7,7 @@ ISACT VERSION 1.6.4
 **Mass Effect 1 audio replacement is much different than the other two games in the trilogy due to the usage of ISACT.**
 
 ## **1 - Create your dialogue tree**
-#### IF YOU DO NOT KNOW HOW TO DO THIS, I RECOMMENED LOOKING AT THIS BEFORE CONTINUING. I will not be going into depth on how to create a dialogue tree in this tutorial. I highly recommend taking a look at the LEX wiki before attempting this with any knowledge. https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor
+IF YOU DO NOT KNOW HOW TO DO THIS, I RECOMMENED LOOKING AT THIS BEFORE CONTINUING. I will not be going into depth on how to create a dialogue tree in this tutorial. I highly recommend taking a look at the LEX wiki before attempting this with any knowledge. https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor
 
 In order to add new audio, you will need a dialogue tlk file as well as a bioconversation file. Once the dialogue tree is done, you should have something like this in the .pcc where your conversation is located.
 
