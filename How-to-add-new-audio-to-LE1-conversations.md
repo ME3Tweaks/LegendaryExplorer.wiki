@@ -35,5 +35,7 @@ This is where dialogue audio editing is much different than regular music editin
 **The VO numbers also must match the tlk number inside the dialogue file.**
 
 ![TLK NUMBERS ICB](https://user-images.githubusercontent.com/40906382/222853546-30ce8caa-9bc9-4d3e-90f3-b5eb2351c464.PNG)
+![tlks](https://user-images.githubusercontent.com/40906382/222854759-4ded39d5-6c1c-4268-b842-df1ce3addd92.PNG)
 
 [ph].
+
