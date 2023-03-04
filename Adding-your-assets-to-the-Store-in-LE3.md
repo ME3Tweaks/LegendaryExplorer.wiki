@@ -63,10 +63,11 @@ _[Figure 05](https://i.imgur.com/ZG5PbQj.png)_
 8. Now we want to edit our conditional plot bools 
   - If wanting the item unlocking for both Femshep and Broshep we will use (plot.bools[26000] == Bool false)
     - We use Bool false so it is not auto unlocked
-    - plot.bools 26000 anything above this but below 30000 and unique should work
+    - plot.bools 30000 anything above this and unique should work. Don't go extremely too high as it will cause the save to bloat. 
      - I say unique as if it isn't it will clash with another mod
   - For each item you need a new conditional + plot.bools
     - so if we add the first part to the conditional we are making the item only unlock for Broshep (bool false) or Femshep (Bool true)
+
 so to recap just unlocking for Broshep we'd use
 
 > ((plot.bools[17662] == Bool false) && (plot.bools[26000] == Bool false))
