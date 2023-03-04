@@ -315,6 +315,10 @@ Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
      - for example for the middle piece "SLYa" I've noticed all meshes seem to use 4 letters, 3 Capital letters and 1 lower case.
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
    - PlotFlag=-1 means it is automatically in the locker
+   - PlotFlag=66 means it is automatically in the locker for Female Shepards only
+     - so if making an outfit just for a female Shepard use 66 to have it auto unlocked to the locker
+   - PlotFlag=26000 means it is automatically in the locker for Male Shepards only
+     - so if making an outfit just for a male Shepard use 26000 to have it auto unlocked to the locker
    - Make sure each new outfit/armour is on a new line
    - ID=9000 this was a random number I chose but for each new outfit line it must be unique
      - So to be on safe side anything greater than 220 this is due to the LE2 mod EGM using the ID's below this.
@@ -346,6 +350,10 @@ So this presumes you know what I am talking about and already have set up a BioG
    - This bit is broken down to the name of your (1) PCC then the name of their (2) link then the name of the (3) model (see Figure 33)
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
    - PlotFlag=-1 means it is automatically in the locker
+   - PlotFlag=17772 means it is automatically in the locker for Female Shepards only
+     - so if making an outfit just for a female Shepard use 17772 to have it auto unlocked to the locker
+   - PlotFlag=26000 means it is automatically in the locker for Male Shepards only
+     - so if making an outfit just for a male Shepard use 26000 to have it auto unlocked to the locker
 
 ![](https://i.imgur.com/yePH3rP.png)
 
