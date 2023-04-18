@@ -277,18 +277,21 @@ _[Figure 16](https://i.imgur.com/1mwQOIC.png)_
 13. under the section 	
 
 >			<Property name="seekfreepcpaths">
-				<Value type="2">..\..\BIOGame\DLC\DLC_Shared\CookedPCConsole</Value>
-				<Value type="2">..\..\BIOGame\DLC\DLC_MOD_Jacobs_Armour\CookedPCConsole</Value>
-			</Property>
-		</Section>
+>				<Value type="2">..\..\BIOGame\DLC\DLC_Shared\CookedPCConsole</Value>
+>				<Value type="2">..\..\BIOGame\DLC\DLC_MOD_Jacobs_Armour\CookedPCConsole</Value>
+>			</Property>
+>		</Section>
 
 Add
 
 >		<Section name="sfxgame.sfxengine">
-			<Property name="dynamicloadmapping">
-				<Value type="3">(ObjectName="gui_codex_images.Store.STO_JacobsArmour_512x256",SeekFreePackageName="SFXImages_Store_PALS_JacobArmour")</Value>
-			</Property>
-		</Section>
+>			<Property name="dynamicloadmapping">
+>				<Value type="3">(ObjectName="gui_codex_images.Store.STO_JacobsArmour_512x256",SeekFreePackageName="SFXImages_Store_PALS_JacobArmour")</Value>
+>			</Property>
+>		</Section>
+
+If you already have `dynamicloadmapping` just add this under the last line under that property;
+>				<Value type="3">(ObjectName="gui_codex_images.Store.STO_JacobsArmour_512x256",SeekFreePackageName="SFXImages_Store_PALS_JacobArmour")</Value>
 
 So lets break this line down
 
@@ -326,6 +329,7 @@ So in the BioUI this line is what determines what store your item goes into:
 
 > 		<Section name="sfxgamecontent.sfxguidata_store_human">
  - This in paricular is the Kassa Fabrication Store
+ - if adding to your own store like shown in [Creating a new store slot on the Normandy for LE3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-a-new-store-slot-on-the-Normandy-for-LE3) use the section you created in that tutorial. If adding to someone else's store [follow this bit](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-a-new-store-slot-on-the-Normandy-for-LE3#adding-to-someone-elses-store)
 
 So before I continue first choose which store you want to add your item to. Here are a list of what each one is.
 
@@ -381,10 +385,10 @@ _[Figure 09](https://i.imgur.com/dpUc6eb.png)_
 
 
 >				<Value type="3">(ItemType=TYPE_QUEST,ArmorID=110007,BaseCost=0,PlotUnlockConditionalID=516849,PlotPurchaseID[0]=29399,ChoiceEntry=(srChoiceName=400002,srChoiceDescription=400003),LargeImage="gui_codex_images.Store.STO_JacobArmour_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")</Value>
-			</Property>
-			<Property name="storename" type="0">Human</Property>
-		</Section>
-	</Sections>
+>			</Property>
+>			<Property name="storename" type="0">Human</Property>
+>		</Section>
+>	</Sections>
 
 
 Now breaking down each part of the above which is using my mod edits as an example
