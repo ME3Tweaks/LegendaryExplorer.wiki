@@ -9,7 +9,7 @@ First thank you to [KkJiro](https://www.nexusmods.com/masseffectlegendaryedition
 - Legendary Explorer
   - Package Editor
 
-#Creating Our Store PCC
+# Creating Our Store PCC
 
 So first grab my [new store example](https://www.nexusmods.com/masseffectlegendaryedition/mods/1722) mod so you can use its store package to create your own. 
 
@@ -29,7 +29,8 @@ Now let's open the PCC up with Package Editor. We end up with the below in figur
 ![](https://imgur.com/INMsznH.png)
 _[Figure 02](https://imgur.com/INMsznH.png)_
 
-So what we want to do is like the package change all instances `DLC_MOD_New_Store_Example` to the name of your `DLC_MOD_YOURMODNAME`.
+So what we want to do is like the package change all instances `DLC_MOD_New_Store_Example` to the name of your `DLC_MOD_YOURMODNAME`
+ - this way it is very likely unique. You can name the (Class) which has the green icon at the front and the Default__ to something other than your `DLC_MOD_YOURMODNAME` just make sure it is unique to your mod. For example for mine I could just remove the DLC_MOD part of the name. 
 
 Like figure 02 change to the meta data tab:
 
@@ -37,7 +38,7 @@ Like figure 02 change to the meta data tab:
 
 _[Figure 03](https://imgur.com/mizoVo3.png)_
 
-Highlight `New_Store_Example` as seen in Figure 03 or the full text and replace it either via copy and paste your `DLC_MOD_YOURMODNAME`
+So for `SFXGameContentDLC_MOD_New_Store_Example` replace the `New_Store_Example` as seen in Figure 03 or the full text and replace it via copy and paste with your `DLC_MOD_YOURMODNAME`
 
 ![](https://imgur.com/w5FUGNK.png)
 
@@ -49,7 +50,11 @@ Before moving on to the next instance press Enter in the same Object Name field 
 
 _[Figure 05](https://imgur.com/WFF12AN.png)_
 
-Repeat until all three instances have your `DLC_MOD_YOURMODNAME`
+Repeat until all three instances have your `DLC_MOD_YOURMODNAME` or new name.
+
+So `SFXGUIData_Store_DLC_MOD_New_Store_Example` and `Default__SFXGUIData_Store_DLC_MOD_New_Store_Example` can either use your `DLC_MOD_YOURMODNAME` or a custom name. So by that example I could rename them to;
+
+`SFXGUIData_Store_New_Store_Example` and `Default__SFXGUIData_Store_New_Store_Example`
 
 We have now completed prepping your Store package.
 
@@ -146,6 +151,8 @@ _[Figure 08](https://i.imgur.com/coQAjnl.png)_
 		</Section>
 
 3. like before change the `DLC_MOD_YOURMODNAME` to yours.
+ - `SFXGameContentDLC_MOD_YOURMODNAME` is the name you gave your folder in the store package
+ - `SFXGUIData_Store_DLC_MOD_YOURMODNAME` is the name you gave the store Class (the one with the Green icon at the front)
 
 4. change the `StoreNameTLKID` `StoreDescriptionTLKID` to the TLK ID's in your tlk's.
 
@@ -173,6 +180,8 @@ _[Figure 08](https://i.imgur.com/coQAjnl.png)_
 		</Section>
 
 7. `<Section name="sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_yourmodname">` this bit after the Section name= must be all in lower case.
+ - `sfxgamecontentdlc_mod_new_store_example` is the name you gave your folder in the store package
+ - `sfxguidata_store_dlc_mod_yourmodname` is the name you gave the store Class (the one with the Green icon at the front)
 
 8. change the `StoreNameTLKID` `StoreDescriptionTLKID` to the TLK ID's in your tlk's.
 
@@ -184,3 +193,11 @@ _[Figure 08](https://i.imgur.com/coQAjnl.png)_
 To set this part up along with the `BioGame.xml` please follow this tutorial: [Add your assets to the store in LE3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-assets-to-the-Store-in-LE3) to add your items to your new store. You can skip over the parts that are covered here.
 
 If you already added your items to existing stores but want to change them to a new store follow this tutorial and just change the sections above to those currently in your mods BioUI.
+
+# Using the Same store across multiple mods
+
+Just make sure to have the Store package included. In my case it would be `SFXGUIData_Store_DLC_MOD_New_Store_Example.pcc` as well as the same sections we added above to the BioUI and BioEngine. This way people can install each mod independently and have the store working but also have them added to the same store if using multiple mods that use the same store.
+
+And yes keeping the same package name is okay for your store package as this guarantees that the store doesn't duplicate. I am not sure if the store would duplicate if the package name would change but to be on safe side since these are for your custom store anyway I would keep the package name for your store package the same across the mods you want using the same store.
+
+So the only differences would be what items are in your store for each mod.
