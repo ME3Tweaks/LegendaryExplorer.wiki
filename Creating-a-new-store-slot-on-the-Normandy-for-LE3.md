@@ -157,10 +157,11 @@ _[Figure 08](https://i.imgur.com/coQAjnl.png)_
 4. change the `StoreNameTLKID` `StoreDescriptionTLKID` to the TLK ID's in your tlk's.
 
 5. If you don't want your store auto unlocked from the beginning of the game change the PlotUnlockConditionalID to either one existing in the games or a custom one.
+ - for example if you want the store to unlock just for Femshep have `PlotUnlockConditionalID=12`
+   - for mshep `PlotUnlockConditionalID=11`
 
 6. Now add this new section after the above
 
->
 >		<Section name="sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_yourmodname">
 >			<Property name="defaultimage" type="0">gui_codex_images.Store.STO_Store_512x256</Property>
 >			<Property name="discountpercent" type="0">0.1f</Property>
@@ -185,7 +186,11 @@ _[Figure 08](https://i.imgur.com/coQAjnl.png)_
 
 8. change the `StoreNameTLKID` `StoreDescriptionTLKID` to the TLK ID's in your tlk's.
 
-9. In this tutorial we won't be editing 
+9. "discoveryid" type="0" 
+ - this is where you would put a plot bool.
+   - if you want to change this first change type to 3 so `"discoveryid" type="3"`
+
+In this tutorial we won't be editing 
 
 >				<Value type="3">(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")</Value>
 >				<Value type="3">(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")</Value>
