@@ -1,15 +1,17 @@
 by [munchyfly](https://munchyfly.carrd.co/)
 
-## Introduction
+# Introduction
 
 <br/>
 
 
 This is an in-depth (or tries to be) & noob friendly (again, tries to be) guide on how to add new outfits for Squad Mates.
 
-As an example, in this tutorial, I will be adding Tali's Casino outfit which I have already released [HERE](https://www.patreon.com/posts/61856981). **Please do not re-upload my mod**.
+As an example, in this tutorial, I will be adding Tali's Casino outfit which I have already released [HERE](https://www.nexusmods.com/masseffectlegendaryedition/mods/1292). **Please do not re-upload my mod**.
 
-Please let me know if any information is lacking. I am terrible at writing tutorials.
+Please let me know if any information is lacking or even wrong. I am terrible at writing tutorials (I prefer videos since I'm more of a visual learner sadly).
+
+> **Friday, May 5th, 2023:** This tutorial has been updated to include the new features provided by [ME3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2).
 
 <br/>
 
@@ -30,7 +32,7 @@ Please let me know if any information is lacking. I am terrible at writing tutor
 
 <br/>
 
-## Making a DLC
+# Making a DLC
 
 <br/>
 
@@ -58,46 +60,49 @@ Under *Tools*, go to *Generate new DLC mod (Starter Kit) > Mass Effect 3 (Legend
 
 <br/>
 
+In newer versions of the  Mod Manager, you can now tell it to auto-generate the required files for Squadmate Merge (awesome feature and a time saver!). Simply tick the box for your desired character, as shown below.
+
+> *NOTE: I have not tested if you can do more than one character at the same time. That is outside the scope of this tutorial.*
+
 Fill out the form with the info you want. Remember to use a unique Mount Number. You can check which Mount Number is in use in the sidebar or through the [Known DLC List](https://me3tweaks.com/mods/known_dlc_mods?game=6#dlc_mod_table).
 
 <br/>
 
 <div align ="center">
-<a href="https://imgur.com/TANDv40"><img src="https://i.imgur.com/TANDv40.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/SDOhtpi.png"><img src="https://i.imgur.com/SDOhtpi.png" title="source: imgur.com" /></a>
 </div>
 
 <br/>
 
-## The files you need
+# The files you need
 
 <br/>
 
 ### **SquadmateMergeInfo.sqm**
 
-This file is the one that will add the outfits for you. It's is a regular JSON file that you can edit in a text editor (like Notepad++, Sublime etc.).
+This file is the one that will add the outfits for you. It's is a regular JSON file that you can edit in a text editor (like <a href="https://notepad-plus-plus.org/" target="_blank">Notepad++</a>, <a href="https://www.sublimetext.com/" target="_blank">Sublime</a>, <a href="https://code.visualstudio.com/" target="_blank">VSCode</a> etc.).
 
-Create a new text file then rename the extension from `.txt` to `.sqm`
+I personally recommend <a href="https://notepad-plus-plus.org/" target="_blank">Notepad++</a>.
 
-It should be placed inside your `CookedPCConsole`.
+Open the newly generated `SquadmateMergeInfo.sqm` in your text editor to view it.
 
 This is it's structure:
 
 ```json
 {
-	"game": "LE3",
-	"outfits":
-	[
-		{
-			"henchname": "Tali",
-			"henchpackage": "BioH_Tali_DLC_MOD_TLI_CSNO_00",
-			"highlightimage": "GUI_Tali_Casino_Images.Tali0Glow",
-			"availableimage": "GUI_Tali_Casino_Images.Tali0",
-			"silhouetteimage": "GUI_Tali_Casino_Images.Tali0_locked",
-			"deadimage": "GUI_Tali_Casino_Images.Tali0",
-			"descriptiontext[0]": 104900,
-			"customtoken[0]": 26
-		}
-	]
+  "game": "LE3",
+  "outfits": [
+    {
+      "henchname": "Tali",
+      "henchpackage": "BioH_Tali_DLC_MOD_TLI_CSNO_00",
+      "highlightimage": "GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0Glow",
+      "availableimage": "GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0",
+      "silhouetteimage": "GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0_locked",
+      "deadimage": "GUI_Henchmen_Images.PlaceHolder",
+      "descriptiontext0": 0,
+      "customtoken0": 0
+    }
+  ]
 }
 ```
 <br/>
@@ -139,7 +144,11 @@ This is it's structure:
 
 <br/>
 
-### PCC Files
+Since the mod manager already set up the file for us, there is no need to edit this file UNLESS you change the PCC names. If you want to (just in case someone else has the same name in their mod), you can but remember to update `SquadmateMergeInfo.sqm` if you do.
+
+<br/>
+
+# PCC Files
 
 <br/>
 
@@ -158,89 +167,40 @@ Navigate inside your `DLC_MOD_TLI_CSNO` to the `CookedPCConsole` folder.
 <br/>
 
 <div align ="center">
-<a href="https://imgur.com/XEJX3zk"><img src="https://i.imgur.com/XEJX3zk.png" title="source: imgur.com" /></a>
+<a href="https://i.imgur.com/eEiaiRo.png"><img src="https://i.imgur.com/eEiaiRo.png" title="source: imgur.com" /></a>
 </div>
 
 <br/>
 
-Now open a new explorer window and navigate to your *LE3 backup folder > BioGame > CookedPCConsole*.
+As you can see in the image, the Mod Manager has already generated all the necessary files for your mod.
 
-
-Copy the following files to your new `CookedPCConsole`:
-
-* BioH_Tali_00
-* BioH_Tali_00_Explore
-* BioH_Tali_00_LOC_DEU
-* BioH_Tali_00_LOC_FRA
-* BioH_Tali_00_LOC_INT
-* BioH_Tali_00_LOC_ITA
-* BioH_Tali_00_Explore_LOC_DEU
-* BioH_Tali_00_Explore_LOC_FRA
-* BioH_Tali_00_Explore_LOC_INT
-* BioH_Tali_00_Explore_LOC_ITA
-* SFXHenchImagesTali0
-
-You should now have something like this:
+* <u>**BioH_Tali_DLC_MOD_TLI_CSNO_00**</u>: Is used when you are in combat.<br/>
+* <u>**BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore**</u>: Is used when you are outside of combat (holstered weapons etc.) during missions.<br/>
+* <u>**BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_INT**</u>: Language files. Even if you play in one specific language, **DO NOT DELETE THE OTHERS**. That will cause issues for other users.
+* <u>**SFXHenchImages_DLC_MOD_TLI_CSNO**</u>: Contains the GUI images.
 
 <br/>
 
-<div align ="center">
-<a href="https://imgur.com/BCNijHx"><img src="https://i.imgur.com/BCNijHx.png" title="source: imgur.com" /></a>
-</div>
+# Importing your assets
 
 <br/>
 
-**IMPORTANT: You must include the LOC files for DEU, FRA, INT, and ITA or the henchmen, when wearing your outfit, will not have combat banter in that language.**
+Now we are going to import our assets. There are two ways to do this section.
 
 <br/>
-
-Now for the naming. The only file that is required to have a specific name is the `SFXHenchImages`, which is the one that hold the images during the squad selection.
-
-It should always be named `SFXHenchImages_[MOD FOLDER NAME]`. In this tutorial's case, `SFXHenchImages_DLC_MOD_TLI_CSNO`.
-
-The rest can be named whatever you want but for convenience sake, follow this structure, as to avoid potential conflicts:
-
-<br/>
-
-`BioH_[CHARACTER CODE]_[MOD FOLDER NAME]_[NUMBER].pcc`
-
-<br/>
-
-**[CHARACTER CODE]** = The code of the squad mate you are adding the outfit for. See the table above for the codes.
-
-**[MOD FOLDER NAME]** = The name of the mod folder.
-
-**[NUMBER]** = Can be whatever number you like.
-
-So for this tutorial, our files would be named:
-
-* BioH_Tali_DLC_MOD_TLI_CSNO_00
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_DEU
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_FRA
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_INT
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_LOC_ITA
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_DEU
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_FRA
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_INT
-* BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_ITA
-* SFXHenchImages_DLC_MOD_TLI_CSNO
-
-<br/>
-
-<div align ="center">
-<a href="https://imgur.com/9WXmGsr"><img src="https://i.imgur.com/9WXmGsr.png" title="source: imgur.com" /></a>
-</div>
-
-<br/>
-
-## Importing your assets
-
-<br/>
-
-Now we are going to import our assets.
 
 First, open up `BioH_Tali_DLC_MOD_TLI_CSNO_00`.
+
+<br/>
+
+
+## Method 1
+
+<br/>
+
+> This is the longest method.
+
+<br/>
 
 Navigate to `BIOG_QRN_ARM_TLI_R`. Inside you will find a folder called `TLIa`.
 
@@ -438,11 +398,40 @@ Once it's done, *"TFC Compaction Complete"* will show up at the bottom left.
 
 <br/>
 
-**IMPORTANT: If your adding more than one outfit in one mod, you should ALWAYS have all the PCCs inside the CookedPCConsole folder BEFORE running TFC Compactor. The Compactor removes any unused references so if you don't have all the PCCs in the same folder, the TFC will not contain the texture information for those that aren't present.**
+> **IMPORTANT: If your adding more than one outfit in one mod, you should ALWAYS have all the PCCs inside the CookedPCConsole folder BEFORE running TFC Compactor. The Compactor removes any unused references so if you don't have all the PCCs in the same folder, the TFC will not contain the texture information for those that aren't present.**
 
-## A Few Notes..
+<br/>
 
-* You can add multiple outfits at once! Yes, you read that right. Here is an example from my James New Armors mod (which you can find <a href="https://www.patreon.com/posts/61856981" target="_blank">HERE</a>):
+## Method 2
+
+</br>
+
+> I personally have switched to this method recently but since it's almost the same as the one above, I did not include any images and is WAAAAAAY shorter. This method is quicker, since it basically skips the References part above **UNLESS** you need to add more materials to your mesh. Then you will have to reference them in the pawns, as shown above.
+
+> If need be, I can try and elaborate this further down the line but, like I said, both methods are almost the same.
+
+<br/>
+
+1) Navigate to `BIOG_QRN_ARM_TLI_R`. Inside you will find a folder called `TLIa`
+2) Rename that folder **AND** the assets inside of it to whatever you want. Example: `TLIa_Combat`
+3) Replace your assets like above.
+4) [Repeat the process](#importing-your-assets) for the `BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore` file. It's good practice to use unique names so, for example, in the Explore file of this tutorial, you can type in `TLIa_Explore` and so on.
+
+<br/>
+
+> The reason we need to rename the assets is because the game can load the same assets from, let's say, the vanilla files and read those instead of the ones you just replaced. That will lead to the game using the meshes, materials and/or textures from the vanilla file instead of yours. So instead of our new casino outfit showing up, her default purple textures and/or mesh could show up instead.
+
+<br/><br/>
+
+AAAAAANNND, your done! Install your mod and check it in-game to make sure everything is working.
+
+This has been my TED Talk on Squadmate outfits. I hope it helped! Have fun adding new outfits!
+
+<br/>
+
+## Also...
+
+* You can add multiple outfits at once! Yes, you read that right. Here is an example from my James New Armors mod (which you can find <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/1292" target="_blank">HERE</a>):
 
 ```json
 {
@@ -473,9 +462,3 @@ Once it's done, *"TFC Compaction Complete"* will show up at the bottom left.
 	]
 }
 ```
-
-<br/><br/>
-
-AAAAAANNND, your done! Install your mod and check it in-game to make sure everything is working.
-
-This has been my TED Talk on Squad Mate outfits. I hope it helped! Have fun adding new outfits!
