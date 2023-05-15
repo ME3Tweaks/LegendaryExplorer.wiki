@@ -6,11 +6,9 @@ by [Audemus](https://www.nexusmods.com/users/66302641)
 
 This guide is intended as an overview and tutorial for those interested in creating pre-rendered cutscenes and loading screens for the Mass Effect Trilogy. I will be covering both OT and LE, though the process is mostly the same for both. Please note: This guide does not include information about how to set up new videos via sequencing - it is only for replacing existing videos.
 
-As the author of A Lot of Videos, I have a lot of experience in working with Bink video, both in remastering existing videos as well as creating entirely new ones. I may expand this guide later with tips on how to go about recreating videos (such as certain loading screens) but for now, I’m just going to be covering how to create the videos themselves.
+This guide also assumes you have at least basic working knowledge of video editing and have already prepared your input video. If you’re looking to edit existing videos, we have the entire "A Lot of Videos" archive backed up online via the Adobe ProRes format (extremely high bitrate), and I’d be happy to grant access to anyone who wants to use it.
 
-This guide also assumes you have at least basic working knowledge of video editing and have already prepared your input video. If you’re looking to edit existing videos, we have the entire ALOV archive backed up online via the Adobe ProRes format (extremely high bitrate), and I’d be happy to grant access to anyone who wants to use it.
-
-Unlike most tutorials here, Legendary Explorer is not required. Instead, you will need the **Bink Compressor**, which is part of **RAD Tools**.
+Unlike most tutorials here, Legendary Explorer is not required. Instead, you will need the **Bink Compressor**, which is part of **RAD Tools**, which is what we will be using to create our .BIK file.
 
 ## Bink Video - Overview
 
@@ -24,7 +22,7 @@ While the Bink 1 compressor has always been publicly available, the Bink 2 codec
 
 <br/>
 
-You can download the public Bink 1 version of Rad Tools below. This can be used to encode Bink videos for OT (or videos for LE that have embedded audio - again I’ll cover why in the Bink 2 portion).
+You can download the public Bink 1 version of Rad Tools below. This can be used to encode Bink videos for OT, and LE if you wish (but I recommend using Bink 2 if you're modding Legendary Edition).
 
 [RAD Video Tools: Archive Password: RAD](http://www.radgametools.com/down/Bink/RADTools.7z)
 
@@ -46,6 +44,8 @@ Using this software, you can:
 <br/>
 
 ![](https://i.imgur.com/x3rBtTh.png)
+
+Before we look at encoding the video itself, first make sure that your input video is in a suitable codec. I would recommend MP4 or Quicktime formats such as ProRes. Try to avoid old, antiquated file formats like WMV or AVI. You can also input an image sequence if you want, as long as you set the output frame rate in the settings below.
 
 When you open up the Bink Compressor, you’ll be confronted with a lot of settings. The good news is that most of these can be ignored. Unless you need to do something very advanced, the only thing you should need to touch are the Compression Settings. I highly recommend using specific rates.
 
@@ -156,31 +156,21 @@ You can use the advanced settings if you wish to control audio format and input,
 
 <br/>
 
-There are few modders that have attempted creating Bink 2 videos for Legendary Edition, but I'm happy to say that it's possible to do. There’s simply a certain procedure that has to be followed in order to get these videos working in-game. Allow me to explain:
+Not many modders have attempted creating Bink 2 videos for Legendary Edition, but I'm happy to say that it's possible to do. There’s simply a certain procedure that has to be followed in order to get these videos working in-game. Allow me to explain:
 
-BioWare created all of the videos in LE using a specific version of the Bink 2 compressor. This version is 2.7q from Sep 2020. The version that we have access to is 2021.05 from June 2021 and newer (as of writing the current version is 2021.11). Since our compressor is much newer, videos that are encoded with it will not work automatically in-game. d00telemental, upon investigation into the BK2 codec, discovered a way to trick LE's Bink 2 DLL into thinking these newer Bink videos were an older version. Since the video codec itself hasn’t really changed under the hood, this hack works (mostly).
+BioWare created all of the videos in LE using a specific version of the Bink 2 compressor. This version is 2.7q from Sep 2020. The version that we are using for our tooling is 2022.05. Since our compressor is much newer, videos that are encoded with it will not work automatically in-game. In order for them to work, we need to replace the bink2w64.dll with the 2022.05 version, which is supported as of ME3Tweaks Mod Manager 8.1.
 
-The catch is that because the Bink Audio codec has changed under the hood, any attempt to mix in an audio track to a Bink 2 video using this hack will result in the shriek of the damned when playing it in-game. It sounds like a record player being brutally murdered. Like a cassette tape being disemboweled while in the player. Like Harbinger just woke up hungover. Trust me, don’t do it. 
+We previously used older, more hacky methods to get this to work, but now that we have the 2022.05 functionality, creating Bink 2 videos for LE is incredibly simple. So let’s create some Bink 2 videos!
 
-For over a year, we had to resort to workarounds. However, a user by the name of deuxsonic messaged me informing me of a location where archived versions of RAD Tools could be found. Included in this archive is version 2021.03. This version is perfect because it's close enough to the format we're using, while also using the original Bink audio format. 
-
-Previously, the workaround was to either use Wwise to play a track at the same time as the video (which is what the vast majority of videos already do) or make a Bink 1 TextureMovie with an embedded audio track that is anchored to the player. Currently, both Take Earth Back and Audemus’ Happy Ending Mod are using the TextureMovie workaround. However thanks to the newly gained access to 2021.03, audio tracks may now be mixed in without your ears bleeding. I'll include information on that within the guide below:
-
-[DOWNLOAD BINK 2 PATCHER HERE](https://drive.google.com/file/d/1KOCaXEFSfMDkO83Yal5yYWkQ6Ah2A7_c/view?usp=sharing)
-
-[Source Code](https://gist.github.com/d00telemental/1926450b7a9aad6608ecd0c456b884fc)
-
-[Archive of RAD Tools Versions. Download 2021.05 for Binking, and 2021.03 for Audio Mixing](https://www.videohelp.com/software/Rad-Video-Tools/old-versions)
-
-Now with that out of the way, let’s create some Bink 2 videos!
-
-## Creating Bink 2 Videos
+## Creating Bink 2 Videos for Legendary Edition
 
 <br/>
 
 ![](https://i.imgur.com/7yjjofa.png)
 
-As I mentioned earlier in this guide, the Bink compressor you can download from RAD Tools’ site is the free, Bink 1 version. The Bink 2 compressor can be downloaded as part of Unreal Engine. While a link to download the compressor is available on the third-party site linked above, if you'd prefer to get it from the official source, you'll need to download Unreal 4.27 via the Epic Games Launcher. Once downloaded, Navigate to UE_4.27\Engine\Binaries\ThirdParty\Bink where you'll find Bink2ForUnreal.exe. You only need this file, so you can copy it elsewhere and delete everything else you just downloaded.
+As I mentioned earlier in this guide, the Bink compressor you can download from RAD Tools’ site is the free, Bink 1 version. The Bink 2 compressor can be downloaded as part of Unreal Engine, but it MUST be 2022.05. If you'd prefer to get it from the official source, you'll need to download Unreal 4.27 via the Epic Games Launcher. Once downloaded, Navigate to UE_4.27\Engine\Binaries\ThirdParty\Bink where you'll find Bink2ForUnreal.exe. You only need this file, so you can copy it elsewhere and delete everything else you just downloaded. However, it's unlikely that 2022.05 will be accessible from Unreal Engine forever, so here is a link to download the specific compressor we need:
+
+[RAD Video Tools - 2022.05](https://drive.google.com/file/d/1D_CMU8kBehxN8wMkAjn-aK7LYa0PpOqw/view?usp=share_link)
 
 The first thing you might notice when opening up the Bink 2 version of this software is that it’s a little less feature-rich than the free version. To my great disappointment, the Batch feature is missing, but that’s probably less important to those of you not trying to encode 100s of videos at a time. Otherwise, the software is pretty much identical.
 
@@ -188,33 +178,17 @@ The first thing you might notice when opening up the Bink 2 version of this soft
 
 When running the Bink 2 Compressor, you’ll also notice the main difference is that you have an option between Bink 2 and Bink 2 HDR. I don’t yet know if Bink 2 HDR will work as I haven’t used it yet. All of LE’s videos are standard Bink 2 however and are not HDR. There are also 3 new options for deblocking, VAQ (Variance Adaptive Quantization) and Video Slices. If you’re interested in really fine-tuning your output, you can change these options, but I would recommend leaving these at default as they’re already set for high-quality input.
 
-Once we’ve set up our output settings and have our shiny new Bink 2 video, we can begin converting it for use in LE. The first thing we need to do is change the file extension from .BK2 to .BIK. Afterward, we’ll need to open up d00t’s patcher utility. It’s a very simple command-line-based program that you can use with Command Prompt or PowerShell. 
+Once we’ve set up our output settings and have our shiny new Bink 2 video, we can begin converting it for use in LE.
 
-Below you can see the tool in action.
-![](https://i.imgur.com/LQXjy49.png)
-
-Another method is to place your .BIK file in the same directory as the patcher utility, and then drag and drop it onto the .EXE, which will immediately open the utility, patch the file and then close the utility. You'll know if it successfully patched the file if the edited timestamp in Windows Explorer changes.
-
-You can also add an additional "DIR" argument to the end instead of the file name, which will tell the patcher to search a whole input folder for BIK files instead of just one.
-
-![](https://i.imgur.com/LxihyIC.png)
-
-```
-Usage - 1) .\BinkPatcher.exe <input.bik>
-Usage - 2) .\BinkPatcher.exe dir </path/to/dir/with/biks>
-```
-
-If you've decided to mix an audio track into your video, you will next need to open up RAD Tools 2021.03 (download link further above). This version is just like the other free Bink 1 versions, and it is not possible to encode Bink 2 videos with it. However using the sound mixer will (and is required to) work on your newly patched Bink 2 video. (See Mixing in / Removing Audio section for details on how to use this tool).
-
-This method is new and untested, but so far these are the methods that I have confirmed to work
-* Mixing in audio from another Bink video (older than 2021.05)
-* Mixing in a PCM WAVE file
+If you've decided to mix an audio track into your video, then scroll up to the Mixing in / Removing Audio section for details on how to use this tool.
 
 ## Final Step - Inserting into the Game
 
 <br/>
 
-That’s the easiest part! Simply create a folder inside your DLC mod called Movies and place any BIK files inside. If the video is named the same as a vanilla video and your mod is mounted higher, your one will load instead, just like .PCC files.
+That’s the easiest part! First, **make sure that you change the file extension of your video from .BK2 to .BIK** 
+
+Then, simply create a folder inside your DLC mod called Movies and place any BIK files inside. If the video is named the same as a vanilla video and your mod is mounted higher, your one will load instead, just like .PCC files.
 
 Disclaimer: It's not possible to override Movies inside of ME1 DLC mods. It will work for LE1, but not OT. In that instance, you would have to directly replace the files in the BASEGAME Movies folder, or place your uniquely named .BIK file in that directory as well.
 
@@ -222,11 +196,16 @@ Disclaimer: It's not possible to override Movies inside of ME1 DLC mods. It will
 
 <br/>
 
-And that's about it! I hope this guide was clear and helpful. Please let me know if anything was unclear or if I missed anything. Happy modding!
+## Bonus: TextureMovies
 
 <br/>
 
-To Add:
--TextureMovies Guide
--Optimal Input Formats (Colour Space, Codecs etc)
--Recreating existing videos such as Citadel_Est
+Some of the videos in the Mass Effect trilogy are smaller video files known as TextureMovies. Under the hood, they're functionally identical to other Bink files but they're stored inside TFCs in the same way that textures are. These videos are used inside the game world on various screens and displays. For example, the Eden Prime distress call in ME1's prologue is composed of TextureMovies.
+
+While this guide is not intended to dive into the specifics of package file modding, I will note that it is possible to replace these videos with MassEffectModder (packaged just like a texture mod) since TextureMovies have an attached CRC hash, or replace them in .PCC files.
+
+<br/>
+
+And that's about it! I hope this guide was clear and helpful. Please let me know if anything was unclear or if I missed anything. Happy modding!
+
+<br/>
