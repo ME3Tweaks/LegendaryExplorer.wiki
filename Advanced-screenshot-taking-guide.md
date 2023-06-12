@@ -1,10 +1,10 @@
 Before the photo mode came, most of screenshot taking capabilities were exposed to modders through console commands. Then, the Legendary Edition has added a working, built-in photo mode to every game of the trilogy.
 
-Although the photo mode is a very user-friendly and simple tool, not all of features which used to be by available through console commands have been added to it.
+Although the photo mode is a very user-friendly and simple tool, not all of features which used to be available through console commands have been added to it.
 
 Furthermore, the official photomode has a major limitation of not being able to be triggered in middle of conversations or cinematics, what is not the case in the classic, console-command driven method which could be successfully triggered anywhere.
 
-The purpose of this guide is to highlight several tricks and methods I have been using for the past years in creating cinematic screenshots for my own mods using only console commands. Some of them are not possible to recreate in the official photomode, and as such you might find this guide an interesting alternative or addition to your current workflow.
+The purpose of this guide is to highlight several tricks and methods I have been using for the past years in creating cinematic screenshots for my own mods using only console commands. Some of them are not possible to be recreated solely in the official photomode, and as such you might find this guide an interesting alternative or addition to your current workflow.
 
 # Setting up the free camera
 The core and most important aspect of creating screenshots manually is entering the free camera mode (also called flying camera mode) - in other words, the camera is no longer following Shepard, but is rather controlled fully separately.
@@ -12,9 +12,11 @@ The core and most important aspect of creating screenshots manually is entering 
 Free camera (also often called flying camera, `flycam` for short) will use the default Shepard's movement keys, that is WASD for classic QWERTY keyboards, ZQSD for French AZERTY, et cetera.
 The flycam doesn't, however, change the game mode.
 
-The game is separated into several game modes, for example - combat mode, conversation mode or cinematic mode. Every mode has its own set of keybinds. This is why pressing space during combat triggers use/run/evade, but pressing it during a conversation instead skips the current line.
+The game is separated into several game modes, for example - combat mode, conversation mode or cinematic mode. Every mode has its own set of keybinds. This is why pressing space during combat triggers use/run/evade, but pressing it during a conversation skips the current line instead. 
 
 As you can imagine by this point, by default only the combat game mode has movement key bindings set up - and since the flying camera inherits the current mode's keybinds, this means the movement scheme needs to be added to the conversation mode manually if we wish to use the flycam during conversations.
+
+For this, we need to edit the Coalesced file. In case of LE games, you will need to drag-and-drop `Mass Effect Legendary Edition\Game\ME2\BioGame\CookedPCConsole\Coalesced_INT.bin` file onto ME3Tweaks Mod Manager's window. This will create a new subfolder which contains the extracted inis.
 
 Inside the BioInput.ini file, `[SFXGame.SFXGameModeDefault]` is the section which holds keybinds for normal walking mode. You can also see `[SFXGame.SFXGameModeConversation]` which has keybinds for conversation mode, as well as `[SFXGame.SFXGameModeBase]` which is the "parent" of all of them - keybinds defined in the SFXGameModeBase section will keep working in every game mode in the game. It is up to you whether you want to add the movement keybinds to every game mode one-by-one, or just slap them into the Base mode and have them unlocked everywhere. Personally, I opted for the latter option, and there are no real side effects to that - when flycam is not enabled, your movement input is disabled either way.
 Those are the lines you need to add:
@@ -34,8 +36,11 @@ Bindings=( Name="F2", Command="toggleflycam" )
 Bindings=( Name="F3", Command="show scaleform" )
 ```
 
-Your edited BioInput.ini file should look somewhat like this:
+You can then compile the `bin` file back by dragging the `mele.extractedbin` file from inside the folder back onto M3's window. Your edited BioInput.ini file should look somewhat like this:
+
 ![edited BioInput.ini file](https://i.imgur.com/3liv7Kx.png)
+
+The process would be almost identical in case of ME3 - the only difference being that its Coalesced file is decompiled into `xml`s rather than `ini`s.
 
 # Controlling the free camera
 ### toggleflycam
@@ -44,23 +49,32 @@ The free camera can be toggled with the console command `toggleflycam` - that's 
 ### toggleslowflycam
 This is an alternative fly cam mode, whose name is also kind of misleading. As you can notice very quickly when using the flycam, its speed is const. And in reality, the flycam's default speed is both too fast when you want to capture an accurate shot of an actor from upclose, and too slow when you want to take a glance at Illium towers which are 2 kilometers away.
 
-Fortunately, there's a solution: `toggleslowflycam` is an alternative flycam mode, where its speed is being multiplied by the `slomo` speed. There's more about the `slomo` in a section below. Basically, `slomo` paired with `toggleslowflycam` allows you to move adjust the camera speed, thus allowing for taking of some very precise shots.
+Fortunately, there's a solution: `toggleslowflycam` is an alternative flycam mode, where its speed is being multiplied by the `slomo` speed. There's more about the `slomo` in a section below. Basically, `slomo` paired with `toggleslowflycam` allows you to move the camera with adjusted speed, thus allowing for taking of some very precise shots.
 
 ### toggleflycamcontrol
 The final console command, one that is rarely useful and even more rarely known, allows you to swap control back to Shepard while keeping the last flycam's position, instead of making it go back to Shepard. Basically, the camera stops moving, but WASD keys now control Shepard.
 Besides the testing purposes, I have used this console command exactly once - when creating the header image for Combat Evade Maneuvers.
-I have wanted to merge two images when looking at the same angle, both depicting Shepard in middle of doing an evade. Keeping the same angle wasn't the only issue, tho - I also needed at least a few tries at each evade (to grab a good screenshot). The classic way would be to exit flycam, trigger the evade from Shepard, enter flycam again, position it, make a screenshot, repeat - that woulda been a clear nightmare.
+I had wanted to merge two images when looking at the same angle, both depicting Shepard in middle of doing an evade. Keeping the same angle wasn't the only issue, tho - I also needed at least a few tries at each evade (to grab a good screenshot). The classic way would be to exit flycam, trigger the evade from Shepard, enter flycam again, position it, make a screenshot, repeat - that woulda been a clear nightmare.
 In this case, `toggleflycamcontrol` was a clear salvation to me: I just quickly swapped the control to Shepard to trigger her evade, while keeping my well-positioned flycam at place:
 
 <p align="center"><img alt="Toggleflycamcontrol" src="https://i.imgur.com/Mzuy3wf.gif" width=80%></p>
+
+### fov x
+The `fov` command allows you to adjust the camera's vertical field of view (in degrees). Some of the vanilla values are:
+- 70 for normal combat walking
+- 90 for sprint/take cover
+- 40 for assault rifle zoom
+- 10 for sniper rifle zoom
+
+You can use the fov command to "zoom in" the camera, by lesseing the amount of world it needs to fit in its view. The lower the fov, the bigger the zoom. You can use `fov 0` to reset the fov to its default values.
 
 # Stopping the time
 There are two console commands which allow one to manage the time flow in the game:
 
 ### playersonly
-`playersonly` allows you to toggle advancement of the game's physics and gameplay. This is exactly the console command widely used by the game in, for example, the left-shift command menu, press escape key, or when you alt-tab out of the game causing it to pause. 
+`playersonly` allows you to toggle advancement of the game's physics and gameplay. This is exactly the feature widely used by the game in, for example, the left-shift command menu, escape-key menu, or when you alt-tab out of the game causing it to pause. 
 
-`playersonly` prevents the game's gameplay and physics from advancing, but it does not interrupt particle effects - like fire, biotics, and similar. If you wish to slow down those (unfortunately, not stop fully), you need to use the `slomo` command.
+`playersonly` prevents the game's gameplay and physics from advancing, but it does not interrupt some particle effects - like fire, biotics, and similar. If you wish to slow down those (unfortunately, not stop fully), you need to use the `slomo` command.
 
 ### slomo x
 slomo is a console command that allows you to set a multiplier on the total game's speed. It affects everything - from player movement, through menu animations, to particle effects movement.
@@ -100,12 +114,17 @@ Here's an example of a screenshot for Modern Weapon Pack's N7 Crusader weapon I 
 
 Normal lighting can be brought back with `viewmode lit`.
 
-
 ### show fog
-You can also toggle fog 
+You can also toggle fog on levels which use it.
+<p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/afEJ90V.jpg" width=80%></p>
 
 ### show dynamicshadows
-You can also toggle shadows
+`dynamicshadows` are the shadows cast by dynamic objects - mostly pawns like Shepard. This is in contrary to the level itself, which used prebaked shadows in order to save on runtime performance.
+<p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/tBnaCna.jpg" width=80%></p>
+
+### show lensflares
+Besides disable selectors, the `show lensflares` console command also toggles visiblity of real lens flares.
+<p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/IYKtUtn.jpg" width=80%></p>
 
 ### show staticmeshes
 Static meshes (i.e. meshes without a skeleton) are mostly the meshes which build the game's levels - floors, walls, stuff like that. Disabling their rendering is, though, probably not particularly something you would need often. Because static meshes build the world, the game will have nothing to render with them disabled, resulting in, well, interesting views. (in this example, all you can see is the sun). 
@@ -153,9 +172,9 @@ Sometimes you may want to take screenshots in middle of a combat, and as you mig
 - `min1health <bool>` => makes Shepard and her squadmates no longer take damage when they reach 1 hp. Health and shields will still regenerate normally when no damage is taken for some time
 - `killenemies` => kill all enemies in the area
 - `damage target 100000` => kills the enemy you are aiming at
-- `givesupergun`=> grants your current gun some pretty big damage
-- `enablepowercooldown <bool>`=> toggles power cooldowns. You should usually only use this when enemy AI is disabled, because otherwise enemies can stunlock you.
-
+- `givesupergun` => grants your current gun some pretty big damage
+- `enablepowercooldown <bool>` => toggles power cooldowns. You should usually only use this when enemy AI is disabled, because otherwise enemies can stunlock you.
+- `enabledamage <bool>` => toggles the ability to receive damage for every pawn in the game. You won't be able to hurt enemies, and nor will they will be able to hurt you.
 
 
 
