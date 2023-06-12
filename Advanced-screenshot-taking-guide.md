@@ -165,17 +165,23 @@ All screenshots made this way are saved in `Documents\BioWare\Mass Effect 2\BIOG
 They are all saved in bmp format, which might be problematic in case of a big volume of screenshots - a single 4k screenshot made this way weights 24 883 254 bytes (23,7MB). An 8k ss would already go up to 95MB; 16k -> 380MB, et cetera. Therefore, you might want to look out at your drive space.
 
 # Controlling the battlefield
-
+### Combat console commands
 Sometimes you may want to take screenshots in middle of a combat, and as you might have already experienced, posing in middle of bullets ain't funny. There are several console commands you can use to make the combat photo-friendlier:
 - `enableallai <bool>` can enable or disable AI of every pawn in the game. With AI disabled, they simply stop moving. You can either use `true/false` values, or `1/0` where 1 means true, and 0 means false
 - `god` => toggles invincibility
 - `min1health <bool>` => makes Shepard and her squadmates no longer take damage when they reach 1 hp. Health and shields will still regenerate normally when no damage is taken for some time
 - `killenemies` => kill all enemies in the area
-- `damage target 100000` => kills the enemy you are aiming at
+- `killtarget` => kills the enemy you are aiming at
+- `damage target x` => deal some damage to the enemy you are aiming it
+- `suicide` => commit seppuku
 - `givesupergun` => grants your current gun some pretty big damage
 - `enablepowercooldown <bool>` => toggles power cooldowns. You should usually only use this when enemy AI is disabled, because otherwise enemies can stunlock you.
 - `enabledamage <bool>` => toggles the ability to receive damage for every pawn in the game. You won't be able to hurt enemies, and nor will they will be able to hurt you.
 
-
-
-
+### Movement console commands
+- `teleport` => teleport yourself to the crosshair location. Can be useful to get on the map's borders. Always aim on ground when using this console command! Otherwise you might teleport yourself outside the map. What I usually do is first `toggleflycam`, place the camera right above the spot I want to teleport to, then aim at the ground and do the `teleport`.
+  - Also note - not every seemingly "floor" actually has any collision! A floor you can see can often be merely a decoration, and not have any physics set up for optimization purposes - especially outside the inteded area of the map.
+  - You can use `toggledebugcamera` to check collision - it is an extremely, extremely slow flycam, but it shows if the place you are aiming at actually has collision in there.
+- `fly` => allows you to move up/down with arrow keys, but it still respect collision. Most of the map borders are filled with Collision Volumes (to prevent you from exiting it), so this command is realistically useless.
+- `ghost` => same as before, but it ignores collision. Can be useful if you want to move to some places outside the map. It disables your camera movement, though.
+- `setgravity x` => change the gravity when you fall out of the map. In centimeters per second squared. Positive numbers will make you will fly upwards, negative - fall downwards. The default is `-980`.
