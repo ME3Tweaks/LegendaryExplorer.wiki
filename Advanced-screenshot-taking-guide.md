@@ -183,6 +183,7 @@ Sometimes you may want to take screenshots in middle of a combat, and as you mig
 - `damage target x` => deal some damage to the enemy you are aiming it
 - `suicide` => commit seppuku
 - `givesupergun` => grants your current gun some pretty big damage
+- `initammo 999` => in case you ran out of ammo
 - `enablepowercooldown <bool>` => toggles power cooldowns. You should usually only use this when enemy AI is disabled, because otherwise enemies can stunlock you.
 - `enabledamage <bool>` => toggles the ability to receive damage for every pawn in the game. You won't be able to hurt enemies, and nor will they will be able to hurt you.
 
