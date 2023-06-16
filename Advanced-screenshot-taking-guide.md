@@ -6,6 +6,10 @@ Furthermore, the official photomode has a major limitation of not being able to 
 
 The purpose of this guide is to highlight several tricks and methods I have been using for the past years in creating cinematic screenshots for my own mods using only console commands. Some of them are not possible to be recreated solely in the official photomode, and as such you might find this guide an interesting alternative or addition to your current workflow.
 
+Most of the console commands mentioned in this guide can be freely mixed with the game's photo mode. For example, you can enter the photo mode, then use `playersonly` to un-stop the time, and then `slomo .5` to halve its speed.
+
+This guide has been written mostly basing on ME2/LE2 experience. Most console commands should work in every game from the trilogy, but it's not guaranteed.
+
 # Setting up the free camera
 The core and most important aspect of creating screenshots manually is entering the free camera mode (also called flying camera mode) - in other words, the camera is no longer following Shepard, but is rather controlled fully separately.
 
@@ -43,6 +47,8 @@ You can then compile the `bin` file back by dragging the `mele.extractedbin` fil
 The process would be almost identical in case of ME3 - the only difference being that its Coalesced file is decompiled into `xml`s rather than `ini`s.
 
 # Controlling the free camera
+Please note - Mass Effect 3 uses a separate free camera mode when the camera is toggled. Although it is generally more comfortable to use, `toggleslowflycam` and `toggleflycamcontrol` seem not to be working in anymore.
+
 ### toggleflycam
 The free camera can be toggled with the console command `toggleflycam` - that's all, easy as that. If you followed the ini tweaks mentioned in the previous section, you will be able to freely use WASD keys and mouse to navigate the flycam in any game mode.
 
@@ -180,8 +186,9 @@ Sometimes you may want to take screenshots in middle of a combat, and as you mig
 
 ### Movement console commands
 - `teleport` => teleport yourself to the crosshair location. Can be useful to get on the map's borders. Always aim on ground when using this console command! Otherwise you might teleport yourself outside the map. What I usually do is first `toggleflycam`, place the camera right above the spot I want to teleport to, then aim at the ground and do the `teleport`.
-  - Also note - not every seemingly "floor" actually has any collision! A floor you can see can often be merely a decoration, and not have any physics set up for optimization purposes - especially outside the inteded area of the map.
+  - Also note - not every thing is seemingly "floor" actually has any collision! A floor you can see can often be merely a decoration, and not have any physics set up for optimization purposes - especially outside the inteded area of the map.
   - You can use `toggledebugcamera` to check collision - it is an extremely, extremely slow flycam, but it shows if the place you are aiming at actually has collision in there.
 - `fly` => allows you to move up/down with arrow keys, but it still respect collision. Most of the map borders are filled with Collision Volumes (to prevent you from exiting it), so this command is realistically useless.
 - `ghost` => same as before, but it ignores collision. Can be useful if you want to move to some places outside the map. It disables your camera movement, though.
+- `walk` => disables the two aforementioned modes and comes back to normal walking mode.
 - `setgravity x` => change the gravity when you fall out of the map. In centimeters per second squared. Positive numbers will make you will fly upwards, negative - fall downwards. The default is `-980`.
