@@ -20,6 +20,8 @@ The game is separated into several game modes, for example - combat mode, conver
 
 As you can imagine by this point, by default only the combat game mode has movement key bindings set up - and since the flying camera inherits the current mode's keybinds, this means the movement scheme needs to be added to the conversation mode manually if we wish to use the flycam during conversations.
 
+This step is **optional** - you only need to follow it if you wish to use the free camera inside conversations.
+
 For this, we need to edit the Coalesced file. In case of LE games, you will need to drag-and-drop `Mass Effect Legendary Edition\Game\ME2\BioGame\CookedPCConsole\Coalesced_INT.bin` file onto ME3Tweaks Mod Manager's window. This will create a new subfolder which contains the extracted inis.
 
 Inside the BioInput.ini file, `[SFXGame.SFXGameModeDefault]` is the section which holds keybinds for normal walking mode. You can also see `[SFXGame.SFXGameModeConversation]` which has keybinds for conversation mode, as well as `[SFXGame.SFXGameModeBase]` which is the "parent" of all of them - keybinds defined in the SFXGameModeBase section will keep working in every game mode in the game. It is up to you whether you want to add the movement keybinds to every game mode one-by-one, or just slap them into the Base mode and have them unlocked everywhere. Personally, I opted for the latter option, and there are no real side effects to that - when flycam is not enabled, your movement input is disabled either way.
