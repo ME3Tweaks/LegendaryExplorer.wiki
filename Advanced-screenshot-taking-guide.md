@@ -18,11 +18,11 @@ The flycam doesn't, however, change the game mode.
 
 The game is separated into several game modes, for example - combat mode, conversation mode or cinematic mode. Every mode has its own set of keybinds. This is why pressing space during combat triggers use/run/evade, but pressing it during a conversation skips the current line instead. 
 
-As you can imagine by this point, by default only the combat game mode has movement key bindings set up - and since the flying camera inherits the current mode's keybinds, this means the movement scheme needs to be added to the conversation mode manually if we wish to use the flycam during conversations.
+As you can imagine by this point, by default only the combat game mode has movement key bindings set up - and since the flying camera inherits the current mode's keybinds, this means the movement scheme needs to be added to the conversation mode manually if we wish to use the flycam during conversations. For this, we need to edit the Coalesced file. 
 
-This step is **optional** - you only need to follow it if you wish to use the free camera inside conversations.
+This step is **optional** - you only need to follow it if you wish to use the free camera inside conversations. Additionally, I focus on describing the method of directly editing the game's Coalesced file (which should be easier to follow). If you wish to create a fully fledged mod folder for your modifications instead, munchyfly has written <a href="https://munchyfly.carrd.co/#moddingtweaks">alternative guides</a> for that for every game from the trilogy (including LE1 which is a little bit different from what I cover here).
 
-For this, we need to edit the Coalesced file. In case of LE games, you will need to drag-and-drop `Mass Effect Legendary Edition\Game\ME2\BioGame\CookedPCConsole\Coalesced_INT.bin` file onto ME3Tweaks Mod Manager's window. This will create a new subfolder which contains the extracted inis.
+In order to edit the Coalesced file directly, you will need to drag-and-drop `Mass Effect Legendary Edition\Game\ME2\BioGame\CookedPCConsole\Coalesced_INT.bin` file onto ME3Tweaks Mod Manager's window. This will create a new subfolder which contains the extracted inis.
 
 Inside the BioInput.ini file, `[SFXGame.SFXGameModeDefault]` is the section which holds keybinds for normal walking mode. You can also see `[SFXGame.SFXGameModeConversation]` which has keybinds for conversation mode, as well as `[SFXGame.SFXGameModeBase]` which is the "parent" of all of them - keybinds defined in the SFXGameModeBase section will keep working in every game mode in the game. It is up to you whether you want to add the movement keybinds to every game mode one-by-one, or just slap them into the Base mode and have them unlocked everywhere. Personally, I opted for the latter option, and there are no real side effects to that - when flycam is not enabled, your movement input is disabled either way.
 Those are the lines you need to add:
@@ -49,7 +49,7 @@ You can then compile the `bin` file back by dragging the `mele.extractedbin` fil
 The process would be almost identical in case of ME3 - the only difference being that its Coalesced file is decompiled into `xml`s rather than `ini`s.
 
 # Controlling the free camera
-Please note - Mass Effect 3 uses a separate free camera mode when the camera is toggled. Although it is generally more comfortable to use, `toggleslowflycam` and `toggleflycamcontrol` seem not to be working in anymore.
+Please note - Mass Effect 3 uses a separate free camera mode when the camera is toggled. Although it is generally more comfortable to use, `toggleslowflycam` and `toggleflycamcontrol` seem not to be working in it anymore.
 
 ### toggleflycam
 The free camera can be toggled with the console command `toggleflycam` - that's all, easy as that. If you followed the ini tweaks mentioned in the previous section, you will be able to freely use WASD keys and mouse to navigate the flycam in any game mode.
@@ -106,7 +106,7 @@ This will toggle the display of selectors (i.e. those floating rectangles that a
 ### show ui
 Hides the UI managed by vanilla Unreal's UI framework. This command is mostly useless, because BioWare uses a third-party Scaleform engine for its UI, which can be toggled with its own command.
 
-# Toggling visiblity of lighting, postprocess and other graphics effects
+# Toggling visibility of lighting, postprocess, and other graphics effects
 Several console commands can be used to change the lighting and postprocess of the game.
 ### show postprocess
 This console command toggles the running of post process functions - in other words, filters that run on top of the rendered image to make it look fancier. Sometimes, they make the image too dark, so you might want to temporarily disable the vanilla postprocess and apply some color filters yourself afterwards.
@@ -127,19 +127,19 @@ You can also toggle fog on levels which use it.
 <p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/afEJ90V.jpg" width=80%></p>
 
 ### show dynamicshadows
-`dynamicshadows` are the shadows cast by dynamic objects - mostly pawns like Shepard. This is in contrary to the level itself, which used prebaked shadows in order to save on runtime performance.
+`dynamicshadows` are the shadows cast by dynamic objects - mostly pawns like Shepard. This is in contrary to the level itself, which uses prebaked shadows in order to save on runtime performance.
 <p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/tBnaCna.jpg" width=80%></p>
 
 ### show lensflares
-Besides disable selectors, the `show lensflares` console command also toggles visiblity of real lens flares.
+Besides disabling the selectors, the `show lensflares` console command also toggles visibility of real lens flares.
 <p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/IYKtUtn.jpg" width=80%></p>
 
 ### show staticmeshes
-Static meshes (i.e. meshes without a skeleton) are mostly the meshes which build the game's levels - floors, walls, stuff like that. Disabling their rendering is, though, probably not particularly something you would need often. Because static meshes build the world, the game will have nothing to render with them disabled, resulting in, well, interesting views. (in this example, all you can see is the sun). 
+Static meshes (i.e. meshes without a skeleton) are mostly the meshes which build the game's levels - floors, walls, stuff like that. Disabling their rendering is, though, probably not particularly something you would need often. Because static meshes build the world, the game will have nothing to render with them disabled, resulting in, well, interesting views. (in this example, all you can see is the sun, which in turn is just a glorified lens flare). 
 <p align="center"><img alt="show staticmeshes" src="https://i.imgur.com/ilEhGAz.jpg" width=80%></p>
 
 ### show skeletalmeshes
-Skeletal meshes (i.e. ones that have skeletons - sets of bones) are pretty much everything that moves - Shepard, her squadmates, enemies, weapons (because they collapse). Visiblity of those can be triggered with the `show skeletalmeshes` command.
+Skeletal meshes (i.e. ones that have skeletons - sets of bones) are pretty much everything that moves - Shepard, her squadmates, enemies, weapons (because they collapse). Visibility of those can be triggered with the `show skeletalmeshes` command.
 <p align="center"><img alt="show skeletalmeshes" src="https://i.imgur.com/LwDg4tc.jpg" width=80%></p>
 
 ### show particles
@@ -162,7 +162,7 @@ Modern games (original Mass Effect 3 and all LE games) hide this aspect of their
 
 <p align="center"><img alt="Tiledshot tiling visible on a created image" src="https://i.imgur.com/mUC1GVg.jpg)" width=80%></p>
 
-In order to prevent this ugly checkboard, the overlap parameter needs to be set to value big enough so that the vignette's area is all overlapped. For 720p resolution, I've found 250 to be a good solution - i.e. 35% of the screen height. Keeping the same ratio, 1080p would want 380 overlapping pixels, 1440p -> 500 pxels, and 2160p -> 760.
+In order to prevent this ugly checkboard, the overlap parameter needs to be set to value big enough so that the vignette's area is all overlapped. For 720p resolution, I've found 250 to be a good solution - i.e. 35% of the screen height. Keeping the same ratio, 1080p would want 380 overlapping pixels, 1440p -> 500 pixels, and 2160p -> 760.
 
 Keep in mind that this should be a percentage of your game's native resolution, not the targeted, upscaled one.
 
