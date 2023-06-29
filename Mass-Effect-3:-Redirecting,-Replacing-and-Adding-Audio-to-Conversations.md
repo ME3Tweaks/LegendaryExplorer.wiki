@@ -1,3 +1,7 @@
+**This was written before the release of Legendary Edition. We now have access to the correct version of Wwise and can create new audio banks in Legendary Edition. [Here is a tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE2-&-LE3:-Authoring-new-audio-with-Wwise).**
+
+**The methods in this tutorial are still useful when you need access to specific audio effects, for instance dynamically accounting for helmet filters. But be aware this is no longer the only, or preferred, method of getting audio into Legendary Edition. We remain unable to create fresh banks for the original release.**
+
 Audio in Mass Effect 3 is kept in a format that is very difficult to edit. Lines can be directly replaced, but new lines cannot reliably be added. Lines can be redirected, but only within the bounds of the same Wwisebank (where audio for a specific conversation is stored). 
 
 However, both these limitations can be overcome with a few (lengthy, hacky) workarounds. This is primarily based around using a type of `InterpTrack` called `PlayFaceOnlyVO` (or a FOVO). 
