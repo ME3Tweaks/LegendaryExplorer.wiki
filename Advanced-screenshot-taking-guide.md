@@ -49,7 +49,7 @@ You can then compile the `bin` file back by dragging the `mele.extractedbin` fil
 The process would be almost identical in case of ME3 - the only difference being that its Coalesced file is decompiled into `xml`s rather than `ini`s.
 
 # Controlling the free camera
-Please note - Mass Effect 3 uses a separate free camera mode when the camera is toggled. Although it is generally more comfortable to use, `toggleslowflycam` and `toggleflycamcontrol` seem not to be working in it anymore.
+Please note - Mass Effect 3 uses a separate free camera mode when the camera is toggled. Although it is generally more comfortable to use, `toggleslowflycam` and `toggleflycamcontrol` seem not to be working in it anymore. Additionally, Mass Effect 1, although it uses the old flycam system, seems to have been stripped out of those two aforementioned console commands fully. All in all, those two commands unfortunately seem to only be usable in ME2. 
 
 ### toggleflycam
 The free camera can be toggled with the console command `toggleflycam` - that's all, easy as that. If you followed the ini tweaks mentioned in the previous section, you will be able to freely use WASD keys and mouse to navigate the flycam in any game mode.
@@ -65,7 +65,13 @@ Besides the testing purposes, I have used this console command exactly once - wh
 I had wanted to merge two images when looking at the same angle, both depicting Shepard in middle of doing an evade. Keeping the same angle wasn't the only issue, tho - I also needed at least a few tries at each evade (to grab a good screenshot). The classic way would be to exit flycam, trigger the evade from Shepard, enter flycam again, position it, make a screenshot, repeat - that woulda been a clear nightmare.
 In this case, `toggleflycamcontrol` was a clear salvation to me: I just quickly swapped the control to Shepard to trigger her evade, while keeping my well-positioned flycam at place:
 
-<p align="center"><img alt="Toggleflycamcontrol" src="https://i.imgur.com/Mzuy3wf.gif" width=80%></p>
+<p align="center"><img alt="Showing the usage of Toggleflycamcontrol" src="https://i.imgur.com/Mzuy3wf.gif" width=80%></p>
+
+By default, only the WASD directional keys keep having control over Shepard's movement in the swapped control mode. Mouse input is fully disabled - instead of leading her weapon at the mouse location like usually, Shepard will just maintain a blank stare to the void ahead of herself. This property of this mode can be disabled by a simple edit from Legendary Explorer. Open `SFXGame.pcc` file in the Package Editor tool, then navigate to `BioPlayerController.PlayerWalking.PlayerMoveCombatOrExplore()` function inside the file - by default export 13632 in LE; 12736 in OT (you can use the goto button). This script, in several places, checks whether the current camera mode is the free cam mode (with a bool passed as an argument). To treat free cam mode equally compared to the rest, just set the `bIsFreeCam` bool to false at the start of the function (but after local variable declarations - it's just a UnrealScript thing).
+
+<p align="center"><img alt="Toggleflycamcontrol movement mode edit" src="https://i.imgur.com/HYnzUKo.png"></p>
+
+Then, compile the script with the `Compile` button and save the file. This will cause Shep to react to your mouse movement once again, including correctly looking up/down.
 
 ### fov x
 The `fov` command allows you to adjust the camera's vertical field of view (in degrees). Some of the vanilla values are:
