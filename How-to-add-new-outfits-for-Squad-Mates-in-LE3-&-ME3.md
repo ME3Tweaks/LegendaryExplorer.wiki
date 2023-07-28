@@ -345,7 +345,7 @@ You can tell what you have to replace since it will show you the name & number o
 
 <br/>
 
-## Extra (but not required) steps...
+## Extra (but highly recommended) steps...
 
 
 Once your all done with all that, it's recommended that you pass your mod through the TFC Compactor. This will greatly reduce the size of your mod while maintaining the quality. It's not a required step for your mod to function but it's good practice.
