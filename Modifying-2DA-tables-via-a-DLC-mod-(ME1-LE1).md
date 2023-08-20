@@ -121,7 +121,7 @@ For our example mod, it should simply include the line ``2DA1=BIOG_2DA_MOD_TUTO_
 
 Modifying 2DA tables via mergemod is generally not recommended, since it is more likely to create compatibility issues with other mods, and it makes it less easy to uninstall or temporarily disable the mod.
 
-However there are some 2DA tables for which the DLC method described above only works to modify existing rows, but not to add new rows. In this case, or in a situation where it is the intent of the mod to completely overwrite a 2DA table (and not just modify certain lines), then it can make sense to use the merge mod approach.
+However, some of the methods used by the game to access 2DA tables do not recognize rows added by DLC, so there are situations where a DLC mod might successfully modify/replace existing rows, but newly added rows will have no apparent effect in game. If this is the case (check that your modified rows do have an effect in game, but not your added rows, to make sure there is no other issue), or in a situation where it is the intent of the mod to completely overwrite a 2DA table (and not just modify certain lines), then it can make sense to use the merge mod approach.
 
 I won't go into too much detail here, you should refer to the [mergemod documentation](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/merge_mods.md) of Mod Manager. But in brief, you need to:
 
