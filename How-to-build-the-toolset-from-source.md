@@ -1,9 +1,9 @@
 Building the toolset from source code is very easy using Visual Studio. You don't have to be a programmer to know how to build the project from source. You might want to build the project from source to learn how the inside of the toolset works, to see if you can trigger an issue and give us a more detailed report of an issue, or to get access to the absolute latest features.
 
-## Get Visual Studio 2022 and .NET 6.0 SDK
+## Get Visual Studio 2022 and .NET 7.0 SDK
 You will need Visual Studio 2022 or newer to build the project. Older versions will not work. Community Edition is free and can be downloaded from [here](https://visualstudio.microsoft.com/downloads/).
 
-You will also need the .NET 6.0 SDK. This will allow you to build the software. [You can download the developer pack from the SDK download page](https://dotnet.microsoft.com/download/visual-studio-sdks). From this page you can also download and install .NET 6.0 Runtime, if you don't already have that installed.
+You will also need the .NET 7.0 SDK. This will allow you to build the software. [You can download the developer pack from the SDK download page](https://dotnet.microsoft.com/download/visual-studio-sdks). From this page you can also download and install .NET 7.0 Runtime, if you don't already have that installed.
 
 ## Install Visual Studio 2022
 Running the installer will allow you to choose several options. Ensure you select at least the C# .NET development and C++ development options.
@@ -43,19 +43,16 @@ Back in Visual Studio, Open up the LegendaryExplorer folder and double click Leg
 
 The project will load. It may take some time.
 
-## Set project to WinDebug x64
+## Set project to Debug x64
 Ensure the configuration of the project matches the below picture in the configuration selector. 
-![](https://i.imgur.com/2FtWqOp.png)
+![image](https://github.com/ME3Tweaks/LegendaryExplorer/assets/5533111/1e468b11-fa58-46f8-98fa-f0a47fb8220f)
 
 The different values change how the project builds.
 
 ### Toolset Configurations
-- **WinDebug**: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.
-- **WinRelease**: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
+- **Debug**: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.
+- **Release**: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.
 - **WinAzureRelease**: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.
-
-### Library Configurations
-LegendaryExplorerCore supports building for Linux. You can build in Linux mode by setting the configuration to **LinuxDebug** or **LinuxRelease**. The main difference between Windows and Linux code is the automatic game lookup is disabled, as it depends on the Windows Registry. These options are not shown in the LegendaryExplorer.sln solution, and must be added by whatever solution is hosting the LegendaryExplorerCore project.
 
 ### Processor type
 **x64**: LegendaryExplorer + LegendaryExplorerCore will not properly work on any platform besides x64, as it depends on x64 native libraries. If the selection is not x64, change it to x64.
