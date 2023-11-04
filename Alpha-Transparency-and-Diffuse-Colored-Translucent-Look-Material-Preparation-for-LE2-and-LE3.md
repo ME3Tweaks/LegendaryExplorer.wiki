@@ -123,7 +123,7 @@ Make sure to rename it to something like **ALPHA__Spec** afterwards. Your pcc sh
 Now that we cloned everything that is needed we’re gonna start changing the settings of the alpha material so that we can use it properly. First thing we’re gonna do is to link our new textures to our material. So select the Alpha material and make sure to choose the Properties section on the right.
 We’re gonna start modifying the **TextureParameterValues** section first.
 
-## Preparing the textureparametervalues for pcc (Alpha transparency LE3)
+## Preparing the Textureparametervalues for pcc (Alpha transparency LE3)
 
 ![image 28](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b679709c-4586-4eb0-ad49-fd27733d7069)
 
@@ -241,7 +241,7 @@ Let’s start with the first one. First we’ll change its name to ALPHA__Diff f
 We need to change the **compressionsettings** and the **lodgroup** like we did for le3 stuff. So click on the **TC_NormalmapBC7** and choose **TC_BC7** then set. Then click on the **lodgroup** and change it to **TEXTUREGROUP_Character_1024** one. Now we’ll change the **SRGB** to **true**. Our diff file is ready. For the normal texture, all we’re gonna do is to change the name to **ALPHA__Normal** then save it. 
 All that is left now to link our new texture files to our material. As you can see there is no section to do that from properties that’s because this material uses only the **Binary Interpreter** section to do that. 
 
-## Preparing the textureparametervalues for pcc (Alpha transparency LE2)
+## Preparing the Textureparametervalues for pcc (Alpha transparency LE2)
 
 ![image 50](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/abf7f895-521a-4395-b464-707a438c57da)
 
