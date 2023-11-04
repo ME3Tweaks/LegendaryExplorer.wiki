@@ -1,4 +1,4 @@
-Firstly I would like to thank Padme, ThaliaGrace, Munchfly, and Khaar for helping me on this material madness of a journey.
+Firstly I would like to thank Padme, ThaliaGrace, Munchfly, and Khaar for helping me on this material madness of a journey. Also special thanks to Padme for giving me permission to use her [Padme's Cabin Additions and Memorials (LE3)](https://www.nexusmods.com/masseffectlegendaryedition/mods/631) mod to show example pics of how alpha transparency and translucency materials work with static meshes.
 
 If you’re someone who ported Sims stuff, then chances are you’ve come across meshes that are actually painted on, then you either had to do uv editing or gave up because it was too much work. Or perhaps you have a mesh with perfect lace diffuse but you don’t know how to make it work in the game. Or maybe you just wanna take advantage of the alpha layers’ powers to turn the mesh into your wished shape. Like making leaves from a rectangle. Maybe you just wanna do a see through outfit, a colored transparent pic frame. There are a lot of things one can do using alpha layers or just diffuse/colored translucency. In this guide I'll be showing you how to use the materials so that you can make it happen. There will also be preparation of 4 pccs, 2 for each game, that contains the prepared materials. So that you can just clone it from the pccs and maybe change some settings to your liking if it’s needed. For anyone who wants to just get the templates i prepare in this guide, you can download them from [here](https://mega.nz/file/z4s0QBoK#UCHJcOmYGCiKgWj5cj0zAqi8kkfFGBkXUUdmcWMzptg) then skip the creating the pcc sections in the guide and read the parts for scalar and vector parameter values to understand what the properties do. 
 
@@ -184,6 +184,10 @@ You don’t need to worry about the old sushi texture files in the pcc since we 
 Picture of how a lace diffuse works with this material:
 
 ![image 39](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/8d48c6f8-b3fa-4931-a990-0734655b9f6f)
+
+Picture of how a static mesh works with this material (Thank you to Padme4000 for giving me permission to post this, mesh belongs to [Padme's Cabin Additions and Memorials (LE3)](https://www.nexusmods.com/masseffectlegendaryedition/mods/631) which i highly recommend)
+
+![image 92](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/c1e3d3d0-6f7e-49cc-83d3-b41fe857162b)
 
 As a final note I would also suggest using tga 32bit to save your diffuse files. Though you should stick with png for spec and normal files. 
 
@@ -385,6 +389,10 @@ Material allows us to do some pretty cool things with gradients using this mater
 
 ![image 76](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/62a5144b-d695-4ea9-972b-2ed76ca4f2e5)
 
+Picture of how a static mesh works with this material (Thank you to Padme4000 for giving me permission to post this, mesh belongs to [Padme's Cabin Additions and Memorials (LE3)](https://www.nexusmods.com/masseffectlegendaryedition/mods/631) which i highly recommend)
+
+![image 91](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/5eb834f6-466a-4c95-957c-c4749c30bf9c)
+
 Now let’s see how we can make colored translucent material work for le2. 
 
 # Diffuse/Colored Translucent Look Material for LE2
@@ -475,4 +483,4 @@ This is how it looks with the blue tinted diffuse imported on the normal file fo
 It doesn't change the mesh but gives the pattern to it which might be what you want. I would suggest tinkering with different patterns and such to get the hang of the material.
 
 
-This concludes all the materials i wanted to talk about. In the end we have 4 pccs with newly made folders inside to clone to our own pccs. I hope this guide was useful, also while i focused on the outfit stuff on the pics to show the material, you can use these materials with other stuff as well. So have fun trying it all out!
+This concludes all the materials i wanted to talk about. In the end we have 4 pccs with newly made folders inside to clone to our own pccs. I hope this guide was useful. Have fun trying it all out!
