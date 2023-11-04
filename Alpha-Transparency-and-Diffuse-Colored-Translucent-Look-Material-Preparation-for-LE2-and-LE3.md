@@ -1,7 +1,13 @@
 Firstly I would like to thank Padme, ThaliaGrace, Munchfly, and Khaar for helping me on this material madness of a journey.
 
-If you’re someone who ported Sims stuff, then chances are you’ve come across meshes that are actually painted on, then you either had to do uv editing or gave up because it was too much work. Or perhaps you have a mesh with perfect lace diffuse but you don’t know how to make it work in the game. Or maybe you just wanna take advantage of the alpha layers’ powers to turn the mesh into your wished shape. Like making leaves from a rectangle. Maybe you just wanna do a see through outfit, a colored transparent pic frame. There are a lot of things one can do using alpha layers or just diffuse/colored translucency. In this guide I'll be showing you how to use the materials so that you can make it happen. There will also be preparation of 4 pccs, 2 for each game, that contains the prepared materials. So that you can just clone it from the pccs and maybe change some settings to your liking if it’s needed. Let’s start with the Alpha transparency for le3.
+If you’re someone who ported Sims stuff, then chances are you’ve come across meshes that are actually painted on, then you either had to do uv editing or gave up because it was too much work. Or perhaps you have a mesh with perfect lace diffuse but you don’t know how to make it work in the game. Or maybe you just wanna take advantage of the alpha layers’ powers to turn the mesh into your wished shape. Like making leaves from a rectangle. Maybe you just wanna do a see through outfit, a colored transparent pic frame. There are a lot of things one can do using alpha layers or just diffuse/colored translucency. In this guide I'll be showing you how to use the materials so that you can make it happen. There will also be preparation of 4 pccs, 2 for each game, that contains the prepared materials. So that you can just clone it from the pccs and maybe change some settings to your liking if it’s needed. For anyone who wants to just get the templates i prepare in this guide, you can download them from [here](https://mega.nz/file/z4s0QBoK#UCHJcOmYGCiKgWj5cj0zAqi8kkfFGBkXUUdmcWMzptg) then skip the creating the pcc sections in the guide and read the parts for scalar and vector parameter values to understand what the properties do. 
+
+Let’s start with the Alpha transparency for le3.
+
 # Alpha transparency for LE3
+
+## Creating the pcc and cloning stuff for Alpha transparency (LE3)
+
 Let’s first open Legendary Explorer Nightly from ME3Tweaks.
 
 ![me3tweaks_lex_smaller_image1](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/84fbf178-5d7e-4703-8993-1dc0cb2db88c)
@@ -10,7 +16,7 @@ Then open Package Editor from the Core Editors section, then once it’s opened 
 
 ![image2](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b01ba983-73fb-458f-9d63-028dc31adfde)
 
-Make sure you choose LE3 and click ok. It will ask you a name. I would suggest calling it something like **BIOG_ALPHA_ ** or just something that contains ALPHA in it so that you’ll know what it does. Then save it to a proper folder for it so that you don’t lose it later on. 
+Make sure you choose LE3 and click ok. It will ask you a name. I would suggest calling it something like **BIOG_ALPHA_** or just something that contains ALPHA in it so that you’ll know what it does. Then save it to a proper folder for it so that you don’t lose it later on. 
 Now that we have an empty package file we’re gonna start cloning stuff into it. For that let’s go back to Legendary Explorer and open Asset Database from the Utilities section.
 
 ![image3](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/035b05bd-08de-4be1-8c31-8289545256ac)
@@ -41,7 +47,7 @@ This is how our pcc should look like now:
 ![image 9](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/e098c03b-9701-4f51-998e-bbd9137e1ed4)
 
 While we need the material, we actually won’t use its own diffuse, spec, and normal files so we’re gonna clone them from elsewhere. The reason we’ll do that is because Sushi material has a tendency to show the diff in very low quality unless it uses a diff file with bc_7 format which is a much better compression type. We also want spec and normal files in proper quality so that alpha doesn't show weird artifacts and such. High quality of the actual file we’ll import and the format of the place we’ll import into is one of the most important parts of making an alpha material work right. So I would also suggest up-scaling your diffuse file along with its alpha layer if it’s not at least 2k, though 4k is much more preferable in this case as well.  
-So since we’ll clone other files into it we’ll make our empty folder inside the pcc. For that let’s right click ****BioApl_Dec_Sushi01**** and choose clone.
+So since we’ll clone other files into it we’ll make our empty folder inside the pcc. For that let’s right click **BioApl_Dec_Sushi01** and choose clone.
 
 ![image10](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/5c8b27e6-d324-4c25-a9da-4005cbfcd6bd)
 
@@ -61,7 +67,7 @@ Now that we have a new clean folder, let’s carry our sushi material into it an
 
 ![image 14](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/053f4f52-1153-48e7-ae8e-f812504a7ae8)
 
-Let’s change the name of the material like we did before so it will be more unique. I would suggest calling it something like **ALPHA__MAT**. That way you can put a more unique name between the _ _ later on. I would suggest carrying the **Placeable_Trans_MM **file from inside the **BioApl_Dec_Sushi01 **folder. No need to change the name of that one since we won’t be doing any changes to it. So in the end this is how your pcc should look like:
+Let’s change the name of the material like we did before so it will be more unique. I would suggest calling it something like **ALPHA__MAT**. That way you can put a more unique name between the _ _ later on. I would suggest carrying the **Placeable_Trans_MM** file from inside the **BioApl_Dec_Sushi01** folder. No need to change the name of that one since we won’t be doing any changes to it. So in the end this is how your pcc should look like:
 
 ![image 15](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/7db13114-4253-4b21-b0a6-7cb25466df12)
 
@@ -81,7 +87,7 @@ Now let’s clone the **Detail_Norm_01** into our pcc, inside the new folder we 
 
 ![image 19](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/353fdd64-86c6-478d-bbfe-c50f6a8c3df5)
 
-Let’s choose the first one. We’re gonna convert this into a diff file. Let’s first change its name to something like **ALPHA__Diff**, so that you could add your unique name into the middle like before and save it. Then let’s go to the **properties **section.
+Let’s choose the first one. We’re gonna convert this into a diff file. Let’s first change its name to something like **ALPHA__Diff**, so that you could add your unique name into the middle like before and save it. Then let’s go to the **properties** section.
 
 ![image 20](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/4c0d8f5a-dd53-47eb-8285-3654ae0c2331)
 
@@ -117,13 +123,15 @@ Make sure to rename it to something like **ALPHA__Spec** afterwards. Your pcc sh
 Now that we cloned everything that is needed we’re gonna start changing the settings of the alpha material so that we can use it properly. First thing we’re gonna do is to link our new textures to our material. So select the Alpha material and make sure to choose the Properties section on the right.
 We’re gonna start modifying the **TextureParameterValues** section first.
 
+## Preparing the textureparametervalues for pcc (Alpha transparency LE3)
+
 ![image 28](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b679709c-4586-4eb0-ad49-fd27733d7069)
 
-We need to make sure our new texture files are referenced here. Click the arrow next to the **NormalMap ** which will expand the section. You can see the **ParameterValue ** which points to the old Norm file. That is the section we’re gonna change. Click on it and you’ll see section come up at the top with a Set button. 
+We need to make sure our new texture files are referenced here. Click the arrow next to the **NormalMap** which will expand the section. You can see the **ParameterValue** which points to the old Norm file. That is the section we’re gonna change. Click on it and you’ll see section come up at the top with a Set button. 
 
 ![image 29](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/a5de1494-a2a1-4dc7-9fce-8b53e9663575)
 
-Click on the drop-down and choose our new Norm file from the list. Then make sure you set it. Do the same for spec and diff files. For the reflection cubemap, we’re gonna set it to class so it doesn’t affect anything. This is because we don’t need a cubemap for our material. Cubemap would make it unnecessarily shiny.  This is how your **TextureParameterValue **section should look like right now.
+Click on the drop-down and choose our new Norm file from the list. Then make sure you set it. Do the same for spec and diff files. For the reflection cubemap, we’re gonna set it to class so it doesn’t affect anything. This is because we don’t need a cubemap for our material. Cubemap would make it unnecessarily shiny.  This is how your **TextureParameterValue** section should look like right now.
 
 ![image 30](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/7b0efe73-86d8-47d5-bfb9-e5713796a2ab)
 
@@ -139,10 +147,16 @@ As you can see the one we want is 21. So replace 3 with 21 and press set. Do thi
 
 ![image 33](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b4e69083-c568-4eb3-9900-d3f7aa094bcd)
 
+
+## Preparing the Scalarparametervalues for pcc (Alpha transparency LE3)
+
 Now let’s go back to the properties and to the **ScalarParameterValues** section. There is only **WhiteRange** in this section. I have tried this in its original value 500 and with 0. I haven’t seen any difference between them. So i would suggest putting something like 50 there as value.  
 Before we start checking out the **vectorparametervalues**, make sure that "show color wheel" is enabled like in the pic:
  
 ![image 34](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b8cc6515-f8ec-483b-aeed-cd414e0e9fee)
+
+
+## Preparing the Vectorparametervalues for pcc (Alpha transparency LE3)
 
 Now let’s start looking into the **vectorparametervalues**. As you can see there are 3 different items in this. 
 
@@ -177,7 +191,10 @@ This is how the LE3 version of the Alpha material works. Now we will start worki
 
 # Alpha transparency for LE2
 
-Let’s start with creating a new pcc file like before. Make sure to choose LE2 this time when it asks. Let’s call it “**BIOG_ALPHA_**“ like before. 
+
+## Creating the pcc and cloning stuff for Alpha transparency (LE2)
+
+Let’s start with creating a new pcc file like before. Make sure to choose LE2 this time when it asks. Let’s call it **BIOG_ALPHA_** like before. 
 Now it’s time for asset database part. We need to switch to LE2 database.
 
 ![image 40](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/3f6f8c92-237e-4c0a-a322-e00c41e6935c)
@@ -198,7 +215,7 @@ Your pcc should look like this:
 
 ![image 44](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/f4623178-4727-4434-a240-1641d0f5e45a)
 
-Now let’s clone **BioApl_Ind_DebrisShip01** so that we can create a new folder like we did with le3. Then like before we’ll make the index 0 and change the name to **ALPHA_**. Now that we have a new folder we’ll move our new material to it using the **Link ** and rename it to **ALPHA__mat** and save it. As you can see from the Materials folder this material only uses Norm and Diff textures which is a disadvantage if you needed a spec texture, not an issue if you just wanted a matte look though. So if you need armory/leathery look a spec would give, then i would suggest to separate the parts that need the alpha layer to another material slot on blender or whichever 3d modeling program you use. That way you can have it both ways. 
+Now let’s clone **BioApl_Ind_DebrisShip01** so that we can create a new folder like we did with le3. Then like before we’ll make the index 0 and change the name to **ALPHA_**. Now that we have a new folder we’ll move our new material to it using the **Link** and rename it to **ALPHA__mat** and save it. As you can see from the Materials folder this material only uses Norm and Diff textures which is a disadvantage if you needed a spec texture, not an issue if you just wanted a matte look though. So if you need armory/leathery look a spec would give, then i would suggest to separate the parts that need the alpha layer to another material slot on blender or whichever 3d modeling program you use. That way you can have it both ways. 
 Going back to textures at hand, if you were to check the properties section of the norm and the diffuse you would see that norm has the pf_bc5 format and the diffuse has the pf_dxt5 format. While the format of the norm is good i would still suggest cloning a pf_bc7 format for both of them. 
 So let’s go back to the Asset database, this time for texture cloning. Let’s choose the Textures section at top this time and search **AmmoCase**.
 You’ll see three textures come up. We need the norm one since it’s bc7. 
@@ -221,8 +238,10 @@ Let’s start with the first one. First we’ll change its name to ALPHA__Diff f
 
 ![image 49](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/b60b060c-372d-4188-9b62-7ea73dc12723)
 
-We need to change the **compressionsettings **and the **lodgroup **like we did for le3 stuff. So click on the **TC_NormalmapBC7 **and choose **TC_BC7 **then set. Then click on the **lodgroup **and change it to **TEXTUREGROUP_Character_1024 **one. Now we’ll change the **SRGB **to **true**. Our diff file is ready. For the normal texture, all we’re gonna do is to change the name to **ALPHA__Normal** then save it. 
+We need to change the **compressionsettings** and the **lodgroup** like we did for le3 stuff. So click on the **TC_NormalmapBC7** and choose **TC_BC7** then set. Then click on the **lodgroup** and change it to **TEXTUREGROUP_Character_1024** one. Now we’ll change the **SRGB** to **true**. Our diff file is ready. For the normal texture, all we’re gonna do is to change the name to **ALPHA__Normal** then save it. 
 All that is left now to link our new texture files to our material. As you can see there is no section to do that from properties that’s because this material uses only the **Binary Interpreter** section to do that. 
+
+## Preparing the textureparametervalues for pcc (Alpha transparency LE2)
 
 ![image 50](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/abf7f895-521a-4395-b464-707a438c57da)
 
@@ -244,7 +263,10 @@ This concludes the ALPHA material guides for le2 and le3. Now it’s time for th
 
 While the alpha material for both games work quite well for the visibility aspect of the alpha layer, it does not work for the translucent part. So you cannot use it to give low opacity to some parts of the diffuse through the alpha layers. The materials i will be talking about also does not use that aspect of the alpha layer. But it gives us a way to handle the opacity value of the whole texture through the material. 
 
-# LE3
+# Diffuse/Colored Translucent Look Material for LE3
+
+
+## Creating the pcc and cloning stuff for Translucency (LE3)
 
 Let’s start by creating a new pcc like always. Make sure you choose LE3 when it asks. Let’s call it **BIOG_TRANSLUCENT_**. Now we’re gonna go to Asset Database for LE3 and search for our material. So make sure you’re in the le3 database, go to material section, and search for “**me3_transparent_mm-costics**”. Only one material will come up.  Right click to the first one like in the pic and choose open usage:
 
@@ -271,15 +293,15 @@ The look of our new pcc:
 
 ![image 59](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/9e757f4c-361a-4a83-a83f-7b261fa42014)
 
-If you check the properties section of the textures this material uses, you’ll see the normal has bc7 format while the other have lower format types. So we’re gonna use this normal and a variant of it as a diffuse with some tweaking and clone the n7 material spec for our new spec. Let’s first rename **BioT_Citadel_Int** folder into **TRANSLUCENCY_**. Then take the diff file outside through **metada**, **link **section. If we choose **Class **through the link then it will be taken outside. Now let’s go back to our norm file. Before we do anything let’s go to its **properties **section and choose **None **on the **MigGenSettings **which is currently **TMGS_Sharpen7**. This is so that our norm or diff doesn't have unnecessary sharpening. 
+If you check the properties section of the textures this material uses, you’ll see the normal has bc7 format while the other have lower format types. So we’re gonna use this normal and a variant of it as a diffuse with some tweaking and clone the n7 material spec for our new spec. Let’s first rename **BioT_Citadel_Int** folder into **TRANSLUCENCY_**. Then take the diff file outside through **metada**, **link** section. If we choose **Class** through the link then it will be taken outside. Now let’s go back to our norm file. Before we do anything let’s go to its **properties **section and choose **None** on the **MigGenSettings** which is currently **TMGS_Sharpen7**. This is so that our norm or diff doesn't have unnecessary sharpening. 
 
 ![image 60](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/bbc9b69e-f100-453a-a482-ef78808e76a4)
 
-Now let’s clone our norm file so we’ll have two of them. Just right click it and choose clone tree. Now we’re gonna start renaming them and preparing the diff file. Let’s go back to the first norm on our tree and rename it to **TRANSLUCENCY__Norm **and save it. Now we’ll go to the second norm file and rename it to **TRANSLUCENCY__Diff **change its **index **to 0. Now we’ll go to the properties section to remove any normal settings. There are 3 settings to change:
+Now let’s clone our norm file so we’ll have two of them. Just right click it and choose clone tree. Now we’re gonna start renaming them and preparing the diff file. Let’s go back to the first norm on our tree and rename it to **TRANSLUCENCY__Norm** and save it. Now we’ll go to the second norm file and rename it to **TRANSLUCENCY__Diff** change its **index** to 0. Now we’ll go to the properties section to remove any normal settings. There are 3 settings to change:
 
 ![image 61](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/a9d169c6-39c3-4a5b-97ab-5152157448c0)
 
-Let’s change **SRGB **to true, **CompressionSettings **to TC_BC7, and the **LODGroup **to TEXTUREGROUP_Character_1024. Then save it. Our diff file is ready.
+Let’s change **SRGB** to true, **CompressionSettings** to TC_BC7, and the **LODGroup** to TEXTUREGROUP_Character_1024. Then save it. Our diff file is ready.
 Now we need our spec file so we’ll go back to the Asset Database for LE3, go to textures section and search for **Cthk**. Choose this one:
 
 ![image 62](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/7b27baaa-b394-4a12-a8c9-f9e91cede8f2)
@@ -288,11 +310,13 @@ Right click to the one in the pic and choose open usage.
 
 ![image 63](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/77a9ada4-e9f1-4a3f-b71a-2c8050bee75b)
 
-Now we’re gonna drag the spec file it shows us to our **TRANSLUCENCY_ **folder and clone all references and save it. Then we’ll rename our spec file to **TRANSLUCENCY__Spec **and save it. 
-Our material file is still in the root folder so we’ll carry it in our folder and rename it. We’ll carry it through the **link **section on the metada like always. Then rename it to **TRANSLUCENCY__MAT**.
+Now we’re gonna drag the spec file it shows us to our **TRANSLUCENCY_**folder and clone all references and save it. Then we’ll rename our spec file to **TRANSLUCENCY__Spec** and save it. 
+Our material file is still in the root folder so we’ll carry it in our folder and rename it. We’ll carry it through the **link** section on the metada like always. Then rename it to **TRANSLUCENCY__MAT**.
 This is how our folder should look like now:
 
 ![image 64](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/24afe11f-e528-4e15-9431-d0e62bbc2a2b)
+
+## Preparing the Textureparametervalues for pcc (Translucency LE3)
 
 Once that is done we’ll start linking our new textures to our material.
 Let’s go to the properties section of our material and expand the **textureparametervalues**. It currently looks like this:
@@ -314,20 +338,23 @@ How it looks after we change it:
 
 ![image 68](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/2ce7f55d-f9b9-4a11-b637-26f3ba20244f)
 
-Now there are two other values that need to be changed, those our 1,2, the distortion and the water caustic one. Those two give a water effect to the diffuse which we obviously don’t want. The distortion one can be made null by setting it to 0. Unfortunately the water caustic one becomes a ball of light when we make it null or if we link it to a fully black texture. Thankfully there is a way to trick it. We’re gonna go back to our Tree view on the left and clone our diff.  Just right click to it and choose clone tree. Then change its name to **SMOOTH_FX **and make its index 0. Now we’re gonna open our favorite paint program whether it's Photoshop, Gimp, or Paint.net. What we’re gonna do is to create a new **128x128** black image. Then we’re gonna choose a solid brush type and make its size 1 pixel. For color we’re just gonna choose a grey color. Then we’re gonna go to the top left of our new image and paint one dot there. So it will look something like this:
+Now there are two other values that need to be changed, those our 1,2, the distortion and the water caustic one. Those two give a water effect to the diffuse which we obviously don’t want. The distortion one can be made null by setting it to 0. Unfortunately the water caustic one becomes a ball of light when we make it null or if we link it to a fully black texture. Thankfully there is a way to trick it. We’re gonna go back to our Tree view on the left and clone our diff.  Just right click to it and choose clone tree. Then change its name to **SMOOTH_FX** and make its index 0. Now we’re gonna open our favorite paint program whether it's Photoshop, Gimp, or Paint.net. What we’re gonna do is to create a new **128x128** black image. Then we’re gonna choose a solid brush type and make its size 1 pixel. For color we’re just gonna choose a grey color. Then we’re gonna go to the top left of our new image and paint one dot there. So it will look something like this:
 
 ![image 69](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/0a6f3731-ad04-46fc-a345-afbe7058e49c)
 
-Then we’re gonna name it something like **smooth_fx_drop **and save it as png. Now that we have an image to import we’ll go back to our pcc and go to the texture tab of our **SMOOTH_FX **file. We’ll press import from file and i would also suggest choosing package stored for this one texture since we would always use this one for it. 
+Then we’re gonna name it something like **smooth_fx_drop** and save it as png. Now that we have an image to import we’ll go back to our pcc and go to the texture tab of our **SMOOTH_FX** file. We’ll press import from file and i would also suggest choosing package stored for this one texture since we would always use this one for it. 
 
 ![image 70](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/1f561139-50cd-4b78-8cf8-5d106460c1cc)
 
 Press OK and choose our newly made texture from the explorer to import then save it.
-Now we’re gonna have to link it on the **binary interpreter** of our material. So we’re gonna change the index of the distortion one to our new image index. This should be the final look of the **uniformexpressiontextures **section:
+Now we’re gonna have to link it on the **binary interpreter** of our material. So we’re gonna change the index of the distortion one to our new image index. This should be the final look of the **uniformexpressiontextures** section:
 
 ![image 71](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/8f889fe4-9201-412d-98cc-6a8faf72ddd4)
 
-Now that we linked everything we can go back to the properties and expand the **scalarparameter **values.
+
+## Preparing the Scalarparametervalues for pcc (Translucency LE3)
+
+Now that we linked everything we can go back to the properties and expand the **scalarparameter** values.
 
 ![image 72](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/32b5f3c4-a3c9-478c-96e1-10e7a503129f)
 
@@ -335,6 +362,9 @@ We’ll leave the base mat tiles as they are, since we don’t wanna change or d
 Spec_Pwr doesn't seem to affect much but i would suggest setting to 0 to avoid any unnecessary effects. 
 **Opacity **is the most important parameter of this material. Since it’s basically the reason why we’re using it. The lower the value is more see through your mesh will be. So just try different values and see which one matches your wishes for the mesh best.
 Now let’s move to the **vector parameter** values section.
+
+
+## Preparing the Vectorparametervalues for pcc (Translucency LE3)
 
 ![image 73](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/9306af14-e7f2-4858-8af0-40309d6a0ba2)
 
@@ -357,9 +387,13 @@ Material allows us to do some pretty cool things with gradients using this mater
 
 Now let’s see how we can make colored translucent material work for le2. 
 
-# LE2
+# Diffuse/Colored Translucent Look Material for LE2
 
 LE2 version of the material is a bit different because it doesn’t work with the diffuse opacity, it only has a normal texture and VSR color values.
+
+
+## Creating the pcc and cloning stuff for Translucency (LE2)
+
 Now let’s start with creating a new pcc like always. Make sure you choose LE2 when it asks and let’s call it **BIOG_TRANSLUCENT_**. Now we’re gonna open asset database and make sure we’re in the LE2 database section. Then we’ll switch to the **Meshes **and search for “**ASA_HGR**”. Then we’re gonna select this:
 
 ![image 77](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/05f8a9f2-cd82-417a-b794-a1571227e4a9)
@@ -380,21 +414,27 @@ Once that is done let’s make its index 0 and rename it to **TRANSLUCENCY_**. N
 
 ![image 81](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/07a75481-c4af-47c7-9ae2-7d98a2bb2184)
 
-So let’s carry that under the new folder like the material and rename it to **TRANSLUCENCY__Norm **and save it.
+So let’s carry that under the new folder like the material and rename it to **TRANSLUCENCY__Norm** and save it.
+
+## Preparing the Scalarparametervalues for pcc (Translucency LE2)
+
 Now that, those are set we can start looking to the **material properties**.
 
 ![image 82](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/ba1a38d1-d871-44e7-a531-072b1e4f6bee)
 
-**Textureparameter **is already set, the reason why we didn’t clone another norm file like before is because the format of this norm file is bc5 which is a high quality one. 
-So we can start checking the **scalarparameter **values. Let’s start from the bottom. 
+**Textureparameter** is already set, the reason why we didn’t clone another norm file like before is because the format of this norm file is bc5 which is a high quality one. 
+
+So we can start checking the **scalarparameter** values. Let’s start from the bottom. 
 **Fresnel Control Scalar** is something that gives a white effect on the mesh corners and such. The difference in pics:
 
 ![image 83](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/2d81dfba-15de-4eb3-90fb-a1a4d3e44894)
 
-So i would suggest setting it to zero unless you want that kind of effect for your mesh. **Cubemap **intensity also makes things unnecessarily shiny, so I would suggest setting that to zero too. 
+So i would suggest setting it to zero unless you want that kind of effect for your mesh. **Cubemap** intensity also makes things unnecessarily shiny, so I would suggest setting that to zero too. 
 
-**VSR_Opacity **is one of the main parameters we need to use in this material. Like in the le3 version it changes the opacity of the mesh. The lower the value is, the more see through your mesh will be. So just try different values and see which one matches your wishes for the mesh best.
-**Distortion **is also likely give an unnecessary effect on the mesh so let’s set that to 0 as well. 
+**VSR_Opacity** is one of the main parameters we need to use in this material. Like in the le3 version it changes the opacity of the mesh. The lower the value is, the more see through your mesh will be. So just try different values and see which one matches your wishes for the mesh best.
+**Distortion** is also likely give an unnecessary effect on the mesh so let’s set that to 0 as well. 
+
+## Preparing the Vectorparametervalues for pcc (Translucency LE2)
 
 Now let’s move to the vector parameter values:
 
@@ -412,7 +452,7 @@ The outfit looks like this:
 
 ![image 87](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/9f7d2720-7fc8-4cf9-a3c4-4b7504d57416)
 
-This shows that item1  **VSR_Colour_01 **which is the bottom one in the vector parameters sections is the primary color giver of the material, while the top one changes the color of the outline of the mesh. If you give the same color to both then you can have a fully smooth colored mesh with opacity, but it’s up to you to choose the colors as the way you want it.  
+This shows that item1  **VSR_Colour_01** which is the bottom one in the vector parameters sections is the primary color giver of the material, while the top one changes the color of the outline of the mesh. If you give the same color to both then you can have a fully smooth colored mesh with opacity, but it’s up to you to choose the colors as the way you want it.  
 
 Another thing you need to know that, the colors we choose for the visors items don’t look as exactly the same in the game. They sort of turn into more diluted versions of them. So make sure to make them a bit more darker to get the right results in the game. You can tinker with different values to understand the process a bit better.
 
@@ -420,8 +460,8 @@ Now let’s go back to the Norm file this material uses. Originally this is the 
 
 ![image 88](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/975cf10f-f974-4314-b751-247b74932234)
 
-Which could be useful for a visor but obviously it’s not useful for us. If you wanna use this material for just color translucency then what you need is a fully smooth normal texture. So basically open your preferred paint program like photoshop etc and make a 1024x1024 new black file. Then on the color wheel make your color to hash **8980ff **value. Then choose a paint bucket and drop the color on the texture. Then just save it as a smooth normal texture which can be used for future stuff. 
-But if you wanna use it to give diffuse patterns for it, that’s also possible. What you need is to create a very detailed normal version of your diffuse, like if you’re using the photoshop filter->3d->Generate Normal map to create your normals, then choose the detail value like 100. Here is how it looks with a **Dodgerblue **standard color selected for both visor color values, and with a detailed normal:
+Which could be useful for a visor but obviously it’s not useful for us. If you wanna use this material for just color translucency then what you need is a fully smooth normal texture. So basically open your preferred paint program like photoshop etc and make a 1024x1024 new black file. Then on the color wheel make your color to hash **8980ff** value. Then choose a paint bucket and drop the color on the texture. Then just save it as a smooth normal texture which can be used for future stuff. 
+But if you wanna use it to give diffuse patterns for it, that’s also possible. What you need is to create a very detailed normal version of your diffuse, like if you’re using the photoshop filter->3d->Generate Normal map to create your normals, then choose the detail value like 100. Here is how it looks with a **Dodgerblue** standard color selected for both visor color values, and with a detailed normal:
 
 ![image 89](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/d48701a5-8925-4a3f-8b0e-b31a50ff1076)
 
