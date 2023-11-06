@@ -63,6 +63,10 @@ Press OK then save all the changes by clicking the button at the bottom.
 
 ![image 13](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/e7481e72-4b56-4d4b-b706-566665d586be)
 
+There is one other setting you need to change on the new folder and that's the forcedexport on the ExportFlags. So make sure to untick that like this:
+
+![image 93](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/afe5ae7c-3949-4d82-878c-16fa50001a54)
+
 Now that we have a new clean folder, let’s carry our sushi material into it and rename that one as well. To carry the **Sushi01_Mat**, choose it then click on the Link on the right side and choose the new folder we made. Then save it like before and you’ll see that it is carried over.
 
 ![image 14](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/053f4f52-1153-48e7-ae8e-f812504a7ae8)
@@ -199,6 +203,7 @@ This is how the LE3 version of the Alpha material works. Now we will start worki
 ## Creating the pcc and cloning stuff for Alpha transparency (LE2)
 
 Let’s start with creating a new pcc file like before. Make sure to choose LE2 this time when it asks. Let’s call it **BIOG_ALPHA_** like before. 
+
 Now it’s time for asset database part. We need to switch to LE2 database.
 
 ![image 40](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/3f6f8c92-237e-4c0a-a322-e00c41e6935c)
@@ -219,7 +224,11 @@ Your pcc should look like this:
 
 ![image 44](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/f4623178-4727-4434-a240-1641d0f5e45a)
 
-Now let’s clone **BioApl_Ind_DebrisShip01** so that we can create a new folder like we did with le3. Then like before we’ll make the index 0 and change the name to **ALPHA_**. Now that we have a new folder we’ll move our new material to it using the **Link** and rename it to **ALPHA__mat** and save it. As you can see from the Materials folder this material only uses Norm and Diff textures which is a disadvantage if you needed a spec texture, not an issue if you just wanted a matte look though. So if you need armory/leathery look a spec would give, then i would suggest to separate the parts that need the alpha layer to another material slot on blender or whichever 3d modeling program you use. That way you can have it both ways. 
+Now let’s clone **BioApl_Ind_DebrisShip01** so that we can create a new folder like we did with le3. Then like before we’ll make the index 0 and change the name to **ALPHA_**. Don't forget to untick the forcedexport on the ExportFlags like this:
+
+![image 93](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/afe5ae7c-3949-4d82-878c-16fa50001a54)
+
+Now that we have a new folder we’ll move our new material to it using the **Link** and rename it to **ALPHA__mat** and save it. As you can see from the Materials folder this material only uses Norm and Diff textures which is a disadvantage if you needed a spec texture, not an issue if you just wanted a matte look though. So if you need armory/leathery look a spec would give, then i would suggest to separate the parts that need the alpha layer to another material slot on blender or whichever 3d modeling program you use. That way you can have it both ways. 
 Going back to textures at hand, if you were to check the properties section of the norm and the diffuse you would see that norm has the pf_bc5 format and the diffuse has the pf_dxt5 format. While the format of the norm is good i would still suggest cloning a pf_bc7 format for both of them. 
 So let’s go back to the Asset database, this time for texture cloning. Let’s choose the Textures section at top this time and search **AmmoCase**.
 You’ll see three textures come up. We need the norm one since it’s bc7. 
@@ -297,7 +306,11 @@ The look of our new pcc:
 
 ![image 59](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/9e757f4c-361a-4a83-a83f-7b261fa42014)
 
-If you check the properties section of the textures this material uses, you’ll see the normal has bc7 format while the other have lower format types. So we’re gonna use this normal and a variant of it as a diffuse with some tweaking and clone the n7 material spec for our new spec. Let’s first rename **BioT_Citadel_Int** folder into **TRANSLUCENCY_**. Then take the diff file outside through **metada**, **link** section. If we choose **Class** through the link then it will be taken outside. Now let’s go back to our norm file. Before we do anything let’s go to its **properties **section and choose **None** on the **MigGenSettings** which is currently **TMGS_Sharpen7**. This is so that our norm or diff doesn't have unnecessary sharpening. 
+If you check the properties section of the textures this material uses, you’ll see the normal has bc7 format while the other have lower format types. So we’re gonna use this normal and a variant of it as a diffuse with some tweaking and clone the n7 material spec for our new spec. Let’s first rename **BioT_Citadel_Int** folder into **TRANSLUCENCY_**. Don't forget to untick the forcedexport on the ExportFlags like this:
+
+![image 93](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/afe5ae7c-3949-4d82-878c-16fa50001a54)
+
+Then take the diff file outside through **metada**, **link** section. If we choose **Class** through the link then it will be taken outside. Now let’s go back to our norm file. Before we do anything let’s go to its **properties **section and choose **None** on the **MigGenSettings** which is currently **TMGS_Sharpen7**. This is so that our norm or diff doesn't have unnecessary sharpening. 
 
 ![image 60](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/bbc9b69e-f100-453a-a482-ef78808e76a4)
 
@@ -418,7 +431,11 @@ Let’s right click and clone this so that we can create our own new folder:
 
 ![image 80](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/0d01ca4d-23c3-45ce-b2b9-8db14e14076b)
 
-Once that is done let’s make its index 0 and rename it to **TRANSLUCENCY_**. Now we’re gonna carry our material and the norm file in to the new folder. Let’s choose our material that is at the root right now and link it to our new folder. Then we’ll need to rename our material. So let’s go to the metadata section and rename our material to **TRANSCLUCENY__MAT_1a **and save it. The norm file we need to move is under here:
+Once that is done let’s make its index 0 and rename it to **TRANSLUCENCY_**. Don't forget to untick the forcedexport on the ExportFlags like this:
+
+![image 93](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/afe5ae7c-3949-4d82-878c-16fa50001a54)
+
+Now we’re gonna carry our material and the norm file in to the new folder. Let’s choose our material that is at the root right now and link it to our new folder. Then we’ll need to rename our material. So let’s go to the metadata section and rename our material to **TRANSCLUCENY__MAT_1a **and save it. The norm file we need to move is under here:
 
 ![image 81](https://github.com/ME3Tweaks/LegendaryExplorer/assets/124838767/07a75481-c4af-47c7-9ae2-7d98a2bb2184)
 
