@@ -68,9 +68,9 @@ Firstly, right click on the WwiseBank for the conversation, and choose Export...
 ![renametut5](https://github.com/ME3Tweaks/LegendaryExplorer/assets/76075258/177865da-d61c-40ff-938f-5928c9373544)
 *Figure 5*
 
-Save the `.bin` file in the same place as the `WwiseBankIDChange.exe` file. 
+Save the `.bin` file. I find it convenient to do so in the same place as the `WwiseBankIDChange.exe` file, though this is not required. 
 
-Drag and drop the `.bin` file onto the `WwiseBankIDChange.exe` file in your file explorer. This should automatically run the programme in a terminal, and after only a few seconds new files will appear in the folder, and you can close the terminal. You should now have two new files - `Diff results.txt` and `new bank.bin`. 
+Drag and drop the `.bin` file onto the `WwiseBankIDChange.exe` file in your file explorer. This should automatically run the programme in a terminal, and after only a few seconds new files will appear in the folder, and you can close the terminal. You should now have two new files - `Diff results.txt` and `new bank.bin`. These will be generated in the directory of the source file.
 
 ![renametut6](https://github.com/ME3Tweaks/LegendaryExplorer/assets/76075258/544800cd-c542-4e6c-a35a-f19529c8f3c7)
 *Figure 6*
