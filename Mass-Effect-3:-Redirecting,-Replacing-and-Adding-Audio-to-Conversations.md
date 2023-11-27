@@ -25,7 +25,7 @@ Drag and drop the Resource Conversation onto the top level of the package contai
 
 ***
 
-> _If you will be replacing the audio, you should choose a Resource Conversation from a .pcc file which will not be loaded at the same time as the .pcc file which holds the Modded Conversation, for instance a file from a different mission or location. This is to prevent the original Resource Conversation and the cloned version we will be hijacking from loading at the same time. If you are unsure what .pcc files are loaded, you can verify this by using the Streaming Levels HUD ASI mod available within the ME3Tweaks Mod Manager (via the Mod Management menu)._ 
+> _If you will be replacing the audio, you should fully rename your Resource Conversation following [this tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Fully-Renaming-a-Wwisebank-for-re%E2%80%90use-in-dialogue-modding-%5BLE2-LE3%5D). If you cannot do this, then choose a Resource Conversation from a .pcc file which will not be loaded at the same time as the .pcc file which holds the Modded Conversation, for instance a file from a different mission or location. This is to prevent the original Resource Conversation and the cloned version we will be hijacking from loading at the same time. If you are unsure what .pcc files are loaded, you can verify this by using the Streaming Levels HUD ASI mod available within the ME3Tweaks Mod Manager (via the Mod Management menu)._ 
 
 ***
 
@@ -43,7 +43,7 @@ _Figure 2_
 
 ## **3. Create new Sequence Objects for your new Node**
 
-_If you are replacing a line in the Modded Conversation, not creating a new line, you can skip this step._ 
+_If you are replacing a line in the Modded Conversation, not creating a new line, you can skip this step. There is also an experiment available to automatically complete this step for you. Be aware this is not reliable where the conv node or the interp has multiple output links, so you should always check in the sequence editor for accuracy. I'll leave the full description below as it's useful to learn and understand what is going on._
 
 Select your newly cloned Dialogue Node, then go to the Matinee tab on the right-hand side. Select the icon that will open the node in the sequence editor. 
 
