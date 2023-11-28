@@ -130,7 +130,7 @@ We have updated the export. We next need to update the WwiseBank. Move across to
 ![renametut13](https://github.com/ME3Tweaks/LegendaryExplorer/assets/76075258/9fe03dcc-afb3-4f95-93ac-fcfa3effc5dc)
 *Figure 13*
 
-You should find *either* one *or* two locations where this exists. If a line has a male and female version (so nearly all player lines, and some NPC lines where there is gender variation), it will be in two locations. If it has only one version used for both male and female Shepard, it will have only one. Always check. You need to update the hex everywhere you find it. 
+You should find *either* one *or* two locations where this exists. This depends on whether the line has both a male and female version or only one version. Always check. You need to update the hex everywhere you find it. 
 
 When you have found the hex, as before, copy the new value, highlight the old value in WwiseEditor, right-click and choose Paste. 
 
