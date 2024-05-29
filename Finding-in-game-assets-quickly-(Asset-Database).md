@@ -1,38 +1,79 @@
 # Asset Database
 
-If you want to find an existing asset such as a mesh, texture or class of function to reuse in your mod.  Asset Database is the tool that should be your go to.  It creates a searchable database of many of the assets in game and allows you to quickly open them in a variety of tools.
+Asset Database is the go-to tool for locating any existing asset, such as a mesh, texture, class, or even plot element across the game. It creates a searchable database of many of the assets in game and allows you to quickly open them in a variety of tools, with built-in viewers where necessary.
 
-### **Database Generation**
+### Database Generation
 
-Open the Asset Database program.  Under the Database menu you can select which game to focus on, and generate a new database.  If you are Texture focused modder and are used to using CRCs, under the Tools menu click "Compile Texture CRCs".  This means the database will compile CRCs as well and textures can be searched by CRC.  It will make the scan take moderately longer.  Without CRC checking a single game will take 5 - 10 minutes on a modern PC with SSD.
+Open the Asset Database program.  Under the Database menu you can select which game to focus on, and generate a new database. Scanning a single game should take less than 2 minutes on a modern PC with SSD.
 
-### **Files Tab**
+Under the "Tools" menu, you can enable scanning of Texture CRCs, as well as select a game localization to scan. If you are a texture modder and are used to working with CRCs, this option will allow searching by CRC, though it may slightly increase scan time. You will need to generate a new database after changing these options.
 
-Once scan is complete the first tab is the Files tab.  This shows a list of all the asset containing files in the game, including DLC.  You can sort by file or DLC directory (BIOGame is the basegame directory).  On the top right is a search box, enter part of a filename and the main screen will filter down.  This is a convenient way to open files without having to go through the game directories.
-![files tab](https://i.imgur.com/sgd8grw.png)
-Right click any file and you can open it in a variety of tools.
+Each category of asset that the database will scan has it's own tab.
 
-### **Classes Tab**
+### Files Tab
 
-This contains information on all the class functions used by the game.  These are used by the game to run unrealscript functions that carry out a very wide variety of actions in game.  The left tab shows a list of classes (again it can be searched). In the Tools menu you can filter for classes that work specifically with Kismet (sequences) or Matinee (cutscenes).  Right click to open the script definition file (often contained in SFXGame or Engine) or the superclass (its parent class).
+The files tab is a list of all files in the game, including DLC. You can sort by file, by DLC directory name (BioGame is the basegame directory), or by mount priority.  On the top right is a search box, enter part of a filename and the main screen will filter down.  This is a convenient way to open files without having to go through the game directories.
 
-![Classes](https://i.imgur.com/nJNhYDS.png)
+<img width="812" alt="files" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/13cc12c1-e563-43f2-bae5-68c559515d3d">
 
-In the middle are all the properties that are used by the game.  Note some (rarely used) classes have more properties than this but Bioware didn't use them.  On the right is the list of usages.  This shows every file and export where this class was used.  Right click to Open Usage, which will open it in Package Editor.  Note the default version of the class is listed in bold.  This contains the default values of properties that will be used if not present in a usage.
+Right click any file and you can open it in a variety of tools. You can also add any file to a custom file list (visible in the fly-out panel on the right hand side of the files tab). This custom file list allows you to selectively filter any other asset category to only the files you have selected. Options to configure the file list can be found in the "Filter" menu.
 
-### **Materials, Animations and Particle Systems**
+### Classes Tab
 
-These tabs work similarly to the Classes tab.  The records on the left, details in the middle and usages on the right.  Right click the usages to open in Package Editor.  Note where the Asset has a gray background this means it is DLC only.  Materials (and Particle Systems that use them) require shadercaches which are cooked into DLC files.  Therefore using them in other mods maybe problematic.  Note there are extension filters you can set in the Tools menu depending on what type of material you are looking for.
+This contains information on all UnrealScript visible classes used by the game, as well as each usage of these classes. These are used by the game to run UnrealScript functions that carry out a very wide variety of actions in game. The left tab shows a searchable list of classes. In the "Filter" menu you can filter for classes that work specifically with Kismet (sequences) or Matinee (cutscenes). Right click to open the script definition file (often contained in SFXGame or Engine) or the superclass (its parent class).
+
+<img width="812" alt="classes" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/8b36cceb-8119-4965-9b81-d33b59a27fbf">
+
+In the middle are all the properties for that class. On the right is the list of usages. This shows every file and export where this class was used. Right click to Open Usage, which will open it in Package Editor.  Note the default version of the class is listed in bold.  This contains the default values of properties that will be used if not present in a usage.
+
+By default, the usage pane only shows one usage of a class per package file. You can enable "Show multiple per file" to see every single export in the game of that class, but it can get overwhelming quickly.
+
+### Materials Tab
+
+This tab works similarly to the classes tab. Material records are on the left, details in the middle, and usages on the right.  Right click the usages to open in Package Editor. Assets with a grey background are DLC only.
+
+There are a wide variety of filters you can set in the "Filter" menu depending on what type of material you are looking for. Filters are autogenerated for every possible boolean property for materials in that game, selecting multiple boolean filters will only display materials that have both bool properties.
 
 ### Meshes Tab
 
-In addition to the usual lookup you can view Meshes.  Select a mesh and click "_Toggle Mesh Rendering_".  This will enable the mesh viewer, the database will fetch the assets from the first usage, and show the mesh similar to meshplorer. If a mesh doesn't show it maybe because the correct materials/textures couldn't be found, try clicking view in wireframe. You can then open the mesh in meshplorer by right clicking the usage.
+The meshes tab allows you to view meshes as well as search and filter functionality. Select a mesh and click "_Toggle Mesh Rendering_".  This will enable the mesh viewer, the database will fetch the assets from the first usage, and show the mesh similar to the Mesh Expplorer. If a mesh doesn't show, it may be because the correct materials/textures couldn't be found, try clicking view in wireframe. You can then open the mesh in Mesh Explorer by right clicking the usage.
 
-![mesh picture](https://cdn.discordapp.com/attachments/375788463523495942/640857945327796234/unknown.png)
+<img width="814" alt="meshes" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/a30fb10d-022a-4afd-92a4-58e82ad62804">
 
 ### Textures Tab
 
-Similar to meshes you can also view Textures and TextureMovies in the Textures tab.  Click "_Toggle Texturing Rendering_" to show the textures you click on the left panel.  As with materials, gray background indicates DLC only usage.  If you use this texture in your mod the DLC must be present.  If you clicked "Compile Texture CRCs" you can search by CRC from the filter box.
+Similar to meshes you can also view Textures and TextureMovies in the Textures tab.  Click "_Toggle Texturing Rendering_" to show the textures you click on the left panel.  As with materials, gray background indicates DLC only usage.  If you use this texture in your mod the DLC must be present.  If you clicked "Compile Texture CRCs" you can search by CRC from the filter box. In the "Filter" menu you can filter textures by LODGroup, as well as by resolution.
 
-![Textures](https://cdn.discordapp.com/attachments/375788463523495942/640854636588171284/unknown.png)
+<img width="814" alt="textures" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/7045ace1-6a31-418e-868c-eb04ad3e3664">
+
+### Animations, VFX, and GUI Tabs
+
+These tabs work similarly to all other tabs, with records on the left, details in the middle, and usages on the right. The VFX tab allows you browse Particle Systems and Receiver Effects. The GUI tab allows you to browse ScaleForm assets.
+
+<img width="814" alt="animations" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/4515b5b4-a78c-4458-9f81-40da6e1a5667">
+
+### Lines
+
+If TLK files are loaded for the selected game in the TLK manager, the Lines tab will allow you to browse every single dialogue line in the game, sorted by Speaker tag and by conversation title. You can search by line text or by conversation title in the search bar, or use the "Filter by Speaker" drop-down to search by Speaker tag. Dialogue lines can be opened in Package Editor or in Dialogue Editor. At the bottom right, you can listen to the attached audio for the dialogue line.
+
+Note that most characters are referred to as "Owner" by the Speaker tag, so searching for every line spoken by a specific character is almost never possible.
+
+<img width="891" alt="lines" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/095d6b60-596a-4f9a-8ac5-25be3f5ae0d0">
+
+I often use this tab to locate the package file for a specific scene in-game.
+
+### Plot Elements
+
+The Plot Elements tab allows you to browse every plot boolean, integer, float value stored in the save file, as well as each transition and conditional that is used to modify or check these plot values. This tab also catalogues every single usage of each of these elements. With this tab, you can determine how plot variables actually affect game behavior, which is extremely helpful when modifying quests, dialogues, and other gameplay sequences.
+
+This tab is different from the Plot Database tool in that it only scans what is actually used in the game, where the Plot Database tool includes many elements from BioWare's own database that aren't in the game at all.
+
+<img width="891" alt="plotelements" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/59973856-bf3a-4d8b-ad8e-488178fa72b7">
+
+The sub-tabs allow you to specify which type of plot element you are browsing, and the usage tab lists which exports reference that element. Right clicking on a usage or a plot element allows you open it in it's relevant tool, whether it's Dialogue Editor, Sequence Editor, Plot Editor, or the Conditionals Editor for LE3.
+
+Coalesced files are not currently scanned by the Asset Database, so any plot usages there will not be visible. Plot elements directly modified by arbitrary UnrealScript code are also not scanned. However, .CND files and the UnrealScript conditionals in Games 1 and 2 are scanned. 
+
+Read the [Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial for more information on how plot elements work and are used by the game.
+
 
