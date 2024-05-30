@@ -2,6 +2,10 @@
 
 Asset Database is the go-to tool for locating any existing asset, such as a mesh, texture, class, or even plot element across the game. It creates a searchable database of many of the assets in game and allows you to quickly open them in a variety of tools, with built-in viewers where necessary.
 
+This is the tool to go to if you need to locate specific usages of an asset, or you would like to browse which classes, meshes, textures, etc are available. This is also the go-to tool for any research into how the plot variable system is affecting the game. 
+
+This tool typically does not let you search by actual contents of assets, only by name and category of assets, with some exceptions (such as material bool parameters, mesh bone count). If you are, for example, looking for any BioPawns in the game with a specific set of properties, and are tagged "Ashley", you would be better off using a tool like [Package Dumper with GrepWin](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Find-very-specific-usages-of-things-with-Package-Dumper). High-level asset browsing, and research into asset usages are this tool's forte.
+
 ### Database Generation
 
 Open the Asset Database program.  Under the Database menu you can select which game to focus on, and generate a new database. Scanning a single game should take less than 2 minutes on a modern PC with SSD.
@@ -80,7 +84,7 @@ I often use this tab to locate the package file for a specific scene in-game.
 
 The Plot Elements tab allows you to browse every plot boolean, integer, float value stored in the save file, as well as each transition and conditional that is used to modify or check these plot values. This tab also catalogues every single usage of each of these elements. With this tab, you can determine how plot variables actually affect game behavior, which is extremely helpful when modifying quests, dialogues, and other gameplay sequences.
 
-This tab is different from the Plot Database tool in that it only scans what is actually used in the game, where the Plot Database tool includes many elements from BioWare's own database that aren't in the game at all.
+This tab is different from the Plot Database tool in that it only scans what is actually used in the game, where the Plot Database tool includes many elements from BioWare's own database that aren't in the game at all. The Plot Database also has no information on how the plot variables work, only what they are.
 
 <img width="891" alt="plotelements" src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/59973856-bf3a-4d8b-ad8e-488178fa72b7">
 
@@ -93,6 +97,10 @@ As before, plot element usages in a mod-added DLC folder will show up in red. Th
 Read the [Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial for more information on how plot elements work and are used by the game.
 
 ## Tips and Tricks
+
+### Opening Files in the Files tab
+
+When modding I will frequently use the Files tab to open specific files across the game, instead of Windows Explorer. I find it is faster to search in the files tab, and I know will get files in all DLC folders in my results, instead of digging across the game directories. If you know the name of the file you are looking for, Asset Database is often a faster way to get your file into Package Editor than using Windows Explorer.
 
 ### Custom File Lists
 
@@ -111,6 +119,12 @@ These are the only plot bools that are referenced in my chosen files.
 File lists can be saved to disk as text files, allowing you to load a commonly used file list in another modding session, or to let you quickly switch between file sets. Note that regenerating your database may unfortunately corrupt your saved file lists.
 
 ![image](https://github.com/ME3Tweaks/LegendaryExplorer/assets/8151477/ff29b312-a0f8-4864-b8ff-0759d2067fe2)
+
+### Locating a scene in-game with the Lines tab
+
+If you are looking to mod a specific cutscene in game and you aren't sure which set of .pcc files it is in, try using the Lines tab. Running the scene in-game with the Streaming Levels ASI will tell you which files it may be in, but you will still have to check in each of the BioD or DSG files until you locate the scene, and you will spend a lot of time digging through Package or Sequence editor to find the right exports. 
+
+If you instead search one of the lines of dialogue from the cutscene in the lines tab, you will be able to jump right into the dialogue editor, right to the line you are looking to mod! Sometimes even searching for the scene on YouTube to find a line of dialogue to search for is faster than opening the game.
 
 
 
