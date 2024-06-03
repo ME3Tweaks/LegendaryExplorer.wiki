@@ -28,8 +28,8 @@ The following is the package file format for the games in the Mass Effect Legend
 | 0x61                          | 0x4 / int                                 | Generation[0]: Number of objects under in this package at compile time (pre-cooked)      |
 | 0x65                          | 0x4 / int                                 | Engine version                                                                              |
 | 0x69                          | 0x4 / int                                 | CookedContent version                                                                       |
-| 0x6D                          | 0x4 / int                                 | Unknown                                                                                     |
-| 0x71                          | 0x4 / int                                 | Unknown                                                                                     |
+| 0x6D                          | 0x4 / int                                 | Bio Build number |
+| 0x71                          | 0x4 / int                                 | Bio Branch (ID?)                                                                                     |
 | 0x75                          | 0x4 / int (compression type)              | Type of compression used in this package                                                    |
 | 0x79                          | 0x4 / int                                 | Number of compressed chunks to follow - once decompressed, the value will be zero           |
 | 0x83                          | variable                                  | List of compressed chunks. If none, skip directly to the next item                                                                  |
