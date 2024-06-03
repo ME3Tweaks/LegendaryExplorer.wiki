@@ -4,8 +4,8 @@ The following is the package file format for the games in the Mass Effect Legend
 | Offset                        | Data type / size                          | Description                                                                                 |
 |-------------------------------|-------------------------------------------|---------------------------------------------------------------------------------------------|
 | 0x0                           | 0x4 / int                                 | Package Magic Number - 0x9E2A83C1                                                           |
-| 0x4                           | 0x2 / short                               | Unreal version (684)                                                                        |
-| 0x6                           | 0x2 / short                               | Licensee version (171)                                                                      |
+| 0x4                           | 0x2 / short                               | Unreal version - LE1: 684, LE2: 684, LE3: 685                                                                      |
+| 0x6                           | 0x2 / short                               | Licensee version LE1: 171, LE2: 168, LE3: 205                                                                      |
 | 0x8                           | 0x4 / int                                 | Full package header size (also known as 'Summary')                                          |
 | 0xC                           | 0x4 / int                                 | Folder name string length - always 5 in ME games                                            |
 | 0x10                          | 0x5 / char[]                              | Folder name 'None' (including null terminator)                                              |
