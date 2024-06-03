@@ -25,7 +25,7 @@ The following is the package file format for the games in the Mass Effect Legend
 | 0x55                          | 0x4 / int                                 | Number of package generations - always 1 in ME games                                        |
 | 0x59                          | 0x4 / int                                 | Generation[0]: Number of exports that were in the package at compile time                   |
 | 0x5D                          | 0x4 / int                                 | Generation[0]: Number of names that were in the package at compile time                     |
-| 0x61                          | 0x4 / int                                 | Generation[0]: Number of objects in under in this package at compile time (pre-cooked)      |
+| 0x61                          | 0x4 / int                                 | Generation[0]: Number of objects under in this package at compile time (pre-cooked)      |
 | 0x65                          | 0x4 / int                                 | Engine version                                                                              |
 | 0x69                          | 0x4 / int                                 | CookedContent version                                                                       |
 | 0x6D                          | 0x4 / int                                 | Unknown                                                                                     |
