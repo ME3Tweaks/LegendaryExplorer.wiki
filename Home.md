@@ -47,6 +47,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 **ME2 & LE2**
 * [*easy*] [Adding powers to ME2 Shepard](https://github.com/ME3Tweaks/ME3Explorer/wiki/Adding-powers-to-ME2-characters) (Package Editor, Coalesced and in-game console)
 * [*easy*] [How to make your LE2 Coal Edits into the more compatible DLC Mods](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-make-your-LE2-Coal-Edits-into-the-more-compatible-DLC-Mods) (Coalesced)
+* [*intermediate*] [Let's Make a Mod: Sequence Editing Examples](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Let's-Make-a-Mod:-Sequence-Editing-Examples) (Sequence Editor)
 * [*advanced*] [Creating Startup Files and Adding Custom Conditionals for ME2 Mods](https://github.com/ME3Tweaks/ME3Explorer/wiki/Creating-Startup-Files-and-Adding-Custom-Conditionals-for--ME2-Mods) (Package Editor)
 
 **ME3 & LE3**
