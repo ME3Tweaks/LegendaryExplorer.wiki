@@ -6,6 +6,8 @@ I've often found the wiki to be more illuminating than the official docs, but bo
 
 The UnrealScript that you can write in LegendaryExplorer is a _slightly_ different dialect than the one used in UnrealEd/UDK. In this list of differences, UScript will refer to the UnrealEd/UDK dialect of UnrealScript, and LEXScript will refer to the LegendaryExplorer dialect.
 
+* In UScript, class definitions must always include an `extends` clause. This is optional in LEXScript, leaving it out will implicitly extend `Object`.
+
 * LEXScript does not support multiline comments (`/* */`).
 
 * In UScript, `Inner classes declared with a within clause can access members of the specified outer class without having to qualify the access with the Outer property declared in Object.` This is not true in LEXScript. You must access outer class members via the Outer property.
