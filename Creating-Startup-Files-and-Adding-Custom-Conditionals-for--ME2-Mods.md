@@ -1,3 +1,5 @@
+**THIS TUTORIAL IS DEPRECATED. While the methods described below will still work, there are easier alternatives. Startup files can now be generated as part of a DLC Starter Kit. Conditionals can now be added more easily than the method discussed below due to script editor improvements.** 
+
 # **Creating Startup Files and Adding Custom Conditionals for  ME2 Mods**
 
 In Mass Effect 2, it is not possible to override conditionals via DLC mods. This means that to change vanilla conditionals they must be edited in their original locations (`PlotManager.pcc` for the base game, and the Startup or `DLCSharedPlot.pcc` files for DLC modules). 
