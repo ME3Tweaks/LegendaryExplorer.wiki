@@ -11,14 +11,21 @@ As an example, in this tutorial, I will be adding Tali's Casino outfit which I h
 
 Please let me know if any information is lacking or even wrong. I am terrible at writing tutorials (I prefer videos since I'm more of a visual learner sadly).
 
-> **Friday, May 5th, 2023:** This tutorial has been updated to include the new features provided by [ME3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2).
+<br/>
+
+# Changelog
+
+> **Thursday, September 26th, 2024:** Added some pertinent information regarding package names.
+
+> **Friday, May 5th, 2023:** Updated to include the new features provided by [ME3Tweaks Mod Manager.](https://www.nexusmods.com/masseffectlegendaryedition/mods/2).
 
 <br/>
 
 ## Notes
 
-* The names used in this tutorial are not required. As I said, this is just an example. You can use any naming convention you want.
+* The names used in this tutorial are not required. As I said, this is just an example. You can use any naming convention you want aside from the already imposed rules.
 * Big thanks to [Mgamerz](https://www.nexusmods.com/masseffectlegendaryedition/users/2462864) for the feature and the [documentation](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/master/documentation/squadmate_outfit_merge.md).
+* I am not aware of any limits to how many armors you can add in one mod. If you wish to stress test this, make sure you have a vanilla backup of your game and your mods.
 
 <br/>
 
@@ -179,7 +186,17 @@ As you can see in the image, the Mod Manager has already generated all the neces
 * <u>**BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_INT**</u>: Language files. Even if you play in one specific language, **DO NOT DELETE THE OTHERS**. That will cause issues for other users.
 * <u>**SFXHenchImages_DLC_MOD_TLI_CSNO**</u>: Contains the GUI images.
 
-<br/>
+<br/><br/>
+
+# :warning: Warning :warning:
+
+* **DO NOT** remove the XX numbering at the end.
+* If you want to rename the packages, I suggest limiting yourself to only adding **AFTER** the DLC name and **BEFORE** the XX numbering at the end.
+* Alternatively, you can use the XX numbering to identify your armors should you choose to: 00, 01 etc. Always start with 00.
+* **DO NOT** rename the GUI package.
+
+
+<br/><br/>
 
 # Importing your assets
 
