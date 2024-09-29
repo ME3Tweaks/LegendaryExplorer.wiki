@@ -6,7 +6,7 @@ For LE1 audio editing, you will need multiple tools:
     - We have found that you need to close most programs to have the installation run due to some internal issues in the installer.
     - Your primary screen on your computer needs to be around 1080p or smaller, or the application seems to crash on launch.
     - You may need to copy a 32-bit OpenAL32.dll next to the application (ips.exe) - you can find a copy in Mass Effect’s (2008) Binaries folder.
- - Legendary Explorer Nightly 6.3 (available through [ME3Tweaks Mod Manager](https://me3tweak.com/modmanager)'s tools menu)
+ - Legendary Explorer Nightly 6.3+ (available through [ME3Tweaks Mod Manager](https://me3tweak.com/modmanager)'s tools menu)
 
 This page currently shows how to replace LE1's streaming audio, we are still working on tooling for non-streaming audio. This informational guide is still a work in progress. While this may work on ME1, the OT scene is effectively dead, and I did not attempt to try this on OT, nor will I expend effort to make it work with it if it doesn't.
 
@@ -33,6 +33,8 @@ To properly edit audio, we must first understand how BioWare integrated the ISAC
 Audio in LE1 is referenced by sound cues and sound node waves. Sound Cue's are what the engine uses to request audio to play, which in turn plays the SoundNodeWave, which is what actually plays the stored the audio. BioWare’s implementation moves the streaming audio out of this export and moves the metadata to `BioSoundNodeWaveStreamingData` exports. 
 
 SoundNodeWave exports are serialized as “bulk data”, which is a common unreal engine 3 format to store data in. Data will exist in the `RawData` section, which you can see in Binary Interpreter in Legendary Explorer. If there is no data in that section (size = 0), it means this is streaming audio. Streaming audio will have a reference to a BioSoundNodeWaveStreamingData object in the properties of the SoundNodeWave. This object contains an ICB and a special ISB file, which in turn are both used to play audio from the external ISB file. It is important that your exports are properly named, or the game will not know how to use the data.
+
+Some streaming SoundNodeWave's in the games will not have a reference to the BioSoundNodeWaveStreamingData. This was created in ISACT during game development but the audio was never imported; thus it was never included in the games.
 
 ### Streamed audio notes
 Streamed audio can only be by adding new audio to the game and repointing existing references to it. Replacing existing vanilla audio is very difficult and is not worth the amount of time it would take to implement. For streamed audio, you will need to use the ice hack tool to create the audio, The bank builder tool to prepare the audio and legendary explorer to import the audio as well as linking it up to the game.
