@@ -30,7 +30,7 @@ Non-streamed audio is commonly done as sound effects and other short bursts of n
 ### Unreal + ISACT
 To properly edit audio, we must first understand how BioWare integrated the ISACT engine into their version of Unreal Engine 3.
 
-Audio in LE1 is referenced by sound cues and sound node waves. The sound queue is what the engine uses to request audio to play, which in turn plays the SoundNodeWave, which is what actually plays stores the audio. BioWare’s implementation moves the streaming audio out of this export and moves the metadata to `BioSoundNodeWaveStreamingData` exports. 
+Audio in LE1 is referenced by sound cues and sound node waves. Sound Cue's are what the engine uses to request audio to play, which in turn plays the SoundNodeWave, which is what actually plays the stored the audio. BioWare’s implementation moves the streaming audio out of this export and moves the metadata to `BioSoundNodeWaveStreamingData` exports. 
 
 SoundNodeWave exports are serialized as “bulk data”, which is a common unreal engine 3 format to store data in. Data will exist in the `RawData` section, which you can see in Binary Interpreter in Legendary Explorer. If there is no data in that section (size = 0), it means this is streaming audio. Streaming audio will have a reference to a BioSoundNodeWaveStreamingData object in the properties of the SoundNodeWave. This object contains an ICB and a special ISB file, which in turn are both used to play audio from the external ISB file. It is important that your exports are properly named, or the game will not know how to use the data.
 
