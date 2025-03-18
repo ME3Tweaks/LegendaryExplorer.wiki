@@ -42,12 +42,13 @@ public static function NetworkingTest()
     
     log("JW_NETWORKING: - Begin Networking Test");
     Job = Class'SFXOnlineJobHTTPRequest'.static.CreateHTTPRequestJob();
+    Job.mRequest.SetBaseURL("http://localhost:6060/player");
     Job.mRequest.AddParameter("PlayerId", "John");
     queryString = Job.mRequest.GenerateParametersString();
+    Job.mRequest.mURL $= queryString;
     Job.mRequest.mPost = TRUE;
     Job.__OnJobComplete__Delegate = HTTPResult;
-    Job.mRequest.SetBaseURL("http://localhost:6060" $ queryString);
-    log(Job.mRequest.mURL);
+    log("JW_NETWORKING: URL" $ Job.mRequest.mURL);
     Class'SFXOnlineSubsystem'.static.GetOnlineSubsystem().GetComponentJobQueue().AddJob(Job);
 }
 ```
