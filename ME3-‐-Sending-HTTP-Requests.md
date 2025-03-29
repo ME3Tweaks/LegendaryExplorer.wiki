@@ -2,7 +2,7 @@ Mass Effect 3 allows for sending HTTP requests through the **SFXOnlineSubsystem*
 
 Below code shows an example class which sends a GET request to a local Node.JS Server.
 
-```
+```cpp
 Class NetworkingManager;
 
 public static function NetworkingTest()
@@ -33,7 +33,7 @@ public static function log(string Message)
 
 In the above example I am setting the request parameter directly in the request string. However we can also use the **AddParameter** function in conjunction with **GenerateParametersString** on the **SFXOnlineHTTPRequest** class, like so.
 
-```
+```cpp
 public static function NetworkingTest()
 {
     local SFXOnlineJobHTTPRequest Job;
