@@ -189,3 +189,8 @@ What this is saying is that your mesh has no rig/skeleton/armature and likely no
 
 ![](https://i.imgur.com/Mj2BCSS.png)
 <br>[Figure 16](https://i.imgur.com/Mj2BCSS.png)
+
+### Reasons your mesh might crash UDK
+
+* Exported mesh from blender with the armature hidden
+* Parts of the mesh are missing weights.
