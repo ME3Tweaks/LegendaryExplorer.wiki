@@ -9,10 +9,10 @@ Please be aware that while this method is more reliable than simply using a bank
 **Required**: 
 
 * Legendary Explorer
-* Tajfun's Wwise Bank ID Change tool, which can be downloaded here: [https://github.com/Tajfun403/WwiseBankIDChange](https://github.com/Tajfun403/WwiseBankIDChange)
-* Willingness to hex edit stuff. So much stuff.
+* Tajfun's Wwise Bank ID Change tool, which can be downloaded here: [https://github.com/Tajfun403/WwiseBankIDChange](https://github.com/Tajfun403/WwiseBankIDChange) [No longer needed for conversations, still needed for other audio banks]
+* Willingness to hex edit stuff. So much stuff. [No longer needed for conversations, still needed for other audio banks]
 
-# Clean and rename a conversation in the Package Editor
+# Clean and rename a conversation in the Package Editor [ONLY works for Conversations]
 
 First we will prepare our "donor conversation" for use. This is not a detailed tutorial on adding new dialogue or on basic operations with LEX - please see [this tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) for more detailed discussion of adding lines to conversations via a "donor conversation". 
 
@@ -55,13 +55,17 @@ You will now have a clean conversation that has been partially renamed. See *Fig
 
 As you can see I have renamed this to `test_mod_conversation` and the conversation name has been replaced in all relevant exports. The name of the Wwisebank has also been changed, and this includes the ID in hex, inside the bank. 
 
-Unfortunately this does *not* include the unique IDs of the WwiseEvents or the WwiseStreams, which much be updated in *both* the exports *and* in the hex inside the bank itself. It also doesn't include the unique IDs of other internal bank items. 
+Previous versions of this tutorial warned that there were limitations to this experiment that required further hex editing. Fortunately the experiment will now fully rename the internal IDs within the WwiseBank and you have now successfully renamed your conversation for reuse. However, this experiment only works on conversations.  
 
-# Update IDs within the WwiseBank using Tajfun's tool
+# Update IDs within a WwiseBank using Tajfun's tool [Non-Conversation Audio]
 
-We will now use Tajfun's WwiseBank ID tool to update the unique IDs within the WwiseBank itself (with the exception of WwiseStreams). 
+The Clean BioConversation experiment only works with conversations. To clean and reuse other audio banks (such as weapon sound effects, ambient audio etc) you will still need to clone your "donor bank" across with references (as outlined above). You will also need to manually rename the exports for the audio banks and any WwiseEvents or WwiseStreams within the package editor. 
 
-This broadly follows the instructions given on the github page but not entirely. The tool was originally designed to work with banks for weapon audio, where the audio is held within the bank itself. With dialogue, the audio is held in an external cache. This is why the tool does not update WwiseStreams, and why we must take additional steps. 
+However, renaming the exports in the package editor does **not** rename the IDs within the WwiseBank and will **not** make your bank unique for reuse. 
+
+To do that, we need to use Tajfun's WwiseBank ID tool to update the unique IDs within the WwiseBank itself (it does not include WwiseStreams; not all banks have WwiseStreams, some only have embedded audio). 
+
+This broadly follows the instructions given on the github page but not entirely. 
 
 Firstly, right click on the WwiseBank for the conversation, and choose Export... --> Binary Data Only. 
 
@@ -106,9 +110,9 @@ Then click Save Hex Changes at the top of the pane.
 
 Repeat this for every WwiseEvent. 
 
-# Rename WwiseStreams Manually
+# Rename WwiseStreams Manually [Non-Conversation Audio]
 
-Finally, we must rename all the WwiseStreams. These have had their plaintext names updated by the experiment to clean the conversation. But their IDs have not been updated and we must do this, both in the exports in the package editor *and* within the WwiseBank. 
+The next step is to rename all the WwiseStreams (if they are present). You should have already updated their plain text names in the package editor. But their IDs have not been updated and we must do this, both in the exports in the package editor *and* within the WwiseBank. 
 
 Right-click on the WwiseBank and choose Open in WwiseEditor. Keep both the Package Editor and WwiseEditor open. You will be making changes in both. 
 
@@ -146,6 +150,6 @@ Repeat this process for every WwiseStream.
 
 # Copy from the Temporary Package File
 
-Your conversation is now fully renamed! You should now be able to copy it - again with references! - from your temporary workspace to your target location, and the trashed exports will not travel with it. It is now ready to be used as a resource or donor conversation. 
+Your conversation/audio bank is now fully renamed! You should now be able to copy it - again with references! - from your temporary workspace to your target location, and the trashed exports will not travel with it. It is now ready to be used as a resource or donor conversation. 
 
 The WwiseStreams have filters applied by the bank - so you can now replace the WwiseStreams using Sound Explorer, but the bank filters (such as dynamically adding a helmet filter) will persist into the new lines. 
