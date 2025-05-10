@@ -1,5 +1,3 @@
-# **An Overview of ME3Explorer 5.0’s Dialogue Editor**
-
 This is a basic overview of the Dialogue Editor, and is based on editing dialogue within ME3. The other games should follow similar principles, though variations may exist (with ME1 being the most structurally different).
 
 English language conversations are usually stored in files with filenames that end in `LOC_INT` (localisation international). Other languages are stored in filenames with corresponding acronyms – `LOC_FRA` for French, `LOC_DEU` for German, etc. 
