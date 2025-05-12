@@ -1,4 +1,4 @@
-**THIS TUTORIAL IS DEPRECATED. While the methods described below will still work, there are easier alternatives. Startup files can now be generated as part of a DLC Starter Kit. Conditionals can now be added more easily than the method discussed below due to script editor improvements.** 
+**THIS TUTORIAL IS DEPRECATED. While the methods described below will still work, there are easier alternatives. Startup files can now be generated as part of a DLC Starter Kit, including stubs for plot data. Conditionals can now be added more easily than the method discussed below due to script editor improvements. They can be added directly into the BioAutoConditionals class via script editor. Copy the format in any other vanilla startup's BioAutoConditionals class to add new conditionals to your automatically generated Startup file.** 
 
 # **Creating Startup Files and Adding Custom Conditionals for  ME2 Mods**
 
