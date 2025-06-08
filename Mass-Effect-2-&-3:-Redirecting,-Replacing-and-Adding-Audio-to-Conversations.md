@@ -36,7 +36,7 @@ By copying the vanilla naming conventions for both WwiseStreams and WwiseEvents 
 
 ### **OPTION 1B: RENAMING AN EXISTING CONVERSATION (INCLUDING AUDIO BANK)**
 
-Here is a tutorial on [fully renaming an existing conversation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Fully-Renaming-a-Wwisebank-for-re%E2%80%90use-in-dialogue-modding-%5BLE2-LE3%5D) so that it can be safely reused. After fully renaming the conversation, all its lines may be replaced with new lines, with no risk of overwriting anything original.
+Here is a tutorial on [fully renaming an existing conversation](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Fully-Renaming-a-Wwisebank-for-safe-re%E2%80%90use-%5BLE2-LE3%5D) so that it can be safely reused. After fully renaming the conversation, all its lines may be replaced with new lines, with no risk of overwriting anything original.
 
 ### **WHICH OPTION TO USE**
 
