@@ -14,7 +14,7 @@ Please be aware that while this method is more reliable than simply using a bank
 
 # Clean and rename a conversation in the Package Editor [ONLY works for Conversations]
 
-First we will prepare our "donor conversation" for use. This is not a detailed tutorial on adding new dialogue or on basic operations with LEX - please see [this tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) for more detailed discussion of adding lines to conversations via a "donor conversation". 
+First we will prepare our "donor conversation" for use. This is not a detailed tutorial on adding new dialogue or on basic operations with LEX - please see [this tutorial](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-2-&-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) for more detailed discussion of adding lines to conversations via a "donor conversation". 
 
 This process will result in a lot of trashed exports and so it is best to create a temporary package file to clean and prepare the conversation. 
 
