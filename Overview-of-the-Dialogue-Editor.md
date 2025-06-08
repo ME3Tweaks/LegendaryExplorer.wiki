@@ -244,13 +244,13 @@ If you add a completely new string, you will need to pick a unique number, and s
 
 ## **EDITING AUDIO**
 
-Audio editing of any kind is extremely limited in both ME1 (2008) and LE1 (2021). It uses different middleware and is beyond the scope of this guide.
+Audio editing is beyond the scope of this tutorial. 
 
-It is not possible to add new audio or overwrite existing audio within ME2 (2010). The only option, therefore, is to redirect existing audio within the game. 
+It is not possible to add new audio to ME2 (2010) and we can only redirect existing audio. 
 
-It is extremely difficult, if not impossible to add new audio to LE2 (2021), ME3 (2012) and (LE3) (2021) conversations, but it is possible to overwrite audio. It is also possible to clone audio, then overwrite it, to add "new" audio for practical purposes. 
+ME1 (2007) and LE1 (2021) use a different audio middleware to the other games and while we now have access to tools to add audio, I'm not aware of any tutorials that cover this. 
 
-This process involves using a hack to pipe dialogue from Conversation A into Conversation B. It is lengthy and complex and, you guessed it, beyond the scope of this tutorial. See below for a different tutorial! 
+A tutorial linked below details how to add new audio to ME3 (2012), LE2 and LE3 (2021). 
 
 ## **OTHER USEFUL TUTORIALS**
 Here are a few other tutorials that might help you with dialogue editing. 
