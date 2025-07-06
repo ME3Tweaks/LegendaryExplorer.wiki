@@ -9,6 +9,7 @@ The Mass Effect trilogy uses a system called Morph Targets on top of base head m
 * basic 3d modeling knowledge
 
 ## Background
+### Morph Targets
 This section is not necessary, just helps you understand better what you are working with. 
 So, what exactly is a morph target or a MorphTargetSet? Let's look at an example to see. I will show examples from LE1 in the file BIOG_HMF_HED_PROMorph_R, which has a MorphTargetSet at the top of the file in export 2383. There are two properties on this export: a list of targets (under the export in the tree) and a base skeletal mesh. The targets are the morph targets that can be applied to that base head. They don't make any sense without a base head, as they are just offsets on top of that base head. They also will not work with any other base head, as they rely on the exact vertex order and count. The MorphTargetSet is used by the character creator and was used during the game development/build to generate most NPC's heads. There are MorphTargetSets for humans (male and female), Asari, Turians, Krogan, Salarians, and Batarians. Note that the base heads and animations got reworked between ME2 and ME3, so while things are identical between ME1 and ME2, they are generally different in ME3 and are not compatible with the base head from the other one. They are identical between the original release and Legendary Edition for the corresponding game, though. 
 
@@ -54,10 +55,27 @@ There is one final piece needed to understand morph targets. They can be applied
 
 Now that we know how to work with Morph Targets and the meshes they work on, we can use them to easily make new NPC heads, add new sliders to the character creator (or mods such as AMM LE3 that can work with morph targets), or even make brand new head meshes with new ways to change the shape. 
 
+### Morphable Heads
+This section is also not necessary, but it will help you understand how meshes are stored in Mass Effect and other formats and how that affects what you can do with them, as well as why it was so hard to edit morph targets for so long. Morph targets rely on the exact vertex count and order. If the number of vertices changes, or the order changes, the morph targets will no longer apply how you want them to. The issue is that the ways we had to export and import meshes both messed up the vertex count and order. This has been rectified by recently added LEX experiments that can export and import psk files without messing up vertex count and order. Luckily, the Blender psk pipeline maintains vertex count and order as long as you follow a few rules. 
+
+To understand why the previous workflow messed up the count and order, let's look at the example of a simple UV mapped cube. If you create this in Blender, it will have 8 vertices and 6 square faces, as you would expect. But if you exported this as psk and then imported it into Mass Effect using UDK, it would import with 12 faces and 14 vertices. If you export using UModel and put it back into blender, it will have 12 faces and 8 vertices again. Obviously if you are relying on exact vertex count and order, it is unacceptable for the count to change between 8 and 14 seemingly randomly, and it was exactly this behavior that prevented us from working with morph targets. Heads, when exported, would have a different number and order of vertices than they did in game, and again when imported back in. 
+
+This discrepancy has to do with what data is stored on vertices and how, and how programs attempt to translate between these different systems. 
+
+In Blender, a vertex has a position in space and nothing else. There are also what are called edge loops, which have a material index, a UV coordinate, and a vertex index. There can be zero or more edge loops per vertex. Each face has an edge loop per corner, which will be shared with adjacent faces if possible. It is not possible to share wedges if the material or UV coordinate do not match, so there will be 2+ wedges per vertex anywhere there is a material or UV seam. 
+
+The psk format stored things similarly, but it calls edge loops weighted edges, or wedges. Also, it enforces that all faces are triangles specifically, whereas Blender allows for more sides. Due to the default and logical UV mapping of a cube introducing UV seams, a cube will have 8 vertices and 14 edge loops/wedges within Blender or a psk file. Each square face in Blender will be converted to two triangles, leading to the face count difference. 
+
+The big problem arises when you look at how vertices are stored within ME games. There is no concept of edge loops/wedges. Just vertices that have exactly one position and UV Coordinate each. The material is stored on the triangle, not the vertices. So any time there is a UV seam, all of those vertices are duplicated on either side with the same coordinate but different UV coordinates. This leads to a vertex count as high as (or higher than) the wedge count in the other systems. 
+
+The problem is that UModel, when we export a mesh, combines these duplicated vertices across UV/material seams, messing up the count and order. UDK, when we reimport it, has to redo the duplication of vertices across UV/material seams, and it does so a bit differently than UModel. This is fine for meshes where the vertex count/order doesn't matter, but the morph target sets have those duplicated vertices and exact order built into them, and will not work if that count or order changes. 
+
+The solution to this is to export from LEX without making any attempt to de-duplicate vertices, then carefully avoid editing the mesh in any ways that change the vertex count or order, then import maintaining that count and order. This is exactly what the relatively new experiments do, which allows us to actually work with head meshes that have morph targets without breaking said morph targets. 
+
 ## How to import and visualize morph targets in Blender
 You will first need to find a MorphTargetSet object in Package Editor. You can do this using Asset Database. You can also find all MorphTargetSets from the game compiled [here](https://drive.google.com/drive/folders/19aTkDfFy-cwSYsSpzQxyc79BoZZ-HXZI). This includes ones pulled from OT1, where they shipped a ton of assets that were not used in the final build, along with some kindly provided to us for LE3. LE2 uses the exact same morph targets as LE1, and Legendary Edition uses the same ones as the original releases (with some very minor fixes for eye clipping, I think). Note that ME1/2 morphs and ME3 morphs are not compatible. 
 
-Once you have found and selected a MorphTargetSet in Package Editor, open the experiments menu, over over "Squid's new and exciting ways to break stuff" and then select "Export selected item as pskx/psa". It will prompt you for where to save the output files. It will create three files: a pskx containing all of the base head information and the vertex offsets of each morph target, a psa file containing the bone offsets of each morph target as a single frame animation, and a config file telling it how to import those animations correctly. All will share the same name as whatever you tell it to save as, just with different extensions. 
+Once you have found and selected a MorphTargetSet in Package Editor, open the experiments menu, hover over "Squid's new and exciting ways to break stuff" and then select "Export selected item as pskx/psa". It will prompt you for where to save the output files. It will create three files: a pskx containing all of the base head information and the vertex offsets of each morph target, a psa file containing the bone offsets of each morph target as a single frame animation, and a config file telling it how to import those animations correctly. All will share the same name as whatever you tell it to save as, just with different extensions. 
 
 open Blender and either drag/drop the pskx file onto the 3d viewport or select File > Import > unreal PSK. I recommend leaving the import options as the default, as shown below. The "Shape Keys" and "Import Skeleton" boxes must be checked. 
 
@@ -122,15 +140,25 @@ Press the "run script" button.
 
 It's not essential to understand what the script does, so skip this paragraph if you want. This script should create a driver between each shape key value and the corresponding animation track's animated influence track. It also changes each animation track to be additive, rather than replace other tracks. It will clean up the animated influence keyframe that is automatically created so that the driver actually works. It unmutes each track so that they actually apply animations. It locks the track because there is no reason to be editing it after this. 
 
-What this means is that when you change the shape key value to 0.5, it will also apply the bone offsets with the same name with an influence of 0.5, which should match the in game behavior. Note that you need to have animations playing (spacebar is the default keybind) or change frames to see the bone influences change. 
+What this means is that when you change the shape key value to 0.5, it will also apply the bone offsets with the same name with an influence of 0.5, which should match the in game behavior. Note that you need to have animations playing (spacebar is the default keybind) or change frames to see the bone offsets change after changing a shape key value. 
 
-I also recommend that you apply the following settings on the armature modifier of the mesh: "On Cage" and "Edit Mode" shown underlined in red. These are not enabled by default, but will be very helpful for this use case. 
+I also recommend that you apply the following settings on the armature modifier of the mesh: "On Cage" and "Edit Mode" shown underlined in red. These are not enabled by default, but will be very helpful for editing while seeing the bone offsets applied. 
 
 ![image](https://github.com/user-attachments/assets/0e638c7c-2d49-4fa0-bc45-c9a65c60a484)
 
-Now, you finally have everything imported and linked up and ready to visualize. Select the mesh (not the armature), go to the "data" tab (looks like a triangle with squares on each vertex, by default on the left side of the lower right screen area), and find shape keys. select a shape key, make sure animations are playing so the bone offsets apply, and change the value and you should see the shape of the face update. congratulations, you can now visualize what morph targets look like and you are set up to start editing them!
+Now, you finally have everything imported and linked up and ready to visualize. Select the mesh (not the armature), go to the "data" tab (looks like a triangle with squares on each vertex, by default on the left side of the lower right screen area), and find shape keys. select a shape key, make sure animations are playing so the bone offsets apply, and change the value and you should see the shape of the face update. Congratulations, you can now visualize what morph targets look like and you are set up to start editing them!
 
 ## Editing Morph Targets
+You can edit both the vertex offsets and the bone offsets of a morph target in Blender with accurate visualizations, as well as adding new ones. I'll walk you through how to do these things and get it back into LEX. First, though a note about what you cannot do:
+
+You cannot edit anything about the vertices other than position. No adding or removing vertices. No modifiers that create new vertices, such as subdividing. No splitting faces away from their neighbors, as this implicitly creates new vertices as it duplicates on either side. No merging vertices by distance, as this combines vertices with the same (or similar) positions, therefore removing some. You can only move vertices. 
+
+As for bones, you can only translate them. No rotations can be added to a morph target. 
+
+If you are editing the head rather than the morph targets, there are a couple more things you can do without breaking morph targets. You can technically add or remove triangles (using the existing vertices only) although there is very little reason to do so. You can change the skeleton freely, adding bones or changing their base positions including rotations. You can change the materials or add new ones as long as you don't introduce new material seams. So adding separate materials per eye is fine, or putting the inner mouth portion of the scalp material on a separate material are fine, but splitting the face or scalp material down the middle would not be allowed. 
+
+All that aside, let's edit an existing morph target. 
+
 TBD
 
 
