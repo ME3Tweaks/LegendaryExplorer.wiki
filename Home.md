@@ -59,7 +59,7 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 * [*intermediate*] [Adding your assets to the Store](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-assets-to-the-Store-in-LE3) (Package Editor, Coalesced, ME3Tweaks Mod Manager)
 * [*advanced*] [Adding Hair to the Character Creator](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3-Tutorial:--Adding-Hair-to-the-Character-Creator) (Package Editor, Mesh Explorer)
 * [*advanced*] [Adding a Datapad and Message](https://github.com/ME3Tweaks/ME3Explorer/wiki/Tutorial:-Adding-a-Datapad-and-Message-to-Mass-Effect-3)
-* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/ME3Explorer/wiki/Mass-Effect-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Sound Explorer, Dialogue Editor)
+* [*advanced*] [Redirecting, Replacing and Adding Audio to Conversations](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-2-&-3:-Redirecting,-Replacing-and-Adding-Audio-to-Conversations) (Package Editor, Sound Explorer, Dialogue Editor)
 * [*advanced*] [How to add new outfits for Squad Mates in LE3 & ME3](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-outfits-for-Squad-Mates-in-LE3-&-ME3) (Package Editor, DLC Mod Starter Kit Generator, Text Editor)
 
 # Legendary Explorer Core
