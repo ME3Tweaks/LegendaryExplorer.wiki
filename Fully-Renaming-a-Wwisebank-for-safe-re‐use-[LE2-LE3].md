@@ -50,7 +50,7 @@ Next it will ask if you want to update the IDs of the WWiseBank. Select yes (for
 
 It will ask if you want to discard unneeded objects. This will clear the dialogue nodes of animation data, lighting tracks, prop information, sound effects, etc. If you only want to keep the conversation as a place to store audio lines in order to get access to specific audio filters, then choose "yes". If you're working on a project where it would be better to keep this data, then don't. You know your project!
 
-You will now have a clean conversation that has been partially renamed. See *Figure 4*. 
+You will now have a clean conversation that has been fully (LE3) or partially (LE2) renamed. See *Figure 4*. 
 
 ![renametut4](https://github.com/ME3Tweaks/LegendaryExplorer/assets/76075258/f0ccda4a-a31b-4ff9-aa92-0fbf803daa73)
 *Figure 4*
@@ -65,7 +65,7 @@ The Clean BioConversation experiment only works with conversations. To clean and
 However, renaming the exports in the package editor does **not** rename the IDs within the WwiseBank and will **not** make your bank unique for reuse. 
 
 ***
->_There is currently a bug in the Clean BioConversation experiment that also means this step does not work for LE2 Conversation, so currently it must also be done manually for those. If you are here because you are editing an LE2 conversation, this is the point at which you need to jump in!_
+>_There is currently a bug in the Clean BioConversation experiment that also means internal renaming step does not work reliably for LE2 conversations. If you are here because you are editing an LE2 conversation, this is the point at which you need to jump back in!_
 ***
 
 To do that, we need to use Tajfun's WwiseBank ID tool to update the unique IDs within the WwiseBank itself (it does not include WwiseStreams; not all banks have WwiseStreams, some only have embedded audio). 
