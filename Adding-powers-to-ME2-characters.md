@@ -1,5 +1,5 @@
 <h1 class="page_title">Adding powers to ME2 characters</h1>
-<p class="centered">By Tajfun403</p>
+Please note, this guide is <b>widely</b> outdated as of this moment. For adding new powers to your character in the Mass Effect 2 remaster, use the <a href= "https://www.nexusmods.com/masseffectlegendaryedition/mods/664">Bonus Bonus Powers</a> mod.<br/><br/><br/>
 
 <p>This guide will show you how to add any new power to your current ME2 character. It allows you to, essentially, build a custom class with everything you want. The powers you chose will stay with you for whole playthrough - you can normally rank them up without loosing the progress. </p>
 <p>Here are the tools you will need to follow the guide:</p>
