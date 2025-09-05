@@ -43,18 +43,9 @@ A box will pop up that says "Set new string ID".  You can choose the number you 
 
 Figure 5
 
-These need to be unique to add a new email.  The string IDs are referenced in the `EmailMergeInfo.emm` file, and are used to tell the game what email to load.  If you have the same string ID as another email, yours might not show, or it might overwrite the other one.
+These need to be unique to add a new email.  The string IDs are referenced in the `EmailMergeInfo.emm` file, and are used to tell the game what email to load.  If you have the same string ID as another mod, your TLK string might not show, or it might overwrite the other one.
 
-I highly recommend checking the mod pages of other email mods to see which TLK String IDs they use in their mods.  
-
-Known string IDs in use as of 12/29/23:
-* 5300-5302
-* 5300123-5300128
-* 226221
-* 392073
-* 36629886-36629951
-* 2634759 - 2634984
-* 5931300-5931411
+Bioware's TLK range ends at around 900,000 for LE3 and approximately 300,000 for LE2.  It's recommended that your strings start above these numbers to ensure no vanilla TLK strings are overwritten.
 
 I recommend using numbers that are sequential to make it easier to keep them straight.  Personally, I do mod number+123, mod number+124, etc.  Once you've typed in your new string ID, click OK
 
