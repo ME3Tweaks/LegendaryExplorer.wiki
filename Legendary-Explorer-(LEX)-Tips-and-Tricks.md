@@ -1,5 +1,5 @@
 # Package Editor 
-* Hold shift to move an object into a new package
+* Hold shift to move an object around in the package (such as underneath a folder or another export)
 * Options > Properties > Show Color Wheel for linear constructs makes it so you can select colors rather than relying on inputting RGB values
 
 
