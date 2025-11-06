@@ -372,7 +372,8 @@ Now we want to import our edited/new mesh. So to open Mesh Explorer from within 
 
 Now for importing the mesh over the mesh we are editing, right click on the mesh and click Replace from single LOD from UDK (see image 41)
  - Don't worry if textures look messed up, once we import the mesh they should look correct
- - always use Replace single LOD from UDK for LE2, and in 3 use it if the meshes get issues.
+ - you can use with Replace Mesh from UDK (as of 07. Nov .2025 I advise best to use this instead) 
+ - or Replace single LOD from UDK. If you run into issues see Melting Face Bug section below.
 
 ![](https://i.imgur.com/7fVQZxo.png)
 <br>[Image 41](https://i.imgur.com/7fVQZxo.png)
@@ -381,26 +382,18 @@ Now if I was to load the game to this scene, the mesh due to having a unique nam
 
 ### Melting Face Bug
 
-This bug in LE2 happens to multiple characters including non squadmates, so if you ever run into it and you will know if you do. This is why I advise to test your mesh edits in both cutscenes and when first entering a place, or when they are idle. Such as Miranda at her desk or Garrus doing his calibrating.
+This bug in all 3 games and happens to multiple characters including non squadmates, so if you ever run into it and you will know if you do. This is why I advise to test your mesh edits in both cutscenes and when first entering a place, or when they are idle. Such as Miranda at her desk or Garrus doing his calibrating.
 
 For characters such as Jack, Garrus, Grunt, Miranda, and some others part of their face mesh will look like its stretching or melting. Some more were discovered as initially we believed it was just Garrus and Miranda, then someone experienced it with Grunt and then with Jack. So I am sure others will run into it as well, this is why its good to be aware of this bug if you plan to make character mods that edit their meshes.
 
 ![](https://i.imgur.com/jk3zzea.png)
 [Melting Face Bug Image Link ](https://i.imgur.com/jk3zzea.png)
 
-If you run into this bug, thankfully there is an easy fix. May take some time depending on amount of Packages you needed to edit, but if you already fixed this as I am telling you, then you should be fine. As I am bringing this up before you even import your head mesh.
+If you run into this bug, thankfully there is an easy fix. May take some time depending on amount of Packages you need to edit.
 
-The fix is Export the Body Mesh as Export Mesh as UDK.
+The fix for LE2 is explained nicely [here](https://www.nexusmods.com/masseffectlegendaryedition/articles/178) by beccatoria
 
-Then we import the same body mesh with Replace single LOD from UDK and then import our head mesh the same way. This will fix the melting bug. 
-
-So recap;
-
-1. Export Body Mesh as Export Mesh as UDK
-2. Import Body Mesh as Replace single LOD from UDK
-3. Import Head Mesh as Replace single LOD from UDK
-
-Now you should not have the melting face bug.
+For Le1 you want to add the m_nMinAutoLODLevel property in the BioPawnChallengeScaledType and set it to 0 if it isn't already.
 
 If you were planning on just editing the head mesh you are now finished, and if you haven't already please read [Mounts, Patching, Moddesc oh my](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mounts,-Patching-and-Moddesc-oh-my) that I link again now, but also linked at the beginning of the tutorial.
 
