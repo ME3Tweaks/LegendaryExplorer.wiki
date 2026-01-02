@@ -527,7 +527,7 @@ There are multiple ways they're packed in Mass Effect, and multiple ways to read
 
 * The **Scalar**, **Vector**, and **Texture** parameters a material uses are listed in the material’s `Expressions` array property. 
 
-*To view a parameter name, click the corresponding expression in the material and check its `ParameterName`.
+* To view a parameter name, click the corresponding expression in the material and check its `ParameterName`.
 
 Choosing the right Master Material depends on its intended purpose. For example, a visor material wouldn’t be suitable for clothing, but it could work for a glass necklace.
 
@@ -828,42 +828,96 @@ Below are examples of how **Specular**, **Roughness**, **Metallic**, and **Phong
 
 Multi-value parameters, usually RGBA (represented as `255,255,255,1`). They are most often used for colours, tints, or multi-channel values like colour masks or emissive colour.
 
-* `QRN_ARM_ALL_Emis_Colour_Vector`: Colour of the emission.
-
-* `Phong_Spec_Color`: Colour of the sheen.
-
-* `Spec_Color`: Colour of shine - the change is very weak.
-
+* `QRN_ARM_ALL_Emis_Colour_Vector`: Colour of the emission. <br>
+* `Phong_Spec_Color`: Colour of the sheen. <br>
+* `Spec_Color`: Colour of shine - the change is very weak. <br>
 * `cune_map_tint`: Tint shift for the cube map. The typo is in the game.
 
 ### Scalar Parametres
 
 Single numeric values (floats). They are typically used to control intensity or strength, such as roughness, metallic amount, emissive power, opacity, or blend factors.
 
-* `QRN_Talk_Scalar`: Controls the intensity of the Quarian speaker emission (blue channel of spec stack texture). This effect works with FaceFX and needs to be left 0 unless it's for a quarian.
-
-* `None`: Controls the intensity of emission (alpha channel of diffuse texture).
-
-* `Phong_Spwr`: Clamps Phong strength. Higher values make the sheen more localised(example image: Velvet); lower values spread it out (example image: Silk).
-
-* `Spec_Add`: Adjusts overall specular intensity. Since it affects the entire texture, it’s recommended to leave this at default and modify specular strength in the texture instead.
-
-* `Spec_Pwr`: Clamps specular strength. Higher values concentrate shine in folds; lower values spread it more evenly.
-
-* `cube_map_intensity`: Controls reflection intensity on metallic parts.
-
-* `fresnel_clamp_value`: Fresnel clamp for edge highlights ((fake back-lighting). Lower values make edge shine spread out more.
+* `QRN_Talk_Scalar`: Controls the intensity of the Quarian speaker emission (blue channel of spec stack texture). This effect works with FaceFX and needs to be left 0 unless it's for a quarian. <br>
+* `None`: Controls the intensity of emission (alpha channel of diffuse texture). <br>
+* `Phong_Spwr`: Clamps Phong strength. Higher values make the sheen more localised(example image: Velvet); lower values spread it out (example image: Silk). <br>
+* `Spec_Add`: Adjusts overall specular intensity. Since it affects the entire texture, it’s recommended to leave this at default and modify specular strength in the texture instead. <br>
+* `Spec_Pwr`: Clamps specular strength. Higher values concentrate shine in folds; lower values spread it more evenly. <br>
+* `cube_map_intensity`: Controls reflection intensity on metallic parts. <br>
+* `fresnel_clamp_value`: Fresnel clamp for edge highlights (fake back-lighting). Lower values make edge shine spread out more.
 
 ### Texture Parameters
 
 Texture slots that accept texture assets. 
 
-* `QRN_ARM_ALL_Norm_Stack`: Normal map
-
-* `QRN_ARM_ALL_Spwr_Stack`: Specular stack
-
-* `QRN_ARM_ALL_Diff_Stack`: Diffuse stack
-
+* `QRN_ARM_ALL_Norm_Stack`: Normal map <br>
+* `QRN_ARM_ALL_Spwr_Stack`: Specular stack <br>
+* `QRN_ARM_ALL_Diff_Stack`: Diffuse stack <br>
 * `CubeMap`: Cube map
 
 > `Phong`: Phong texture is a constant on _this material_. It can't be edited by MaterialInstanceConstant. To use a unique Phong texture for an outfit, you must create a copy of the Master Material and its USER material. For other materials, texture parameters may be editable via overrides.
+
+## Tintable Materials
+
+There are two major tintable Master Materials in **LE2**, each with different capabilities.
+
+* `TNT_ARM_MASTER_MAT` - The primary tintable material. It supports **multiple tint channels**, **stripe overlays**, and **skin masking**. 
+
+* `GTH_TNT_MASTER_MAT` - Supports **RGB diffuse**, **emission**, and **stripe overlays**, but is limited to a **single tint channel** and **does not support skin masking**.
+
+In this case, I don't have RGB diffuse so I will choose `TNT_ARM_MASTER_MAT`. If you have RGB diffuse and only need one tint channel you can use `GTH_TNT_MASTER_MAT`.
+
+* Its textures are packed as follows:
+
+**Diff:** Red=Diffuse, Green=Specular, Blue=Toughness, Alpha=Skin Mask <br>
+**Norm:** RGB=Normal, Alpha:N/A <br>
+**Tint:** Red=Tint Mask 1, Green=Tint Mask 2, Blue=Tint Mask 3, Alpha=Tint Mask 4
+**Stripe:** Red=Stripe Mask 1, Green=Stripe Mask 2, Blue=Stripe Mask 3, Alpha=Metal
+
+`TNT_ARM_MASTER_MAT` has following parameters:
+
+**Scalar Parameters**
+       
+* `TNT_Desaturation_Scalar`: Amplifies desaturation. <br>
+* `TNT_Spec_Control`: Specular strength. <br>
+* `CubeMap_Intensity_Scalar`: Cube map intensity.
+
+**Vector Parameters**
+
+* `TNT_Param_01`: Which channel of the tint mask the first colour will pull from (i.e. 255,0,0,0 will apply the mask packed in Red channel). <br>
+* `TNT_Colour_01`: Colour of the area masked by `TNT_Param_01`. <br>
+* `TNT_Param_02`: Which channel of the tint mask the second colour will pull from. <br>
+* `TNT_Colour_02`: Colour of the area masked by `TNT_Param_02`. <br>
+* `TNT_Param_03`: Which channel of the tint mask the second colour will pull from. <br>
+* `TNT_Colour_03`: Colour of the area masked by `TNT_Param_03`. <br>
+* `TNT_Colour_04`: Colour of the area masked by tint mask's alpha channel. <br>
+* `TNT_Param_Stripe`: Which channel of the stripe mask will be used. <br>
+* `TNT_Stripe_Colour`: Colour of the area masked by `TNT_Param_Stripe`. <br>
+* `TNT_Base_Spec`: Specular shine colour. <br>
+* `SkinTone`: Skin tone colour, remove it from your material override for engine-defined values to apply. <br>
+* `SkinLightScattering`: Under glow of the skin tone, remove it from your material override for engine-defined values to apply.
+
+**Texture Parameters**
+
+* `TNT_Stripe`: Stripe mask texture. <br>
+* `TNT_Diff_Stack`: Diffuse stack texture. <br>
+* `TNT_Tint_Stack`: Tint mask texture. <br>
+* `CubeMap`: Cube map. <br>
+* `TNT_Norm_Stack`: Normal map texture.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/71cc09c0-98dd-4d9b-98b4-07325b418388" width="48%" />
+  <img src="https://github.com/user-attachments/assets/63aeec65-3d64-4dff-90f9-07e9e3ff359c" width="48%" />
+</p>
+
+> Tint is multiplied over the diffuse, and stripe is always applied on top of the tint.
+
+# Get Jiggy With It!
+
+Some materials have special effects that can be used for more advanced setups, these materials won't have diffuse, spec, roughness etc. capabilities and needs the mesh parts to be seperated for use. 
+
+What do I mean?
+
+If you look at Avina's material `VI_ARM_NKD_Master_Mat` you'll see that a lot of funky things going on: There a pulsing lights, scrolling text and transparent surfaces. These can be edited and used for your purposes.
+
+There's a list of some materials in LE2 that can be used with Skeletal Meshes and have special effects: `VI_ARM_NKD_Master_Mat` `DataPadScreen_TEMP_VFX_Mat` `Visor_Hologram` `Visor_Alt_Hologram`
+
