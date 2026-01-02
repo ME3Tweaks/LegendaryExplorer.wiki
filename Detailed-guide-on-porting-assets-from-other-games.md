@@ -1,6 +1,6 @@
 # Introduction 
 
-This is not a Steb-by-Step beginner's tutorial, I will try to keep the language concise regarding the steps we'll follow in hopes that people will know what to search for if they find themselves confused by certain functionalities. This guide assumes you already have some familiarity with the tools, and have followed the steps outlined in the two articles below. It will **not** cover adding assets into the game itself:
+This is not a Step-by-Step beginner's tutorial, I will try to keep the language concise regarding the steps we'll follow in hopes that people will know what to search for if they find themselves confused by certain functionalities. This guide assumes you already have some familiarity with the tools, and have followed the steps outlined in the two articles below. It will **not** cover adding assets into the game itself:
 
 [A guide for Multiple Material Meshes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-for-Multiple-Material-Meshes) and [Adding your outfit armour for Shepard as a new asset](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset) by padme4000
 
@@ -309,7 +309,7 @@ Different games will store different texture types in different channels, there'
     </td>
     <td align="center" valign="top">
       <img src="https://github.com/user-attachments/assets/389e02b6-7473-4b0c-b68c-a5727a145bbf" width="200"><br><br>
-      A specular map defines how strong and what colour reflections are on a surface. It is commonly used in older or specular-based PBR workflows. Exports from modern games you will likely not find spec maps.
+      A specular map defines how strong and what colour reflections are on a surface. It is commonly used in older or specular-based PBR workflows. In exports from modern games you will likely not find spec maps.
     </td>
   </tr>
 
@@ -471,7 +471,7 @@ You should end up with textures that look like these:
 – <strong>Invert:</strong> Reverses the colors; can also be done in Curves. <br> 
 – <strong>Fac (Factor):</strong> Determines how strongly an effect applies. For example, you can apply AO over Base Colour based on Roughness by connecting the texture to the Fac input. <br>
 – <strong>Separate/Combine Color:</strong> Splits or recombines RGB channels. <br> 
-– <strong>Alpha Straight / Channel-Packed<strong>: Options on the texture node for textures that include alpha channels.
+– <strong>Alpha Straight / Channel-Packed:</strong> Options on the texture node for textures that include alpha channels.
       </p>
     </td>
   </tr>
@@ -511,8 +511,359 @@ You should end up with textures that look like these:
 
 * Mass Effect’s textures tend to be crustier, so adding a slight bloom effect can improve the in-game look.
 
-## Fine-tuning and testing
+# Materials
 
-Below are examples of how **Specular**, **Roughness**, **Metallic**, and **Phong** values simulate different materials in Mass Effect.
+Materials are what tells the engine what to do with all the textures. When we looked at the packed texture images, we saw different maps were stored in separate channels. A material is what reads them.
 
-# to be continued when i wake up
+There are multiple ways they're packed in Mass Effect, and multiple ways to read them to find which works best for your setup. 
+
+## Material setup in Mass Effect
+
+### Master Materials 
+
+**Master Material** is the base material that tells the engine how to render a mesh. 
+
+* In LEX, Master Materials can be identified by `(Material)` next to their name, or by checking the **Metadata** tab; **Class** will be `Engine.Material`. 
+
+* The **Scalar**, **Vector**, and **Texture** parameters a material uses are listed in the material’s `Expressions` array property. 
+
+*To view a parameter name, click the corresponding expression in the material and check its `ParameterName`.
+
+Choosing the right Master Material depends on its intended purpose. For example, a visor material wouldn’t be suitable for clothing, but it could work for a glass necklace.
+
+### Effect Materials 
+
+Each Master Material can have an assigned **USER material**, which is a stack of effects the game plays under specific conditions. 
+
+* Example: When a player uses a biotic effect, it is applied through the USER material linked to its Master Material.
+
+* If a material doesn’t have a USER material, it will remain in its default state.
+
+* USER materials are **pre-compiled** for specific Master Materials and are not interchangeable.
+
+* To find them, search the game’s data for `[materialname]_USER` and ensure the Class is `RvrEffectsMaterialUser`.
+
+### MaterialInstanceConstant (aka Material Overrides) 
+
+A MaterialInstanceConstant is an instance of a Master Material (or its USER stack) that allows you to override specific parameters like colour, texture, or shininess without editing the original.
+
+* They are more efficient because they reuse the Master Material setup.
+
+* Example: Different outfit can use a single Master Material but have multiple texture variants, decals, or tint colours.
+
+* **Note:** They can only override properties defined in the Master Material’s Expressions array.
+
+> Parameters will be expanded on later
+
+## Finding the right material
+
+Suppose we need a material with these features: **RGB Diffuse** (colored diffuse; some tintable materials use grayscale diffuse for paint overlay), **Normal**, **Roughness**, **Metal**, **Specular**, **Phong**, **Emission**, **Skin Mask** (a masked area tinted by the engine’s skin tone parameter; used for exposed hands/arms in outfits)
+
+* Go to **Legendary Explorer** → **Asset Database** → **Materials**, from the **Filter** dropdown → **Filter Materials** → **BoolProperty Filters** → **bUsedWithSkeletalMesh** (this bool does what it says on the tin, we can't use materials that are not set to be used on skeletal meshes on skeletal meshes)
+
+* Ignore the `EffectsMaterials`, try to find something that works on materials named like [ASA/HMM/TUR/QRN/DRL...]_*_MAT 
+
+* If you are not familiar with some common materials that are used in the game, you can instead search from the textures. Look for Spec, Spwr and Spec_Stack textures that seem to have some of the maps you are looking for.
+
+* Let's choose 3 materials and pick apart what they do
+
+**Master Material:** `DRL_THN_LGTa_ALT_MAT`
+
+**MaterialInstanceConstant:** `DRL_THN_LGTa_ALT_MAT_1a`
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>RGB Diffuse ✔️</th>
+    <th>Normal ✔️</th>
+    <th>Roughness ✔️</th>
+    <th>Specular ✔️</th>
+    <th>Metal ✔️</th>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/5f118d17-eda6-4e8b-880a-8da30e88c9d3" width="200"><br>
+      DRL_THN_LGTa_ALT_Diff – RGB Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/1b97bf34-b236-4b6b-916b-39859b8144e6" width="200"><br>
+      DRL_THN_LGTa_ALT_Norm – RGB Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/ba49fb11-0eb8-46a7-bf59-5d9e6f156091" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Green Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/127cc5d1-ff35-49b8-a4c5-8f30681f0c76" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Red Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/a37d98b8-1f40-4503-a27b-0d264d78b89f" width="200"><br>
+      DRL_THN_LGTa_ALT_Diff – Alpha Channel
+    </td>
+  </tr>
+  <tr>
+    <th>Phong ❌</th>
+    <th>Emission ✔️</th>
+    <th>Skin Mask ❌</th>
+    <th>Specular Add ➖</th>
+	<th> </th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/880a6705-0475-4369-b140-44baea62746f" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Alpha Channel
+    </td>
+    <td>N/A</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/127cc5d1-ff35-49b8-a4c5-8f30681f0c76" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Blue Channel
+    </td>
+	<td> </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</table>
+
+<p> </p>
+
+**Master Material:** `TNT_MASTER_MAT_USER`
+
+**MaterialInstanceConstant:** `HMM_ARM_CTHb_MAT_4a`
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+  <tr>
+    <th width="20%">RGB Diffuse ❌</th>
+    <th width="20%">Normal ✔️</th>
+    <th width="20%">Roughness ✔️</th>
+    <th width="20%">Specular ✔</th>
+    <th width="20%">Metal ❌</th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/4ab327b0-6256-4869-885e-57debadeb37a" width="200"><br>
+      ARM_CTHb_Nav_Norm_Stack – RGB Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/006dd390-7bb8-45d5-bd6f-96d030281fde" width="200"><br>
+      ARM_CTHb_Diff – Blue Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/2603e87b-07f5-426a-afe7-7e9f510f3257" width="200"><br>
+      ARM_CTHb_Diff – Green Channel
+    </td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <th>Phong ❌</th>
+    <th>Emission ❌</th>
+    <th>Skin Mask ✔</th>
+    <th>Greyscale Diffuse ➖</th>
+    <th>Tint Mask ➖</th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+	<td>N/A</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/4cedaedc-d8c9-4364-81ef-62957249bc05" width="200"><br>
+      ARM_CTHb_Diff – Alpha Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/cfdd7591-4c4b-41c0-8d42-829ad9ad3ddd" width="200"><br>
+      ARM_CTHb_Diff – Red Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/8c44fc14-f524-4491-b317-fc58db16271c" width="200"><br>
+      ARM_CTHb_Tnt_Mask – RGBA Channel
+    </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</table>
+
+<strong>Master Material:</strong> `QRN_ARM_TLI_MASTER_MAT`
+
+**MaterialInstanceConstant:** `QRN_TLI_LGT_ALT_MAT`
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+  <tr>
+    <th width="20%">RGB Diffuse ✔️</th>
+    <th width="20%">Normal ✔️</th>
+    <th width="20%">Roughness ✔️</th>
+    <th width="20%">Specular ✔</th>
+    <th width="20%">Metal ✔️</th>
+  </tr>
+  <tr>
+    <td>      
+	  <img src="https://github.com/user-attachments/assets/d1a1a9ee-67b7-4f08-9348-92a1d655a776" width="200"><br>
+      PTY_Tali_Bodyb_Diff - RGB Channel
+	</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/6f93a7dc-7d1e-48b0-a392-d693074def4e" width="200"><br>
+      PTY_Tali_Bodyb_Norm - RGB Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/b292fc12-7e4a-4bee-b12f-c95d51831876" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Red Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/123feb96-bdc8-45f4-9533-ddac4c8cf004" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Green Channel
+    </td>
+    <td>      
+	  <img src="https://github.com/user-attachments/assets/42cf3b81-4b7f-4a7c-8eb0-bd1e065f77bd" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Alpha Channel
+	</td>
+  </tr>
+  <tr>
+    <th>Phong ✔️</th>
+    <th>Emission ✔️</th>
+    <th>Skin Mask ❌</th>
+    <th>Speaker Emission ➖</th>
+    <th> </th>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/bf3c9a9a-8fb6-48a0-9281-7bad06da6335" width="200"><br>
+      PTY_Tali_Bodyb_Phong - RGB Channel
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/42dd66c5-8976-4d78-9885-016046946c24" width="200"><br>
+      PTY_Tali_Bodyb_Diff - Alpha Channel
+    </td>
+	<td>N/A</td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/31cd4597-8c46-45a3-8d12-afcb8bee10a6" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Blue Channel
+    </td>
+    <td> </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</table>
+
+> In certain textures you might find blank channels. They might have a utility that's left empty because the asset doesn't need it but to figure out whether they do anything you'd have to test them manually in-game. Some of those might also need proper material overrides to be set in MaterialInstanceConstant to show up. You can check the master material's `Expressions` array to get a better idea, however some of those are left as `None`.
+
+There are no materials in LE2 that has all of these capabilities but the last one seem to have most of it. To make it work, we need to separate the materials in the mesh so the skin part can use seperate material.
+
+<details>
+<summary><em>(Skip this part if you know how to separate mesh materials)</em></summary>
+
+* Open your mesh in Blender.
+
+* In **Edit Mode**, select the area that has (in this example) skin. 
+
+* Go to **Material Properties** tab and click `+` to add a new material (name is irrelevant for UDK).
+
+* With skin area selected, click **Assign**.
+
+* After importing your new mesh to LEX don't forget to add a new material for it on **Binary Interpreter**'s `Materials` array
+
+</details>
+
+* After setting up your mesh and material in your package, repack the textures you have to the appropriate channels for the material you've selected.
+
+* In this tutorial it'll be `QRN_ARM_TLI_MASTER_MAT` which has texture types packed as follows:
+
+**Diff:** RGB=Diffuse, Alpha=Emission <br>
+**Norm:** RGB=Normal, Alpha:N/A <br>
+**Spec:** Red=Roughness, Green=Spec, Blue=Speaker Emission, Alpha=Metallic <br>
+**Phong:** RGB=Phong, Alpha=N/A
+
+Below are examples of how **Specular**, **Roughness**, **Metallic**, and **Phong** values simulate different fabric materials in Mass Effect.
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Leather</strong><br>
+      <img src="https://github.com/user-attachments/assets/190a8128-7599-4a1f-bfbc-59f20117ea9d" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/0049b213-d571-436d-835d-3c9d2561b27b" width="250">
+    </td>
+    <td align="center">
+      <strong>Suede</strong><br>
+      <img src="https://github.com/user-attachments/assets/e5ef99ee-18ef-491e-868c-5b661b659d49" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/d6bf8546-afa6-4146-85df-2aa650a671c1" width="250">
+    </td>
+    <td align="center">
+      <strong>Latex</strong><br>
+      <img src="https://github.com/user-attachments/assets/149644c9-5f81-4733-848d-c0940db992f6" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/0594ffef-fb17-47ee-8d3c-87a570ae4ce9" width="250">
+    </td>
+    <td align="center">
+      <strong>Cotton</strong><br>
+      <img src="https://github.com/user-attachments/assets/58e8db7d-8362-4bc2-8e9d-e91ce9f8c550" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/cdf09d28-3da4-477f-b70a-be7dccb45399" width="250">
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <strong>Velvet</strong><br>
+      <img src="https://github.com/user-attachments/assets/6519aade-e318-436f-a75f-798adac40cf2" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/6cf7ca17-6943-48b6-b068-45455ab23635" width="250">
+    </td>
+    <td align="center">
+      <strong>Silk</strong><br>
+      <img src="https://github.com/user-attachments/assets/c7b0dcb2-b5f3-482b-b178-6d9731952f38" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/bcc05219-0b89-47de-9e39-354bb7dca602" width="250">
+    </td>
+    <td align="center">
+      <strong>Metallic Foil</strong><br>
+      <img src="https://github.com/user-attachments/assets/b4dedcc5-60d2-46dd-a4c7-5d706097ae57" width="250"><br>
+      <img src="https://github.com/user-attachments/assets/438df70d-cfdc-4a9b-9519-9dd651a46968" width="250">
+    </td>
+    <td></td>
+  </tr>
+</table>
+
+## Parameters
+
+`QRN_ARM_TLI_MASTER_MAT` material has the following parameters. Parameter names vary between materials, but overall remain similar enough to understand.
+
+### Vector Parametres
+
+Multi-value parameters, usually RGBA (represented as `255,255,255,1`). They are most often used for colours, tints, or multi-channel values like colour masks or emissive colour.
+
+* `QRN_ARM_ALL_Emis_Colour_Vector`: Colour of the emission.
+
+* `Phong_Spec_Color`: Colour of the sheen.
+
+* `Spec_Color`: Colour of shine - the change is very weak.
+
+* `cune_map_tint`: Tint shift for the cube map. The typo is in the game.
+
+### Scalar Parametres
+
+Single numeric values (floats). They are typically used to control intensity or strength, such as roughness, metallic amount, emissive power, opacity, or blend factors.
+
+* `QRN_Talk_Scalar`: Controls the intensity of the Quarian speaker emission (blue channel of spec stack texture). This effect works with FaceFX and needs to be left 0 unless it's for a quarian.
+
+* `None`: Controls the intensity of emission (alpha channel of diffuse texture).
+
+* `Phong_Spwr`: Clamps Phong strength. Higher values make the sheen more localised(example image: Velvet); lower values spread it out (example image: Silk).
+
+* `Spec_Add`: Adjusts overall specular intensity. Since it affects the entire texture, it’s recommended to leave this at default and modify specular strength in the texture instead.
+
+* `Spec_Pwr`: Clamps specular strength. Higher values concentrate shine in folds; lower values spread it more evenly.
+
+* `cube_map_intensity`: Controls reflection intensity on metallic parts.
+
+* `fresnel_clamp_value`: Fresnel clamp for edge highlights ((fake back-lighting). Lower values make edge shine spread out more.
+
+### Texture Parameters
+
+Texture slots that accept texture assets. 
+
+* `QRN_ARM_ALL_Norm_Stack`: Normal map
+
+* `QRN_ARM_ALL_Spwr_Stack`: Specular stack
+
+* `QRN_ARM_ALL_Diff_Stack`: Diffuse stack
+
+* `CubeMap`: Cube map
+
+> `Phong`: Phong texture is a constant on _this material_. It can't be edited by MaterialInstanceConstant. To use a unique Phong texture for an outfit, you must create a copy of the Master Material and its USER material. For other materials, texture parameters may be editable via overrides.
