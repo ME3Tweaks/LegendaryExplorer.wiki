@@ -77,7 +77,10 @@ Now first before we go editing it, I want to explain each section we have here.
 
 > Id=0,PlotFlag=-1,Type=CustomizableType_Torso
  - ID= should be a unique number so it won't clash with another outfit
- - PlotFlag=-1 should remain -1 unless you plan on users having to buy your outfit from the store
+ - PlotFlag=-1 this means it will auto unlock to both Shepards locker.
+   - If making a mesh for both femshep and Mshep you want to keep the Plot flag as -1
+   - If making a mesh just for Mshep you want to change the Plotflag from -1 to 26000 
+   - If making a mesh just for femshep you want to change the Plotflag from -1 to 66
  - Type=CustomizableType_Torso this just defines it is a torso/fullbody piece
 
 12. So now we have copied the chunk above under [SFXGame.SFXPawn_Player] if we were to edit, save and try our mod it would work, however if we were to add more outfits only one would work. So in order to add more we need to add a + sign in front of our lines.
@@ -184,7 +187,10 @@ bHasBreather=True or bHasBreather=False
  - If false the breather or better known as the radio is not on. If true the breather/radio is on.
 
 PlotFlag=-1 
- - when the PlotFlag is -1 it dictates to the game that the item/outfit should be in the locker as soon as you can access the locker
+ - when the PlotFlag is -1 it dictates to the game that the item/outfit should be in the locker as soon as you can access the locker for both Shepards
+   - If making a mesh for both femshep and Mshep you want to keep the Plot flag as -1
+   - If making a mesh just for Mshep you want to change the Plotflag from -1 to 26000 
+   - If making a mesh just for femshep you want to change the Plotflag from -1 to 66
 
 CasualAppearances
  - This is where Casual Appearances get referenced
