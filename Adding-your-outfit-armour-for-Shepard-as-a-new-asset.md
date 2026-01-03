@@ -1,10 +1,6 @@
 This tutorial is for creating your outfit/armour as a new asset for Shepard rather than a replacement.
 This is more compatible than replacements, currently so is a good way of making new outfits/armours for Shepard.
 
-This shows using the ME3Explorer but this method will work for Lexplorer as well.
-
-Will be updated for Lexplorer images in a few days.
-
 # Preparation for creating your new asset for Shepard
 
 1. You first want to create your DLC with the starter kit in ME3 Tweaks
@@ -17,13 +13,12 @@ Will be updated for Lexplorer images in a few days.
 
 # Creating your new PCC and setting it up ready for your new mesh(es)
 
-1. Open ME3Explorer/Lexplorer (once Lexplorer is released you will be able to use that for LE and OT)
-2. Click on Create Mods and then Package Editor (see Figure 01)
-   - For Lexplorer you can find it under Core Editors
+1. Open Lexplorer
+2. Click on Core Editors tab if it isn't already on it, then click on Package Editor
 
-![](https://i.imgur.com/o40eAr7.png)
+<img width="775" height="630" alt="2026-01-03_16h37_10" src="https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529" />
 
-_[Figure 01](https://i.imgur.com/o40eAr7.png)_
+_[Figure 01](https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529)_
 
 3. This is what it will look like once open. Except if you haven't used it before it won't show recently opened items (see Figure 02)
 
@@ -61,9 +56,9 @@ _[Figure 06](https://i.imgur.com/jcvWjM6.png)_
 
 8. Now we want to open a new window of package editor (see Figure 07)
 
-![](https://i.imgur.com/o40eAr7.png)
+<img width="775" height="630" alt="2026-01-03_16h37_10" src="https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529" />
 
-_[Figure 07](https://i.imgur.com/o40eAr7.png)_
+_[Figure 07](https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529)_
 
 9. Now go to File and then Open (see Figure 08)
 
@@ -350,7 +345,7 @@ So this presumes you know what I am talking about and already have set up a BioG
    - This bit is broken down to the name of your (1) PCC then the name of their (2) link then the name of the (3) model (see Figure 33)
    - bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice
    - PlotFlag=-1 means it is automatically in the locker
-   - PlotFlag=17772 means it is automatically in the locker for Female Shepards only
+   - PlotFlag=17662 means it is automatically in the locker for Female Shepards only
      - so if making an outfit just for a female Shepard use 17772 to have it auto unlocked to the locker
    - PlotFlag=26000 means it is automatically in the locker for Male Shepards only
      - so if making an outfit just for a male Shepard use 26000 to have it auto unlocked to the locker
