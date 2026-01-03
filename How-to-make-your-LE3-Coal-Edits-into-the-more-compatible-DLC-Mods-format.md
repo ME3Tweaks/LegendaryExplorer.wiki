@@ -196,6 +196,9 @@ bHasBreather=True or bHasBreather=False
 
 PlotFlag=-1 
  - when the PlotFlag is -1 it dictates to the game that the item/outfit should be in the locker as soon as you can access the locker
+   - If making a mesh for both femshep and Mshep you want to keep the Plot flag as -1
+   - If making a mesh just for Mshep you want to change the Plotflag from -1 to 26000 
+   - If making a mesh just for femshep you want to change the Plotflag from -1 to 17662
 
 # Little Bit extra information for adding/editing armour/casuals
 
@@ -215,7 +218,7 @@ So the (Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",Female="biog_hmf_a
 Id=140012,Name=711024,Description=711025,PlotFlag=-1,Type=CustomizableType_Torso
  - ID= must be a unique number so for example you wouldn't use 140012 for your mod because it is used in my mod which this example is from. But if you pick a random number it should be hard to end up with the same as someone else's
  - Name, Description I copied from another armour as well, as I noticed when null the game sometimes acted weird
- - PlotFlag=-1 so from out little key above we know this allows Casuals and Armours to auto be in the locker without having to buy them from anywhere
+ - PlotFlag=-1 so from out little key above we know this allows Casuals and Armours to auto be in the locker without having to buy them from anywhere for both Shepards.
 
 Value type="3"
  - as from our key above we know this means this armour is a new addition to the armours available for Shepard
