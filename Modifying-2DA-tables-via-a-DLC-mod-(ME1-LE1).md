@@ -1,11 +1,13 @@
 - [55tumbl](https://www.nexusmods.com/users/57559146), August 2021: original version of the tutorial.
 - [55tumbl](https://www.nexusmods.com/users/57559146), August 2023: tutorial updated to account for new features of Mod Manager.
+- [Mgamerz](https://me3tweaks.com), January 2026: Added notes about Bio2DA merge. Removed references to merge mod usage
 
 [Introduction](#introduction)  
 [STEP 1. Creating a DLC mod including a 2DA package file](#creation)    
 [STEP 2. Implementing our 2DA modifications](#modification)   
-[STEP 3: Informing the game that it has to load our file](#autoload)   
-[Alternative: Modifying 2DA tables via mergemod](#mergemod)    
+STEP 3: Informing the game that it has to load our file
+ - [Legendary Edition: Bio2DA Merge](#bio2damerge)
+ - [Original Trilogy: Autoload](#autoload)
 [Conclusion](#conclusion)  
 
 <a name="introduction"/>
@@ -20,8 +22,13 @@ Figuring out the organisation of the data in those tables might require a little
 
 There are 3 options for making a mod that modifies values in 2DA tables:
 1) Directly editing the values in the 2DA tables in ``Engine.pcc``. This is the easiest way, and it can sometimes be useful for preliminary tests of feasibility, but it is absolutely not a good option for distributing a mod. I would even recommend to avoid this for personal use mods, and to steer away from this as quickly as possible during development. It is indeed very unpractical to install-uninstall.
-2) Fortunately, the game still has a system to incorporate updates of the 2DA tables (row replacements or additions) via DLC files. So we will see here how to take advantage of that system. This is the <ins>preferred option</ins> both in terms of compatibility (it allows different mods to alter the same 2DA table) and user-friendliness (the mod can be installed / uninstalled / temporarily disabled like any DLC mod).
-3) Via a [Merge Mod](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/merge_mods.md), using ``assetupdate`` to replace the export containing the 2DA table. This means completely overwriting one table, which can cause compatibility issues with other mods modifying the same table. This approach is therefore only justified if the mod is meant to completely replace one table instead of modifying or adding certain lines, or if the DLC approach is impossible (which is sometimes the case, as we'll see below). In all other situations, the DLC approach should be preferred.
+>[!CAUTION]
+>(Legendary Edition only) ME3Tweaks Mod Manager will automatically reset 2DA tables that shipped in the original game as part of its Bio2DA Merge feature. Turn this setting off in Mod Manager during prototyping if you decided to use this method. 
+
+2) The games have a system to incorporate updates of the 2DA tables (row replacements or additions) via DLC files. Shipping updates to tables as DLC is more preferable both in terms of compatibility (it allows different mods to alter the same 2DA table) and user-friendliness (the mod can be installed / uninstalled / temporarily disabled like any DLC mod).
+>[!WARNING]
+>(Legendary Edition only) This feature is not fully implemented in LE1 due to changes made in the PS3 port of Mass Effect 1 (2011), which leads to inconsistent results. Use the Bio2DA merge feature in ME3Tweaks Mod Manager instead.
+3) For Legendary Edition, shipping 2DA updates via ME3Tweaks Mod Manager's Bio2DA Merge feature is the preferred method, as it provides flexibility to both the developer and the user and works properly. The files this method use are the same as #2 in this list, but they are referenced differently by the mod.
 
 In this tutorial we will detail and illustrate the process of modifying a 2DA table via a DLC mod, by creating a very simple mod that tells the player where Earth is, and where it isn't. This will hopefully make taking Earth back slightly easier when push will come to shove. In practice, the main steps consist in 1) Creating a DLC mod that includes the necessary 2DA package file, 2) Implementing our modifications in the 2DA table, and 3) Properly informing the game that we wish our new 2DA package file to be taken into account. We will also briefly address the situation where a merge mod may be necessary.
 
@@ -98,11 +105,19 @@ Once this is done, we go back to our 2DA DLC package, and we import the Excel fi
 The last point can become difficult once several mods start modifying the same tables. This is why I very highly recommend to keep a list of the indexes of modified rows, and new rows, for each modified table, and put it somewhere it can easily be accessed by other mod authors. I did this [here](https://www.nexusmods.com/masseffect/articles/6) for my ME1 mods. Maybe a database will be set up at some point in the future.
 
 <br><br>
-<a name="autoload"/>
+
 
 ## **STEP 3: Informing the game that it has to load our file.**
 
-The file ``Autoload.ini`` in our mod directory should contain instructions for the game to properly load the 2DA package files in our DLC mod.   The DLC Starter Kit feature of Mod Manager should have automatically done this if you've used the option to add all your 2DA tables when creating the DLC mod. In case you want to see how it looks, or have created your package files manually, you can open ``Autoload.ini`` with any plain text editor.
+<a name="bio2damerge"/>
+
+### Using Bio2DA Merge (Legendary Edition)
+See the [Bio2DA Merge documentation](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/2damerge.md). The package file created above can be used and will be referenced by the mod's .m3da file. Creating a mod with Starter Kit in Mod Manager and selecting 2DAs will automatically create blank 2DA packages and set them up for use by the mod in the generated .m3da files.
+
+<a name="autoload"/>
+
+### Using Autoload (Original Trilogy)
+The file ``Autoload.ini`` in our mod directory should contain instructions for the game to properly load the 2DA package files in our DLC mod. The DLC Starter Kit feature of Mod Manager should have automatically done this if you've used the option to add all your 2DA tables when creating the DLC mod. In case you want to see how it looks, or have created your package files manually, you can open ``Autoload.ini`` with any plain text editor.
 
 For our example mod, it should simply include the line ``2DA1=BIOG_2DA_MOD_TUTO_EARTH_GalaxyMap_X``:
 
@@ -114,24 +129,7 @@ For our example mod, it should simply include the line ``2DA1=BIOG_2DA_MOD_TUTO_
 
 ![](https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic9.png)
 
-<br><br>
-<a name="mergemod"/>
 
-## **Alternative: Modifying 2DA tables via mergemod**
-
-Modifying 2DA tables via mergemod is generally not recommended, since it is more likely to create compatibility issues with other mods, and it makes it less easy to uninstall or temporarily disable the mod.
-
-However, some of the methods used by the game to access 2DA tables do not recognize rows added by DLC, so there are situations where a DLC mod might successfully modify/replace existing rows, but newly added rows will have no apparent effect in game. If this is the case (check that your modified rows do have an effect in game, but not your added rows, to make sure there is no other issue), or in a situation where it is the intent of the mod to completely overwrite a 2DA table (and not just modify certain lines), then it can make sense to use the merge mod approach.
-
-I won't go into too much detail here, you should refer to the [mergemod documentation](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/merge_mods.md) of Mod Manager. But in brief, you need to:
-
-* Create a New Package file that contains the 2DA table that you want to replace. You can mostly follow the steps above on how to do this manually. In this case, the 2DA table should be named exactly as in ``Engine.cc``, without the ``_part_0`` at the end. And it should contain the whole (modified) 2DA table, not only the modified / added rows.
-
-* Create a .json file with the mergemod instructions. The figure below gives an example from my mod XP Rescale (which used merge mod because it was published before the DLC possibility existed, and because it fully replaces all the rows in one 2DA table). We are using the ``assetupdate`` mergemod option, to completely replace the 2DA table export in ``Engine.pcc`` by the one in our new custom package (here named ``XPRescale_default.pcc``).
-
-![](https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic10.png)
-
-* Create the .m3m file by drag&dropping the .json onto mod manager. 
 
 <br><br>
 <a name="conclusion"/>
