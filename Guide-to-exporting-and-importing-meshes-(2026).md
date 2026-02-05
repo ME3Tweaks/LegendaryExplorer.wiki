@@ -48,7 +48,10 @@ LEX will export all of the LODs of a mesh, and they will get imported into Blend
 
 If you want to generate LODs, I recommend waiting until the end when you are happy with the main mesh, then duplicating it and applying a decimate modifier to the lower quality LODs. There are Blender extensions that can make this process easier. 
 
-If your outfit mesh is primarily going to be used by Shepard, it will nearly always be at the highest LOD and there will only be one copy, so LODs are probably overkill. If it is going to be used by NPCs or there will be multiple copies around, LODs are highly recommended. 
+If your outfit mesh is primarily going to be used by Shepard, it will nearly always be at the highest LOD and there will only be one copy, so LODs are probably overkill. If it is going to be used by NPCs or there will be multiple copies around, LODs are highly recommended to help with the performance, especially if the mesh is fairly high poly. 
+
+##Can I have multiple meshes under the same armature?
+Yes. Including with LODs on them. Just follow the (very loose) naming rules above. As long as you name them differently, they will get imported as separate meshes. They will have identical sockets, as those are parented to the bones, not to the mesh. If you want them to have different socket positions, they need to have separate armatures. 
 
 ##How do I work with Static Mesh collisions?
 This in not fully implemented. For now on import they will use simple box collisions or the collision of the mesh you are replacing. If there is demand, it is likely possible to implement more complex collision. You can also generate this in UDK. 
@@ -95,5 +98,30 @@ If you do use textures, when you import into Blender, you need to enable Texture
 If you choose to export without textures, you will need to set up your materials like you would with any of the older methods if you want better preview functionality. 
 Material information besides material name will be ignored when LEX imports a glTF. 
 
+## What are the limitations of this new Export/Import stuff?
+You can't export/import skeletal meshes from/to OT1. You can't export/import Static meshes from/to OT1 or OT2. The mesh formats are slightly different and it hasn't been implemented. You can export or import both skeletal and static meshes from ME2, ME3, and any LE game. You cannot import or export from UDK files. 
 
+##Can I export multiple meshes at once?
+yes, though it's fairly limited at the moment. If you select a BioPawn, SFXStuntActor, or SkeletalMeshActor and then use the export experiment, it will export all of the meshes associated with that actor in a single file. This includes any of body mesh, head mesh, hair mesh, headgear meshes, accessory meshes, etc. It does not support Exporting BioMorphFace yet, so you may get a generic head shape in that case. If there is a usecase where you want to export multiple meshes at once in a different way, it is likely we can implement it, so open a feature request on Github or talk to DropTheSquid on Discord. 
 
+##Can I replace a mesh during import?
+Yes. Select the mesh you want to replace and then import it. It will replace the selected mesh. If you select anything else (or nothing) it will import as a new mesh. 
+
+##Can I import multiple meshes at once?
+Yes. You can export multiple meshes at once from Blender or other software, and you can import them all as new meshes at the same time to LEX. Replacing a mesh is not supported in this case. 
+
+##What else might this be able to do in the future?
+glTF 2.0 is a very flexible and extensible format. There are a lot of things we could potentially do in the future.
+* We could export animations as glTF alongside an armature. 
+* We could export meshes with morph targets, bone offsets, etc in glTF.
+* We could support exporting/importing static mesh collision information.
+* We could export more complicated materials for simpler rendering workflows. glTF materials support metallic, roughness, and emissive. we understand Mass Effect materials well enough that we could translate these to glTF materials in a somewhat automated fashion in the future. 
+* We could potentially export entire sections of levels, with the correct relative locations for meshes and duplicated meshes where needed. 
+* Almost certainly things I have not thought of. AS I said, the format is extensible. 
+
+##What are other useful experiments for working with these meshes? 
+I have several other useful ones. There is another new experiment that will export all of the textures associated with a material to a folder. Very useful if you want to set up more advanced materials in an external program. 
+I have an experiment to invert the green channel of a texture. This is useful because there are two different conventions for how Normal maps are made and used, and they differ in the direction the green channel indicates. Mass Effect and Blender use opposite conventions. The green channel is automatically flipped when you export a glTF with textures. If you bake a new normal map or import it from another game, you may need to flip the green channel when you get it back into ME. 
+I have an experiment to generate the blue channel of a normal map. Because the blue channel of the normal map can be calculated from the red and green channels, some games store other information on the blue channel of the normal map. This experiment will fix that for you, calculating the correct blue channel information from the red and green channel data. 
+Similarly, some games store data in the alpha channel of the normal texture. I have experiments to make a texture opaque or transparent, clearing out all the alpha information. This can also fix issues such as armors ported between games glowing or looking wet due to different meanings of alpha channels data. 
+I have an experiment to convert a BioMorphFace into a unique mesh in LEX itself. You can use this experiment and then export as glTF and edit i you want. Note that glTF does not yet include the bone offset information, so it may look off. 
