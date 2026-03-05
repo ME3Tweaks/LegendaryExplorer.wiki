@@ -18,7 +18,7 @@ The UnrealScript that you can write in LegendaryExplorer is a _slightly_ differe
 
 * In UScript, enum values can be used bare, without a reference to the enum type (similar to c++). In LEXScript, you must qualify all enum values with the the enum type. (UScript: `Explosion`, LEXScript: `EAttackType.Explosion`)
 
-
+* In LEXScript, you can prefix any identifier with `@` to disambiguate it from a reserved word. This does not change its actual name, it's purely a hint for the parser. So for example, to access a class member named `default`, you could do `foo.@default`.
 
 
 
