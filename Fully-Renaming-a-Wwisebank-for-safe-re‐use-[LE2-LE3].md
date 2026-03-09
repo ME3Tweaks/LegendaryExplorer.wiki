@@ -46,16 +46,16 @@ Next it will ask for a new `ConvNodeID` base range. You need to enter a number w
 
 Next it will ask if you want to 'Update all audio IDs'. If the conversation is from LE3, select yes. If the conversation is from LE2, select no, as this portion of the experiment doesn't work correctly for LE2 right now. 
 
-Next it will ask if you want to update the IDs of the WWiseBank. Select yes (for LE2 or LE3).
+Next it will ask if you want to update the IDs of the WWiseBank. Select yes.
 
 It will ask if you want to discard unneeded objects. This will clear the dialogue nodes of animation data, lighting tracks, prop information, sound effects, etc. If you only want to keep the conversation as a place to store audio lines in order to get access to specific audio filters, then choose "yes". If you're working on a project where it would be better to keep this data, then don't. You know your project!
 
-You will now have a clean conversation that has been fully (LE3) or partially (LE2) renamed. See *Figure 4*. 
+You will now have a clean conversation that has been fully renamed. See *Figure 4*. 
 
 ![renametut4](https://github.com/ME3Tweaks/LegendaryExplorer/assets/76075258/f0ccda4a-a31b-4ff9-aa92-0fbf803daa73)
 *Figure 4*
 
-As you can see I have renamed this to `test_mod_conversation` and the conversation name has been replaced in all relevant exports. The name of the Wwisebank has also been changed, and this includes the ID in hex, inside the bank. For LE3, the wwiseevent and wwisestream objects have also been successfully renamed. For LE2, the conversation is now partially renamed, but further hex editing is required. You will need to follow part of the Non-Conversation Audio tutorial (see below) to update further IDs within the WwiseBank. 
+As you can see I have renamed this to `test_mod_conversation` and the conversation name has been replaced in all relevant exports. The name of the Wwisebank has also been changed, and this includes the ID in hex, inside the bank. The wwiseevent and wwisestream objects have also been successfully renamed. 
 
 
 # Update IDs within a WwiseBank using Tajfun's tool [Non-Conversation Audio]
@@ -63,10 +63,6 @@ As you can see I have renamed this to `test_mod_conversation` and the conversati
 The Clean BioConversation experiment only works with conversations. To clean and reuse other audio banks such as weapon sound effects, ambient audio etc, you will still need to clone your "donor bank" across with references (as outlined above). You will also need to manually rename the exports for the audio banks and any WwiseEvents or WwiseStreams within the package editor. 
 
 However, renaming the exports in the package editor does **not** rename the IDs within the WwiseBank and will **not** make your bank unique for reuse. 
-
-***
->_There is currently a bug in the Clean BioConversation experiment that also means internal renaming step does not work reliably for LE2 conversations. If you are here because you are editing an LE2 conversation, this is the point at which you need to jump back in!_
-***
 
 To do that, we need to use Tajfun's WwiseBank ID tool to update the unique IDs within the WwiseBank itself (it does not include WwiseStreams; not all banks have WwiseStreams, some only have embedded audio). 
 
@@ -152,6 +148,10 @@ You **must** then select Save Hex Changes, followed by Commit (this is greyed ou
 Neither of these steps actually saves the package itself, so I recommend a quick Ctrl+S for safety!
 
 Repeat this process for every WwiseStream. 
+
+***
+>_There is currently a bug in LEX that means the WwiseEditor isn't saving hex changes correctly - you may need to roll back to an earlier version of the tool if you need to edit anything inside the WwiseBank. This should be rare as the conversation experiment works, as does Tajfun's tool, and most non-conversation audio doesn't have WwiseStreams. But [LEX 6.4 Stable](https://github.com/ME3Tweaks/LegendaryExplorer/releases/tag/6.4.0.5390) should have a working WwiseEditor._
+***
 
 # Copy from the Temporary Package File
 
