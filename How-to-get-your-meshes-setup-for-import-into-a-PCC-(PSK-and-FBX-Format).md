@@ -1,3 +1,9 @@
+As of 2026 the best method is now using the glft format as explained in this new guide [Guide to exporting and importing meshes (2026)](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Guide-to-exporting-and-importing-meshes-(2026)) please follow that.
+
+If you absolutely still have to use PSK/FBX then you can use the below.
+
+# Guide
+
 In this tutorial I won't be showing you how to create your mesh itself, but here are instructions for import and export from blender. As well as using 2015 UDK Development kit to get your mesh into the UPK format.
 
 For creating your mesh though it is best to import an existing game mesh to know the proper size proportions you need. As well as having a skeleton to assign your mesh to, as well as for making your weights.
