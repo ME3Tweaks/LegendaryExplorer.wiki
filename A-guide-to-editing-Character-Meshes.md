@@ -89,7 +89,9 @@ When not using unique assets this does make it a bit harder to locate their pack
 
 ### **LE3 Character File Names** 
 
-Table below is for LE3. 
+First you will want [LE3 Community Patch](https://www.nexusmods.com/masseffectlegendaryedition/mods/13) and from that same page the Information For Modders file. This will help you find which files you need to edit for NPCs and which are covered by the patch.
+
+Table below is for LE3 Squadmates. 
 
 | Character  | Package  | Assets      |
 | ---------- | -------- | ----------- |
@@ -127,6 +129,32 @@ Please be aware some characters use outfits with generic names rather than part 
 | Kasumi     | Thief     | KSM/Kasumi  |
 | Zaeed      | Veteran   | Zad/Zaeed   |
 | Miranda    | Vixen     | Mir/Miranda |
+
+### **LE1 Character File Names** 
+
+LE1 is now much easier thanks to [rondeeno](https://www.nexusmods.com/masseffectlegendaryedition/users/41770405) and the [LE1 Community Patch](https://www.nexusmods.com/masseffectlegendaryedition/mods/23) as most NPCs and Squadmates now have their own package files thanks to the framework that was added.
+
+You will need to download the community patch in order to get some or all of the character files you need to edit.
+
+Squadmates will have an extra package alongside the BioNPC files, their Hench_C file. Characters like Jenkins due to being a squadmate for a short period also has a Hench_C file. If you don't find a Hench_C file in the patch itself you will want to grab that from the game files.
+
+Squadmate example:
+
+Kaidan
+ - BIOG_HumanMale_Hench_C
+ - BIONPC_Kaidan
+ - BIONPC_Kaidan_Normandy
+ - BIONPC_Kaidan_Romance
+
+NPC Example:
+
+Anderson
+ - BIONPC_Anderson
+ - BIONPC_Anderson_Casual
+
+If making new outfits for Squadmates, I suggest [Appearance Modification Menu LE1](https://www.nexusmods.com/masseffectlegendaryedition/mods/2513) as an alternative method as that means your outfits will be more easily compatible with mods giving them new hair, heads and such. 
+
+Unless making a overhaul in which case you may want to patch for mods changing their appearance. For example [Becka's Normandy NPC Tweaks (LE1)](https://www.nexusmods.com/masseffectlegendaryedition/mods/2978) has a patch for my [Kaidanhaul and Jokerhaul (LE1)](https://www.nexusmods.com/masseffectlegendaryedition/mods/1471)
 
 ## Using Asset Database
 
