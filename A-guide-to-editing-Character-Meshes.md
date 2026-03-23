@@ -36,7 +36,7 @@ GIMP (or your preferred photo editing software but for this tutorial I will be s
 # Getting Started
 
 From this point onwards I will assume you have your meshes ready for import if not follow these tutorials;
- - [How to get your meshes setup for import into a PCC](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-get-your-meshes-setup-for-import-into-a-PCC) 
+ - [Guide to exporting and importing meshes (2026)](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Guide-to-exporting-and-importing-meshes-%282026%29)
  - [A guide for Multiple Material Meshes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-for-Multiple-Material-Meshes)
 
 ## Streaming Levels HUD
