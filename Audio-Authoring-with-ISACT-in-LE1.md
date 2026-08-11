@@ -25,7 +25,7 @@ Your source audio should be signed 16-bit PCM WAV. If a WAV uses another format,
 
 Place all the WAVs for one operation into a single folder. Only WAVs directly inside that folder are processed; subfolders are ignored. Do not mix files intended for different banks or content types.
 
-> **IMAGE PLACEHOLDER:** The ISACT menu in Sound Explorer.
+![ISACT Menu](https://i.imgur.com/ZVCSvma.png)
 
 # File Name & Sound Event Rules
 
@@ -183,7 +183,7 @@ The filename without `.wav` becomes the Sound Event name. The bank name must als
 
 Open **Sound Explorer** and select **ISACT > Build ISACT Banks**.
 
-> **IMAGE PLACEHOLDER:** Build ISACT Banks window with numbered fields.
+![Build ISACT Banks](https://i.imgur.com/h0IdtPI.png)
 
 This is what each field does:
 
@@ -206,8 +206,6 @@ Press **Build**. LEX creates the source banks, runs BankBuilder, validates the c
 
 No source WAVs are modified or deleted. Existing output files with the same names may be replaced, so do not point the output at your only copy of something precious. You have been warned!
 
-> **IMAGE PLACEHOLDER:** Successful build and final output folder containing the ICB and ISB.
-
 ## Installing the ISB
 
 The final ISB contains the compressed audio and must be installed in your DLC mod's `Content` folder:
@@ -221,8 +219,6 @@ DLC_MOD_Example
 
 It does not need to be nested inside `Content/Packages/ISACT` despite basegame handling it this way.
 
-> **IMAGE PLACEHOLDER:** DLC structure showing the ISB directly inside Content.
-
 ## Updating BioSoundNodeWaveStreamingData
 
 The final ICB and the ISB's playback metadata are stored in a `BioSoundNodeWaveStreamingData` export. If the selected package does not already contain one, LEX creates the required export hierarchy automatically.
@@ -233,13 +229,13 @@ If the same BioStreamingData is duplicated across several packages, update every
 
 This tool does not generate the SoundCues or SoundNodeWaves that reference the BioStreamingData. Those must already exist or be created separately.
 
-> **IMAGE PLACEHOLDER:** Package selection and BioStreamingData export dropdown.
+![Package selection and BioStreamingData export dropdown](https://i.imgur.com/uhfNANS.png)
 
 # Rebuild ISACT Banks Tutorial
 
 **Rebuild ISACT Banks** functions similarly to building new banks, except it appends new samples and Sound Events to an existing final bank pair. Only the new WAVs are sent through BankBuilder, so a large bank does not get recompressed every time one new line is added.
 
-> **IMAGE PLACEHOLDER:** Rebuild ISACT Banks window with numbered fields.
+![Rebuild ISACT Banks](https://i.imgur.com/l8bt60h.png)
 
 Complete the fields in order:
 
@@ -262,8 +258,6 @@ If the ICB was discarded after import or you lost it, leave the field blank. Sel
 
 After rebuilding, update every package containing a copy of that BioStreamingData by replacing the export data, just as with a new build.
 
-> **IMAGE PLACEHOLDER:** Existing ICB left blank while a BioStreamingData export is selected.
-
 # Replace Individual WAV Tutorial
 
 If you want to replace individual WAVs in vanilla files, or just update them in your existing banks, you can now finally use the Replace button that's been unavailable in LE1 for years.
@@ -275,7 +269,7 @@ If you want to replace individual WAVs in vanilla files, or just update them in 
 5. Select the replacement WAV.
 6. Choose whether to select a package containing the matching BioStreamingData.
 
-> **IMAGE PLACEHOLDER:** Loaded ISB with a sample selected and the Replace button highlighted.
+![Loaded ISB with a sample selected and the Replace button highlighted(https://i.imgur.com/twhuqti.png)
 
 LEX creates a one-sample temporary bank and uses BankBuilder to compress the replacement. It then swaps that compiled sample into the ISB while preserving the original sample name and index. No Sound Events are added, removed or renamed, so the ICB does not change.
 
