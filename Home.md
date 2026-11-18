@@ -28,9 +28,10 @@ You can download stable releases of the toolset from the Releases tab, or you ca
 
 # Tutorials
 **All games**
+* [*easy*] [How to create your DLC mod Base](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-create-your-DLC-mod-base)
 * [*easy*] [Creating Bink Movies for the Mass Effect Trilogy](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Bink-Movies-for-the-Mass-Effect-Trilogy) (RAD Tools, Bink 2 for Unreal)
 * [*intermediate*] [Intro to Plot Management](https://github.com/ME3Tweaks/ME3Explorer/wiki/Introduction-to-Plot-Management) (Package Editor, Conditionals Editor, Plot Editor)
-* [*intermediate*] [How to get your meshes setup for import into a PCC](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-get-your-meshes-setup-for-import-into-a-PCC) (Blender, UDK 2015)
+* [*intermediate*] [Guide to exporting and importing meshes (2026)](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Guide-to-exporting-and-importing-meshes-(2026))
 * [*intermediate*] [A guide for Multiple Material Meshes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-for-Multiple-Material-Meshes) (Blender, Package Editor, Mesh Explorer, Trilogy Save Editor)
 * [*intermediate*] [Mounts, Patching, Moddesc oh my](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mounts,-Patching-and-Moddesc-oh-my) (DLC Mod Starter Kit Generator, Mount Editor, ME3 Tweaks Mod Manager Nexusmods File Search, Moddesc.ini Editor)
 * [*advanced*] [A guide to editing Character Meshes](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes) (Asset Database, Package Editor, Mesh Explorer, TFC Compactor, ASI Manager Streaming Levels HUD, GIMP) - shows Game 2 and 3 but parts will apply to 1 as well
