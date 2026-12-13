@@ -1,9 +1,6 @@
-> Note: This article describes upcoming changes to LEX. I'll remove this note when they become available in nightly.
-
 # Requirements
 
 - [Audacity](https://www.audacityteam.org/) or another way to create WAV files.
-- [ISACT 1.64](https://1drv.ms/u/s!AorirBfl09VNwVpaGRsKk_wke2UW?e=Dwz2KZ). ISACT.exe is not needed, but `BankBuilder.exe` is still used for final compression.
 - Latest [Legendary Explorer Nightly](https://github.com/ME3Tweaks/LegendaryExplorer/releases).
 
 # Overview
@@ -193,16 +190,15 @@ This is what each field does:
 4. **Bank name** sets the base name of the ICB and ISB. For BioConversation voiceover, this should normally match the BioConversation name. Music bank names must begin with `mus_`.
 5. **Localisation** selects the LE1 audio localisation. This adds the correct suffix to the ISB and package objects. INT has no suffix.
 6. **Output folder** receives the final compressed ICB and ISB.
-7. **BankBuilder.exe** points to the copy supplied with ISACT 1.6.4. LEX attempts to find the default installation automatically.
-8. **Stream packet (ms)** controls the streaming packet duration. LE1 dialogue commonly uses `2500`; selecting Music changes the default to `2000`.
-9. **Vorbis quality** controls BankBuilder's Ogg Vorbis compression quality. `0.8` is the usual LE1 value.
-10. **Convert incompatible WAVs** allows LEX to make temporary signed 16-bit PCM copies when necessary. It preserves the source WAVs, sample rate and channel count.
-11. **Copy the finished ISB into a DLC Content folder** optionally installs the ISB directly into your mod. Select `DLC_MOD_Example/Content`, which sits next to `CookedPCConsole`.
-12. **Create or update BioSoundNodeWaveStreamingData in a package** optionally imports the compiled bank metadata into an LE1 PCC.
-13. **Package file** selects the package to update.
-14. **BioStreamingData export** selects an existing `BioSoundNodeWaveStreamingData` export. If the package does not contain one, choose **Create new BioStreamingData**.
+7. **Stream packet (ms)** controls the streaming packet duration. LE1 dialogue commonly uses `2500`; selecting Music changes the default to `2000`.
+8. **Vorbis quality** controls Ogg Vorbis compression quality. `0.8` is the usual LE1 value.
+9. **Convert incompatible WAVs** allows LEX to make temporary signed 16-bit PCM copies when necessary. It preserves the source WAVs, sample rate and channel count.
+10. **Copy the finished ISB into a DLC Content folder** optionally installs the ISB directly into your mod. Select `DLC_MOD_Example/Content`, which sits next to `CookedPCConsole`.
+11. **Create or update BioSoundNodeWaveStreamingData in a package** optionally imports the compiled bank metadata into an LE1 PCC.
+12. **Package file** selects the package to update.
+13. **BioStreamingData export** selects an existing `BioSoundNodeWaveStreamingData` export. If the package does not contain one, choose **Create new BioStreamingData**.
 
-Press **Build**. LEX creates the source banks, runs BankBuilder, validates the compressed result and writes the final ICB and ISB to the output folder.
+Press **Build**. LEX creates the source banks, compresses the audio, and writes the final ICB and ISB to the output folder.
 
 No source WAVs are modified or deleted. Existing output files with the same names may be replaced, so do not point the output at your only copy of something precious. You have been warned!
 
@@ -243,7 +239,7 @@ Complete the fields in order:
 2. **Existing ISB** selects the compiled sample bank being expanded. The bank name and localisation are inferred from its filename.
 3. **Content type** must match the kind of Sound Events being added.
 4. **Output folder** receives the rebuilt ICB and ISB. It may be the same location as the originals if you intend to update them in place.
-5. **BankBuilder.exe**, **Stream packet**, **Vorbis quality** and **Convert incompatible WAVs** work as described in the Build tutorial.
+5. **Stream packet**, **Vorbis quality** and **Convert incompatible WAVs** work as described in the Build tutorial.
 6. **Copy the finished ISB** optionally updates the copy in your DLC `Content` folder.
 7. **Package file** and **BioStreamingData export** select the package metadata that should be updated.
 8. **Existing ICB (optional)** selects a saved copy of the matching final ICB.
@@ -271,7 +267,7 @@ If you want to replace individual WAVs in vanilla files, or just update them in 
 
 ![Loaded ISB with a sample selected and the Replace button highlighted(https://i.imgur.com/twhuqti.png)
 
-LEX creates a one-sample temporary bank and uses BankBuilder to compress the replacement. It then swaps that compiled sample into the ISB while preserving the original sample name and index. No Sound Events are added, removed or renamed, so the ICB does not change.
+LEX creates a one-sample temporary bank and compresses the replacement. It then swaps that compiled sample into the ISB while preserving the original sample name and index. No Sound Events are added, removed or renamed, so the ICB does not change.
 
 This differs from Wwise replacement because the audio is being rebuilt inside an external ISACT sample bank rather than appended to an AFC and referenced by a `WwiseStream`.
 
